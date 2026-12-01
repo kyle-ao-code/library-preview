@@ -84,9 +84,17 @@ button{font:inherit;cursor:pointer;background:none;color:inherit;border:0}
 .media.wide .media-img{object-fit:contain;object-position:center}
 .media-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px);transform:scale(1.2);display:block}
 .media-dim{position:absolute;inset:0;background:rgba(0,0,0,.2)}
-.play,.more-n{z-index:1}
+.play,.more-n{z-index:2}
 .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+button.play{padding:0;line-height:1}
 .more-n{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:650;border-radius:var(--r-pill);padding:3px 9px}
+/* 可点播视频：封面盖住本地 mp4，点一下才播。视频绝对定位，卡片高度不变 */
+.media[data-inline-video]{cursor:pointer}
+.media-video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:1}
+.media.wide .media-video{object-fit:contain;object-position:center}
+.media.is-playing .media-video{display:block}
+.media.is-playing .media-img{visibility:hidden}
+.media.is-playing .play{display:none}
 .txt{padding:16px 18px 0;font-size:15.5px;line-height:1.7;color:#111;overflow-wrap:anywhere}
 .txt.big{font-size:var(--fs-text-only);line-height:1.6;font-weight:500;padding:6px 22px 0;letter-spacing:-.1px}
 .txt a{text-decoration:underline;text-underline-offset:3px;color:var(--c-link)}
