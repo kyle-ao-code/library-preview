@@ -65,14 +65,35 @@ const inlineVideo = !!(first?.type === 'video' && first.src);
 </article>
 <script>
   // 点封面在卡片里播本地 mp4：不跳走、不自动播，开始播才显示控件
-  document.querySelectorAll<HTMLElement>('[data-inline-video]').forEach((box) => {
+  // 同一时刻只播一条。另一条开始前，先把正在播的收回封面。
+  // 筛选 / 排序 /「再看」会先给每张卡加上 data-hidden，再揭开仍要显示的。观察器在这次改动结束后才看属性，留在页面上的继续播，真正被藏起来的收回封面。
+  const boxes = [...document.querySelectorAll<HTMLElement>('[data-inline-video]')];
+  const clipOf = (box: HTMLElement) => box.querySelector('video');
+  const active = (box: HTMLElement) => {
+    const clip = clipOf(box);
+    return box.classList.contains('is-playing') || (!!clip && !clip.paused);
+  };
+  const restore = (box: HTMLElement) => {
+    const clip = clipOf(box);
+    if (!clip) return;
+    clip.pause();
+    clip.controls = false;
+    try { clip.currentTime = 0; } catch { /* 还没有元数据时倒回会失败，封面图已经盖住画面 */ }
+    box.classList.remove('is-playing');
+  };
+  boxes.forEach((box) => {
+    const video = clipOf(box);
+    const card = box.closest<HTMLElement>('.card');
+    if (!video || !card) return;
     box.addEventListener('click', () => {
       if (box.classList.contains('is-playing')) return;
-      const video = box.querySelector('video');
-      if (!video) return;
+      boxes.forEach((other) => { if (other !== box && active(other)) restore(other); });
       box.classList.add('is-playing');
       video.controls = true;
-      video.play()?.catch(() => {});
+      video.play()?.catch(() => restore(box));
     });
+    new MutationObserver(() => {
+      if (card.hasAttribute('data-hidden') && active(box)) restore(box);
+    }).observe(card, { attributes: true, attributeFilter: ['data-hidden'] });
   });
 </script>
