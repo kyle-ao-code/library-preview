@@ -1,9 +1,20 @@
 ---
-// 版块 3 · 卡片网格区：主题筛选（?topic=）+ 瀑布流卡片 + 「再看 N 条」
-// 没有 JS 时是普通两栏网格；有 JS 时 .grid 加 .masonry，每张卡片放进当前最矮的一栏
+// 版块 3 · 卡片网格区：主题筛选（?topic=）+ 形式筛选（?format=）+ 排序（?sort=）+ 瀑布流卡片 + 「再看 N 条」
+// 没有 JS 时是普通两栏网格，按时间从新到旧；有 JS 时 .grid 加 .masonry，每张卡片放进当前最矮的一栏
 import TweetCard from '../TweetCard.astro';
 const { section, items, topics, slugOf } = Astro.props;
 const size = section.pageSize || 12;
+const formats = [
+  { slug: 'text', name: '纯文字' },
+  { slug: 'image', name: '图片' },
+  { slug: 'video', name: '视频' },
+].map((f) => ({ ...f, n: items.filter((x: any) => x.format === f.slug).length }));
+const sorts = [
+  { slug: 'time', name: '时间' },
+  { slug: 'impressions', name: '曝光量' },
+  { slug: 'likes', name: '点赞量' },
+  { slug: 'bookmarks', name: '收藏量' },
+];
 ---
 <section class="sec" id={section.id} data-section="grid">
   <div class="wrap">
@@ -12,11 +23,17 @@ const size = section.pageSize || 12;
       <span class="sub">共 <span id="count">{items.length}</span> 条</span>
     </div>
     {topics.length > 0 && (
-      <div class="chips" aria-label="按主题筛选">
+      <div class="chips" data-filter="topic" aria-label="按主题筛选">
         <button class="chip on" type="button" data-topic="" aria-pressed="true">全部 <span class="n">{items.length}</span></button>
         {topics.map((t: any) => <button class="chip" type="button" data-topic={t.slug} aria-pressed="false">{t.name} <span class="n">{t.n}</span></button>)}
       </div>
     )}
+    <div class="chips" data-filter="format" aria-label="按形式筛选">
+      {formats.map((f) => <button class="chip" type="button" data-format={f.slug} aria-pressed="false">{f.name} <span class="n">{f.n}</span></button>)}
+    </div>
+    <div class="chips" data-filter="sort" aria-label="排序">
+      {sorts.map((s) => <button class:list={['chip', { on: s.slug === 'time' }]} type="button" data-sort={s.slug} aria-pressed={s.slug === 'time' ? 'true' : 'false'}>{s.name}</button>)}
+    </div>
     <div class="grid" id="grid">
       {items.map((item: any, i: number) => <TweetCard item={item} hidden={i >= size} topicSlug={slugOf[item.topic] || ''} />)}
     </div>
@@ -28,7 +45,10 @@ const size = section.pageSize || 12;
   const grid = document.getElementById('grid');
   if (grid) {
     const cards = [...grid.querySelectorAll<HTMLElement>(':scope > .card')];
-    const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+    const root = grid.closest('section') || document;
+    const topicChips = [...root.querySelectorAll<HTMLButtonElement>('.chips[data-filter="topic"] .chip')];
+    const formatChips = [...root.querySelectorAll<HTMLButtonElement>('.chips[data-filter="format"] .chip')];
+    const sortChips = [...root.querySelectorAll<HTMLButtonElement>('.chips[data-filter="sort"] .chip')];
     const more = document.getElementById('more');
     const moreBox = more?.parentElement;
     const countEl = document.getElementById('count');
@@ -73,26 +93,58 @@ const size = section.pageSize || 12;
       btn.addEventListener('click', () => { txt.classList.remove('clamp'); btn.hidden = true; relayout(); });
     });
 
-    // —— 主题筛选 + 再看 N 条：网址带 ?topic=slug ——
-    let topic = new URLSearchParams(location.search).get('topic') || '';
-    if (topic && !chips.some((c) => c.dataset.topic === topic)) topic = '';
+    // —— 主题 + 形式一起筛，再按时间 / 曝光 / 点赞 / 收藏排。网址带 ?topic=&format=&sort= ——
+    // 形式三个按钮都不按下时是全部形式；再点已选中的形式会取消。排序始终有一个选中，默认时间（新→旧）
+    const params = new URLSearchParams(location.search);
+    let topic = params.get('topic') || '';
+    if (topic && !topicChips.some((c) => c.dataset.topic === topic)) topic = '';
+    let format = params.get('format') || '';
+    if (format && !formatChips.some((c) => c.dataset.format === format)) format = '';
+    let sort = params.get('sort') || 'time';
+    if (!sortChips.some((c) => c.dataset.sort === sort)) sort = 'time';
     let shown = size;
+    const byTime = (a: HTMLElement, b: HTMLElement) => (b.dataset.time || '').localeCompare(a.dataset.time || '');
+    const compare = (a: HTMLElement, b: HTMLElement) => {
+      if (sort !== 'time') {
+        const d = Number(b.dataset[sort] || 0) - Number(a.dataset[sort] || 0);
+        if (d) return d;
+      }
+      return byTime(a, b);
+    };
+    const syncUrl = () => {
+      const u = new URL(location.href);
+      if (topic) u.searchParams.set('topic', topic); else u.searchParams.delete('topic');
+      if (format) u.searchParams.set('format', format); else u.searchParams.delete('format');
+      if (sort && sort !== 'time') u.searchParams.set('sort', sort); else u.searchParams.delete('sort');
+      history.replaceState(null, '', u);
+    };
+    const setCount = (btn: HTMLButtonElement, n: number) => { const el = btn.querySelector('.n'); if (el) el.textContent = String(n); };
     const render = () => {
-      const matched = cards.filter((c) => !topic || c.dataset.topic === topic);
+      cards.sort(compare);
+      cards.forEach((c) => grid.appendChild(c));
+      const matched = cards.filter((c) => (!topic || c.dataset.topic === topic) && (!format || c.dataset.format === format));
       cards.forEach((c) => c.setAttribute('data-hidden', ''));
       matched.slice(0, shown).forEach((c) => c.removeAttribute('data-hidden'));
       if (moreBox) moreBox.hidden = matched.length <= shown;
       if (countEl) countEl.textContent = String(matched.length);
-      chips.forEach((c) => { const on = (c.dataset.topic || '') === topic; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+      topicChips.forEach((c) => {
+        const on = (c.dataset.topic || '') === topic;
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-pressed', String(on));
+        setCount(c, cards.filter((card) => (!c.dataset.topic || card.dataset.topic === c.dataset.topic) && (!format || card.dataset.format === format)).length);
+      });
+      formatChips.forEach((c) => {
+        const on = c.dataset.format === format;
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-pressed', String(on));
+        setCount(c, cards.filter((card) => card.dataset.format === c.dataset.format && (!topic || card.dataset.topic === topic)).length);
+      });
+      sortChips.forEach((c) => { const on = c.dataset.sort === sort; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
       layout();
     };
-    chips.forEach((c) => c.addEventListener('click', () => {
-      topic = c.dataset.topic || ''; shown = size;
-      const u = new URL(location.href);
-      if (topic) u.searchParams.set('topic', topic); else u.searchParams.delete('topic');
-      history.replaceState(null, '', u);
-      render();
-    }));
+    topicChips.forEach((c) => c.addEventListener('click', () => { topic = c.dataset.topic || ''; shown = size; syncUrl(); render(); }));
+    formatChips.forEach((c) => c.addEventListener('click', () => { format = format === c.dataset.format ? '' : (c.dataset.format || ''); shown = size; syncUrl(); render(); }));
+    sortChips.forEach((c) => c.addEventListener('click', () => { sort = c.dataset.sort || 'time'; shown = size; syncUrl(); render(); }));
     more?.addEventListener('click', () => { shown += size; render(); });
     render();
   }

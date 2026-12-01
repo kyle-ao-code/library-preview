@@ -15,7 +15,7 @@ const showNew = __PREVIEW__ && item.is_new;
 const ratio = (m: any) => (m?.w && m?.h ? Math.min(16 / 9, Math.max(4 / 5, m.w / m.h)) : 16 / 9);
 const isWide = (m: any) => !!(m?.w && m?.h && m.w / m.h > 16 / 9 + 0.01);
 ---
-<article class="card" data-hidden={hidden ? '' : undefined} data-topic={topicSlug || undefined}>
+<article class="card" data-hidden={hidden ? '' : undefined} data-topic={topicSlug || undefined} data-format={item.format || undefined} data-time={item.created_at} data-impressions={item.impressions ?? undefined} data-likes={item.likes ?? undefined} data-bookmarks={item.bookmarks ?? undefined}>
   <header class="ch">
     <span class="av sm" style={`background-image:url(${base}avatar.png)`} aria-hidden="true"></span>
     <div>
