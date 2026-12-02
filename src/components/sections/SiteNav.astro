@@ -3,12 +3,18 @@
 import site from '../../site.json';
 const { links = [], active = null } = Astro.props; // links: [{label, href, id}]，由 data.ts navLinks() 生成；active: 非首页时固定高亮的锚点 id（如晨报页传 'morning'）
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// 文摘是独立栏目，不在首页占一块。链到 /digest/，插在馆藏和关于本馆之间。page 表示整页链接，不参与首页滚动高亮。
+const digestLink = { label: '文摘', id: 'digest', href: `${base}digest/`, page: true };
+const aboutAt = links.findIndex((l: any) => l.id === 'about');
+const featuredAt = links.findIndex((l: any) => l.id === 'featured');
+const insertAt = aboutAt >= 0 ? aboutAt : featuredAt >= 0 ? featuredAt + 1 : links.length;
+const items = links.some((l: any) => l.id === 'digest') ? links : [...links.slice(0, insertAt), digestLink, ...links.slice(insertAt)];
 ---
 <nav class="nav" data-section="nav">
   <div class="wrap nav-in">
     <a class="brand" href={base}><img class="tile" src={`${base}logo-tile-dark.svg`} alt="" width="30" height="30" /><span class="nm">{site.name}</span></a>
     <div class="links">
-      {links.map((l: any, i: number) => <a class={(active ? l.id === active : i === 0) ? 'on' : undefined} href={l.href} data-spy={active ? undefined : l.id} aria-current={active && l.id === active ? 'page' : undefined}>{l.label}</a>)}
+      {items.map((l: any, i: number) => <a class={(active ? l.id === active : i === 0) ? 'on' : undefined} href={l.href} data-spy={active || l.page ? undefined : l.id} aria-current={active && l.id === active ? 'page' : undefined}>{l.label}</a>)}
       <a href={`https://x.com/${site.handle}`} target="_blank" rel="noopener">X ↗</a>
     </div>
   </div>
