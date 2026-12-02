@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人生是一场心智博弈。赢法在这里。 / Life is a mind game. Here&#x27;s how you win. · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 头脑是一套生存策略</a></li>
+    <li><a href="#c2">二 · 掌握这场心智博弈</a></li>
+    <li><a href="#c3">三 · 赢了才发现这是错误的游戏</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：人生是一场心智博弈。赢法在这里。 / Life is a mind game. Here&#x27;s how you win." width="2000" height="800">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>人生是一场心智博弈。赢法在这里。 / Life is a mind game. Here&#x27;s how you win.</h1>
+  <p class="sub">改变难，是因为模因要活下去；先把生存机制转向你想成为的人，再学会在事情没做成时不为所动。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-04-27 02:00（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2048462348676124766">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">某个时刻，通常在二十多岁，你会注意到周围的人不再相信自己。无论你多么用力，你都救不了他们。无论如何，不要让它感染你的头脑。留在自己的路上。</p>
+<p>作者几天前反复琢磨这个念头。想得越多，问题就越深。他忍不住注意到，太多 20 到 35 岁的人掉进一个极其明显的恶性循环：被某个外部来源点燃动机——一条视频、一本书、一次对话，无论什么。你觉得这是你的时刻，全力投入。你开始生意，开始锻炼，开始学那项技能。然后像钟表一样，两天、一周、两周后……你掉下来。你那么容易回到自己发誓厌恶的生活。像对它上瘾。像你更喜欢它，而不是刚刚说想要的那种生活。像「想改变生活」的欲望，只是另一种你无法抵抗的廉价多巴胺。生活继续。你再得到一次动机的冲击。你从零再开始。循环重复。你感到沮丧，但还不够把改变钉牢。然后你醒来。一年、两年、十年之后。</p>
+<p>这是怎么回事？为什么这么常见？为什么改变生活该死地这么难？他会告诉你为什么，而且不是你以前听过的那种。再一条关于生产力、动机、自律或多巴胺的视频，连方程式的一半都解不了。那些你已经看够了，什么也没变。我们需要挖进头脑里深得多的地方。读完这封信，他希望你拥有采纳一个极其成功之人那些特质所需的东西。具体而言，是这种令人钦佩的品质：对真正重要的事以巨大的强度去工作；更重要的是，当那些事没有做成时，奇妙地不为所动。若你真正试着理解这封信，而不是只为囤积知识而读，3 到 6 个月后，你的生活看起来会截然不同。</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一章</strong>头脑是一套生存策略的集合：基因与模因，以及为什么身份会抵抗改变。</li>
+<li><strong>第二章</strong>你逃不出这场心智博弈，但可以掌握它：四条重新编程的路径。</li>
+<li><strong>第三章</strong>赢了这场游戏，你才会发现它是错误的游戏：如何变得不为所动。</li>
+</ul></div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>头脑是一套生存策略的集合，所以改变才这么难</h2>
+<p class="lead">生存是每一念头、情绪和行动背后那个机械的、常常无意识的引擎。你想的、感受的或做的一切，都根植于生存。再重复一遍：你此刻的全部人类经验，都由生存指引。这是你为改变生活所能理解的最重要主题之一，因为它是让你保持原样的根。</p>
+<p>生存有两种。人们往往只想到第一种。<strong>身体生存</strong>——像动物一样，我们试图复制基因里的信息。在今天的世界里，这大体已经解决。大多数读到这里的人，并不担心被吃掉或饿死。<strong>心理 / 概念生存</strong>——我们也试图复制意识里的信息。我们感到保存非身体身份的驱力：那些塑造头脑的想法、信念、实践和世界观。</p>
+<p>要理解这一点，需要抓住演化的要旨。数十亿年前，存在着一些自我复制的分子。有些复制得比另一些更成功。碰巧给自己建起保护结构（细胞壁，然后是细胞，再然后是多细胞身体）的那些，复制得比没有的多。经过数十亿次迭代，你得到一个充满「非常擅长建造能生存的身体」的基因的世界。然后，人类意识出现了。不要问他是怎么出现的。他不知道。但同样的过程继续。我们有被选择并自我复制的基因。然后我们有模因（memes）。你可以把它想成头脑的基因。他不是在说你在 Instagram 上找到、发给朋友的那种梗图。他指的是理查德·道金斯创造的原义：「从头脑传到头脑的文化单元」。</p>
+<p>模因是社会世界的织物。模因是想法、词语、语言、概念、信念和世界观，让你能理解世界并在其中生存。当你还是孩子，父母把他们的模因传给你：他们的信念，他们对成功意味着什么的想法，他们对失败意味着什么的想法，以及让你能在文化里沟通的语言。其中大多数在你还来不及质疑之前，就被安装进头脑。你只是觉得「生活就是这样」，而其实是一个自然选择的过程，导向了我们今天如何说话、相处和沟通。然后你去上学。好的表现得到奖励，巩固某些有利于社会生存目标的模因；坏的表现受到惩罚，以免你构成威胁。</p>
+<p>眼下最危险的一套模因，是经典的「上学、找工作、65 岁退休」，它被当成成功的顶点。任何更少的，都会被那些尚未演化出工业模因之外的人视为失败。在今天这个迅速进步和 AI 的世界里，那些不再有利于成功和生存。文化正在演化。</p>
+<p>模因一个重要的生存机制是制度和意识形态。我们创造更大的结构，像宗教、国家、政党和公司，目标是保护、延续和复制它们被建立其上的信念和价值。它们试图把模因传给你；若成功，你更可能试着把它们传给别人，因为它们现在是你是谁的一部分。它们是你认同、并当作「自我」一部分来持有的东西（一套模因组成的心理结构 / 身体）。宗教想要更多成员，国家想要更多控制，公司想要更多顾客。一个告诉信徒多生孩子并皈依外人的宗教，显然会比一个告诉信徒保持独身并保持安静的宗教传播得更快。政治意识形态、品牌、阴谋论、笑话、时尚、电子游戏、咖啡、酒精、苹果阵营、安卓阵营、Claude 阵营、ChatGPT 阵营、反 AI 阵营、生酮、肉食、纯素、你的晨间流程，以及几乎任何其他东西，也一样。理解这一点，大体是从生活里得到你想要的东西——无论是钱、名气还是成功——的一把钥匙。</p>
+<p>一切都是宗教。你的晨间流程是宗教。你的政治意见是宗教。你作为玩家、举铁者、极简主义者、斯多葛、精酿爱好者的身份……全是宗教。有了社交媒体和对信息的全球访问，我们正经历一切的宗教化。很少有人还因为真正想做而去做事。几乎每个人的生活，都围绕着让他们融入数字部落的行动来建造。</p>
+<p>要点是：基因已经非常擅长生存。模因已经非常、非常擅长生存。它们的首要目标是持续存在。这和「试图达成目标、又迅速回到旧方式」的恶性循环有什么关系？因为头脑是一台自我欺骗的机器。当你试图追求一个会从根本上改变你是谁的目标，很难注意到——因为头脑不想让你注意到——但自我开始左一下右一下地抛出防御反应。你的头脑受到威胁。你的身份受到威胁。你的模因想要生存，它们的目标是持续存在。头脑里涌满焦虑、对失败的恐惧、非理性思考，以及能给你一次快速安慰的最近的分心。像一个正在经历戒断的成瘾者。</p>
+<p>当你身体上被攻击，身体进入战斗或逃跑。你会做任何能做的事来生存。当你心理上被攻击，同样的事会发生。头脑会像你刚刚被推、被打、被射或被刺一样反应，取决于对自我 / 身份之威胁的严重程度。若你深深观察自己的反应，会意识到它们全部由生存决定。你有的每一个念头、采取的每一个行动，都围绕着自我形象的生存。</p>
+<p>现在，想象你能重新编程这个过程，让相反的事发生。若当你停止追求有意义的目标时感到受威胁，会怎样？受威胁到达成目标并不需要太多自律，因为它只是你是谁的一部分？</p>
+<p class="one">改变之所以难，是因为模因想活下去；追求会改写身份的目标时，头脑会像遭遇攻击一样防御。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>你逃不出这场心智博弈，但可以掌握它</h2>
+<p class="lead">毫不费力的自律发生在：成为最高版本的自己的欲望，压过最低版本的自己的那些欲望。赢家和输家的核心差别是：输家害怕成功，赢家害怕平庸。</p>
+<p>一个并不认同自己是「身材好的人」的人，在承诺要健康时会感到受威胁。你也许不会有意识地认同自己是「身材不好的人」，但你认同一个身材不好的人会有的偏好、习惯和能力（自我的属性）。于是头脑开始发送警告信号：和朋友出去玩会怎样？一边看 Netflix 一边吃夜宵会怎样？不去散步、而是躺在沙发上放松会怎样？即便是小事……最喜欢的那顿饭上再加一块黄油会怎样？我真的必须放弃那额外的味道？而当出去、夜里放纵或躺在沙发上的机会真的到来，你能打破那个深深嵌入的模式吗？这些只是会进入身材不好的人头脑的数千个念头中的四个。然而，身材好的人会为相反的事感到受威胁。这让身材不好的人困惑，他们不理解。若身材好的人旅行到一个不容易找到干净食物和健身房的地方，他们会觉得所有成果都要消失。他们觉得若吃一次麦当劳，就会自燃。这大体是成功者的秘密。商人会在生意开始失去收入时觉得自己是失败者，强烈到他们会执着于战术、策略，以及堵住生意里的漏洞，直到收入开始增加。不解决那个问题，他们夜里睡不着。</p>
+<p>你是怎么走到这一点的？我们简短谈过：小时候，人们期望你按某种方式行动、思考和举止。你的父母受他们的父母和文化影响。父母的世界观在你还是孩子时传给了你。你开始长大，也许反叛过，但逃不出老师、同伴，以及在今天的世界里更糟的——社交媒体——的微妙编程。你可以在互联网上有效地搜索任何信息，并把自己编程进一个部落，而那个部落的一般行动并不有利于一个有意义、有用的未来。好事是：若我们想把脚本从「被成功目标威胁的人」翻成「被失败目标威胁的人」，可以有意识地用这个过程重新编程自己的头脑。他想教你如何把生存机制武器化。这样，你可以有意地认同那些会触发威胁反应、并把你推向正向的东西。你会得到结果，但仍会受苦，只是更令人印象深刻。第三节谈对此做什么。不要跳过去。你无法超越一场自己还没学会玩的游戏。话说回来，这不会一夜发生。你会有戒断。会有复发。但这些是他发现的、最有力的重造自己的办法。它们以某种方式重叠，并彼此协同。</p>
+<ol class="steps">
+<li><strong>你需要一个引力极强的理由；当那一个褪去，必须再找一个。</strong>他生命里最强烈的时期，出现在偶然撞见一个改变的理由之后。那个理由的拉力强到他无法聚焦于任何其他事，只除了实现人生的正向轨迹。问题是，这个理由不会永远持续。几个月后，你可能迅速发现自己又回到低谷，因为你让自动驾驶接管了。很难强迫出这个理由。你必须在一本书、一次对话或一次经验里找到它，而且发生在如此完美的时刻，以至于一切为你咔哒一声合上。你必须通过打破熟悉的过去和可预期的未来来发现它。对大多数人，刚醒来就会遇到一个触发行为的念头，于是以旧的自己开始这一天。你想到上班的通勤，它过去让你有压力，于是你把那种感觉带进现在，现在你有压力、心智收窄。级联继续。你体验过去的感受和行为，它们创造一个你并不想要的可预期的未来。只有在未知里，你才会找到把你射进人生下一阶段的新奇洞见。你怎样开始活在未知里？</li>
+<li><strong>你需要对「自己不想成为谁」变得残酷地觉察。</strong>你能做的最有力的可视化练习是这个：在接下来的一天里，看着自己当前的全部行动。全部看着。醒来做什么，白天做什么，夜里做什么。然后坐下来，用笔和纸写下：若继续做同样的事，生活精确会落到哪里。若你对自己诚实，答案大概会让你厌恶。而那份厌恶可以被当作超强燃料，在相当长一段时间里把你弹向正向，直到你需要一个新的理由。这里的问题是，大多数人不诚实。它并没有真正打中他们。为什么？因为做这个练习的那个自我，就是被评估的那个自我。你在请当前身份诚实地评估当前身份正走向哪里，但当前身份在生存上有兴趣不要把这件事看得清楚，因为看清楚意味着死亡。你把打击弄软。你合理化它。你想象未来也许会拯救你的变量，于是现在改变并不真的重要。为了让这个练习有效，你必须能接收诚实的答案。你必须观察现实生活里的人，好真正看见未来看起来像什么。而且，你需要某件已经制造裂缝的东西。这样当你做这个练习，它会把你直接劈开。什么制造裂缝？对大多数人，必须先发生某件灾难性的、真实的事，他们才会改变。车坏了，或一次健康惊吓，或父母去世，或一段关系结束，让你想练得超级壮。那就是制造裂缝的东西。你不能心不在焉地活着。让我们解决这个。</li>
+<li><strong>你需要比身份能重新校准更快地改变环境。</strong>旧的自己部分储存在周围环境里。你在网上关注的人。你的床。你的例行。你交往的人。这是很大的一件，也指向为什么那么多人没有到达他们想在生活里到达的地方。身份常常被社会地编程。同一个人在两个不同的朋友圈里，会像两个人一样行动。更进一步，当你登录社交媒体，也会变成另一个人。这里最简单的动作是清空手机，或换一台新的。一旦做了，只下载必要的。不要回到过去用的同一批社交媒体平台、账号和网站。许多成功者会做的更难的动作，是在一个新地方待一周，即便只是离你几小时车程的一间 Airbnb。你只是必须打破同一天被一遍遍重复的循环，办法是去掉维持那个循环的触发。除此之外：若你想快速改变生活，最有用的事是把头脑浸入未来自我的环境。不带判断地，让心理沐浴在那个人会有的意见、信念和教育里。一开始，作者只是对开始一份生意好奇。他搜索课程，上过几门，但直到他读的一切、散步时看的每条视频、在社交媒体上关注的每个人、以及所有对话都是关于生意，事情才真正发生。他会捡起技巧和窍门，但更重要的是，他觉得若自己不在建造一份生意，就不适合所处的环境。身份通过学习被创造。若你一直在反应，或觉得自己什么都懂，你就无法学习。你必须愿意暴露于自己不同意的视角，并试着理解它们。</li>
+<li><strong>你需要加大冲动与反应之间的缝隙。</strong>今天打破模式，否则明天你会重复这个回路。开始从旧模式脱离的方式，是什么都不做。对，什么都不做。这是你能实时打断生存机制的唯一办法。其他一切，从找到一个理由到改变环境，都发生在「想保持过去的自己」那股冲动的时刻之外。它们创造更好的条件，但在你的手伸向手机的那 3 秒里帮不上忙。你的工作是饿死那个正在试图生存的旧自我，不给它通常收到的反馈。这是一项困难的练习，但你必须全天观察和检视自己。你是否只是在自动驾驶上重复昨天？当你读到一个意见或信念，你会在脑子里和他们争论、说他们有多错，从而进一步巩固自己的立场吗？当你和这种不舒服的感觉坐在一起、不做决定，你就在训练神经系统耐受冲动与行动之间的缝隙。从那个中性状态，朝正确方向做一个有意识的选择会容易得多。训练这条缝隙的办法有很多，眼下也很流行：冥想、寒冷暴露、禁食，等等。任何帮你延迟满足的东西都有用。但在他看来，最有冲击力的，是练习某种 24 小时的冥想。你成为观察者。你从更高的层次运转。你试着非常擅长像训练一块肌肉那样扩展和收缩头脑。你拉远以便清晰思考，拉近以便行动。问题是，人们生活在一种永远拉近的状态里。生存模式。注意到它。对它什么都不做。中和冲动，选择自己的方向。</li>
+</ol>
+<p class="one">把生存机制转向你想成为的人：一个足够强的理由、对不想成为谁的残酷觉察、比身份更快改变的环境，以及冲动与行动之间的缝隙。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三章</span>赢了这场游戏，你才会发现它是错误的游戏</h2>
+<p class="lead">你能获得的最伟大特质，是对真正重要的事以巨大的强度去工作；更重要的是，当那些事没有做成时，奇妙地不为所动。</p>
+<p>若你聪明，你已经注意到某件事。我们用另一场生存游戏替换了原来那一场。也就是说，我们用另一种受苦的来源替换了原来那一种。当然，学习如何把自己压进一份超级成功的生意或一身好看的体格，在他看来，好过把自己压进一个超重和贫穷的坑里；但问题是：生意所有者会一直不快乐，直到达到某个金钱水平，比如 1 亿美元；但即便达到那个数字，他们仍有同样的身份。若他们不增加数量并继续工作，仍会不快乐。健美者也会这样。他们在拿到职业卡之前不会快乐；除非他们是谁发生转变，他们会继续把目标杆往前移，直到一场存在危机迫使他们改变。这是那么多人错过的关键一块。你肯定认识许多生意或健身网红，代表这种用更多工作淹没自己缺乏满足的原型。</p>
+<p>于是，目标是玩这场生存游戏——因为持续成长会带来大量满足（若你停滞，生活会很糟糕）——但你也必须超越这场游戏。当事情没有做成时，你大体上不为所动。那么，一个人怎样变得不为所动？你不能试图去达成那个，因为那个「受困扰的自我」试图成为「不为所动的自我」，本身只是另一种生存策略。那个说「我要从结果中抽离」的人，刚刚把「不执着于结果」变成了他们执着的那个结果。于是它成为受苦的轴。蛇咬住了自己的尾巴。</p>
+<p>这里有一个大陷阱……过早的超越。你读到抽离或灵性，立刻与它认同，因为它听起来像一种「更高」的运转模式。这是一场谁更开悟的地位游戏。实际上，这是回避。他曾犹豫要不要把这一节放进信里，因为大多数人必须先花多年深深执着，执着才会变得足够可见，以至于能被看穿。他知道内容理应立刻提供某件可行动的东西，好让你得到伪装成学习和成功的廉价多巴胺冲击，但这是一个长达十年的项目。然而，你可以做的是这些：</p>
+<ol class="steps">
+<li><strong>继续加大冲动与反应之间的缝隙。</strong>训练你的心理肌肉。扩展和收缩头脑，并觉察它。非常熟悉那些意识状态感觉起来像什么。</li>
+<li><strong>区分痛和苦。</strong>痛是生活的一个特征。苦是身份拒绝接受这件事。变得更有意识、更开放，并不会去掉痛，但会去掉第二层。收入下降的商人仍会感到那一拳，但他不必感到随后的螺旋：「这不该发生在我身上，我是失败者，我的生活毁了。」</li>
+</ol>
+<p>强烈而不为所动的人格是有力量的。它接近人类在物质和精神两个平面上发展的顶点。他们是行走的矛盾体。他们足够害怕平庸，因而努力工作；又足够不为所动，因而不在事情没有做成时崩溃。能同时握住两股对立的力量，是成熟头脑的标记。他希望有一天你能掌握那种状态。在此之前，感谢阅读。</p>
+<p>— Dan</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2048462348676124766">Life is a mind game. Here's how you win.</a>，2026-04-27 02:00（Asia/Shanghai）。文中的模因（道金斯原义）、两种生存，以及「过早超越」的陷阱，均出自该篇正文。</p>
+<p class="one">先学会玩这场生存游戏，再超越它：用力做重要的事，事情没做成时也不崩溃。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>两种生存</td><td>身体生存复制基因；心理 / 概念生存复制意识里的信息，保存非身体的身份。</td></tr>
+<tr><td>模因</td><td>道金斯原义：从头脑传到头脑的文化单元；制度和意识形态是它们的生存机制。</td></tr>
+<tr><td>不为所动</td><td>对重要的事高强度工作，同时在事情没做成时不崩溃；不是把「抽离」再当成一个执着的目标。</td></tr>
+<tr><td>过早的超越</td><td>读到抽离或灵性就立刻认同，把它当成更高的运转模式，实际上往往是回避。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-04-27 02:00，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2048462348676124766">https://x.com/thedankoe/status/2048462348676124766</a> —— 全文</li>
+<li>文中模因的定义归给理查德·道金斯，出自该篇正文。</li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。1 亿美元、职业卡等数字与原文一致。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何变得有创意到几乎犯规 / How to become so creative it feels illegal · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 干扰太多</a></li>
+    <li><a href="#c2">二 · 你不是无聊，你是过度刺激</a></li>
+    <li><a href="#c3">三 · 7 天方案</a></li>
+    <li><a href="#c4">四 · 你需要有东西可创造</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：如何变得有创意到几乎犯规 / How to become so creative it feels illegal" width="1920" height="768">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>如何变得有创意到几乎犯规 / How to become so creative it feels illegal</h1>
+  <p class="sub">创造力被干扰埋住，而不是天赋缺失；一份 7 天方案，加上一个真正重要的项目，会让头脑重新活过来。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-03-25 23:17（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2036824811712942576">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">过去几周，作者觉得头脑完全被炸糊了。你知道那种感觉：同时在想什么都没有、又在想所有事情。你试着思考、头脑风暴、或想出一个好想法，无论怎么用力，脑子里什么也没有。</p>
+<p>这更像是认知的燃尽，而不是情绪的。他还可以继续工作，但不觉得自己很像人。可能是压力；可能是太多 AI（他最近一直在玩 vibe coding 的老虎机）；可能是掉出了写作例行（这又来自把焦点转到公司的其他问题，再导致更多压力）。就在上个月，好想法和写作对他还像呼吸一样容易。他可以坐下，把心里的东西写出来，并感到那是有质量的、接近原创的思考。这种感觉拖得越久，就越会自我叠加。为什么我写不出来？我的想法都去哪了？我怎样才能回来？</p>
+<p>这封信的首要目标，是给读者和他本人一份指南，帮我们回到最有创造力的状态——你会发现这非常重要。次要目标，是说明即便你并不觉得自己是「有创意的人」，也可以进入一种极其愉悦的意识状态。类似心流，但可能更强。你不是在一门心思地刷完一堆任务，而是用完全不同的方式看世界，像一只第一次看见草地的狗。第三个目标，是给你一份 7 天方案。若你严格照做，会从头脑炸糊走到活过来。它非常简单，你可能会嗤之以鼻。但他建议你试试，因为大多数人不会。虽然简单，做起来会难，但作品质量会大幅改善。</p>
+<p>因为在今天的世界，创造力是最稀缺的资源。任何人都可以造任何东西、想任何东西、写任何东西。会在生意、写作、艺术，以及总体生活质量上赢的人，一如既往，将是那些能走最有创意之路的人——那条没有别人考虑过要走的路。</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一章</strong>你没有想法，是因为干扰太多：收窄头脑的三件事。</li>
+<li><strong>第二章</strong>你不是无聊，你是过度刺激：无聊、多巴胺和清晰。</li>
+<li><strong>第三章</strong>一份 7 天方案，把节奏慢下来，重新感到自己活着。</li>
+<li><strong>第四章</strong>要有创意，你需要有东西可创造：一个有意义的项目作为框架。</li>
+</ul></div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>你没有想法，是因为干扰太多</h2>
+<p class="lead">「我不是一个有创意的人。」这句不幸的、常常未经想过的话，让创造力看起来像某种天赋或技能。在某些方面它是，但在核心处，创造力是一种自然的存在方式。它是一种意识状态。每个人都有这种容量，只是它会随着时间被埋住。</p>
+<p>它是怎么被埋住的？被任何收窄头脑的东西。创造力是一种非常开放、放松的状态，你在其中看见并非立刻明显的连接、模式和可能性。它是注意到未被注意之事的行动，这与大多数人对创造力的想象不同：他们以为是从无到有地造出某物。在作者看来，有三件「收窄头脑的东西」：</p>
+<ol class="steps">
+<li><strong>条件作用是惊奇的敌人。</strong>当你想到创造力，你会想到孩子。他们用那么新鲜的眼睛看世界。若一个孩子让 ChatGPT 造一台传送装置，好带朋友去另一个星系，没有人会眨眼；若你这样做，人们会觉得你只是一个不懂「世界如何运转」的白痴。孩子还没有收到来自父母、老师和同伴的、不断叠加的负面反馈。他们还没有内化：必须按某种方式行事，才能融入一个破碎而无聊的社会。你必须上学。你必须尽力找一份高薪工作。你必须赞美这个神，若你不服从，就要下地狱。大多数人到 20 岁，就已经和所有人一样：同样的念头、行动和信念类型。他们走在被指派的人生路上，而不是自己选择去创造的那条。创造力要求轻轻握住信念，并在不立即拒绝或妖魔化一个想法的情况下对待它（而社交媒体上人人都那样做，因为它驱动参与度，并促成群体思维）。</li>
+<li><strong>把生产力当作优先，是一场必输的游戏。</strong>当朝九晚五在工业化时期成为一件事，生产力成了最高价值。每个人都变成只学会放上一块拼图的专家，因为若他们理解如何解决整件事，他们就会是创业者而不是雇员。今天，每个人都觉得自己在落后（而且坦白说，在一场不是你创造的游戏里，你永远追不上。创造力是唯一的出路）。你有一个永远悬着的截止日期。被压力控制的头脑只担心生存；当神经系统被截止日期统治，你看不见新的连接。若你的生活不是围绕优化和效率来结构（换句话说，若你不是机器人），所有人都会觉得你没用。但这恰恰是创造力所要求的：无用的游荡，真正的无聊，为正确的想法腾出空间——那个会带你走得比卡在同一场竞赛里的生产力兄弟们远得多的想法。把每个小时都排满的人，不会偶然撞见任何东西。这些优先事项本身，就会干扰创造性思维所需的条件。</li>
+<li><strong>无限输入，零处理时间。</strong>你的新陈代谢只能那么快。显然，若你吃太多，会开始感到慢，看起来也慢。是的，你会变胖。但大多数人没有意识到，这同样适用于头脑。他们觉得若一周不消费 10 个播客，就无法「跟上」，即便真相恰好相反：他们的心智新陈代谢没有时间消化信息。有一段时间适合用经过策展的信息来点燃更多想法，但若不严格控制，很快就会变得危险。创造力很少是输入的问题；但话说回来，你只能用冰箱里有的东西做饭。问题是，大多数人的冰箱里溢满了冰淇淋和汽水。</li>
+</ol>
+<p>顺便说一句，当时他们还有另一个挑战，正好两周后开始，叫做「用 14 天做出一套 2 小时内容系统」。它还带 14 条提示词，每天一条，而且它们不会替你写内容。那是一个密集的挑战，用来让创造的汁水流起来。结束时你会有自己独特的声音、一批不是垃圾的社交帖、一篇你为之骄傲的打磨过的 newsletter / 文章（若你曾想写 X Article），以及一项 AI 暂时替换不了的技能。早鸟价在 3 天后结束。</p>
+<p class="one">创造力是一种开放、放松的意识状态；条件作用、生产力崇拜和无限输入，会把它埋住。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>你不是无聊，你是过度刺激</h2>
+<p class="lead">「Dan，我一直很无聊，而且没有创意。」长期过度刺激和过量咖啡因，并不是无聊。你已经被炸得走到另一端，却把那种状态当成无聊，因为你太习惯欣快，欣快本身已经变得无聊。你简直没法再往前走，必须从另一边回来。</p>
+<p>真正的无聊（在戒断期之后）会做几件事。</p>
+<ol class="steps">
+<li><strong>无聊为新奇提供入口。</strong>心理学家荣格强调过阴影工作的重要——直面我们通常回避的、自己那些不舒服的面向。与无聊坐在一起，做的就是这件事。当理性头脑停止试图解决一切，它会激活突破性的洞见；它揭示外部条件作用之下真实的欲望；它为三个心流触发布置场景，让你更可能进入一段密集学习和建造的季节：深度体现——与不适待在一起；新奇——无聊迫使你寻找新的、更健康的刺激；不可预测——不知道虚空里会浮出什么。若你不知道生活里该做什么，也许你该什么都不做。不是所有人都会掉进去的那种默认的「什么都不做」，而是真正的无。</li>
+<li><strong>被剥夺时，大脑会上调多巴胺受体。</strong>享乐适应是你的心理恒温器。无论温度升得多高或降得多低，它总试图回到设定点。这造就心理学家所称的「享乐跑步机」：你总在朝下一个快感来源奔跑，但满足从不持久。每一次体验都成为新的正常，需要更强的刺激才能达到同样的情绪高潮。但当你剥夺自己的快感，相反的事会发生：享乐跑步机反转。缓慢地，然后迅速地，简单的愉悦重新变得可享受。你体验到佛教徒所称的初心。散步时你会注意到天空的细节，会注意到一顿做好的饭里迷迭香的痕迹。生活重新变得带电，本该如此。</li>
+<li><strong>你需要的不是动机，而是清晰。</strong>人类的全部问题，都源于人无法安静地独自坐在一个房间里。—— Naval Ravikant（原文如此引用）。无聊为意义建构创造空间，也就是处理和整合经验——大多数人没有意识到这种消化有多重要。在信息时代，现代技术制造「语境崩塌」。我们的头脑通过有意识的注意力，大约只能每秒处理 50 比特信息。当你把自己剥夺到无聊的程度，几乎被迫去面对这些年来被压制的所有问题。你需要坐下，注意头脑里发生了什么。会痛，但若你坐得够久，会得到一阵清晰，把你射进人生的新阶段。通过混乱，或对混乱的视角改变，秩序会出现。</li>
+</ol>
+<p class="one">你习惯的「无聊」常常是过度刺激；真正的无聊会让简单的愉悦回来，并为清晰腾出空间。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三章</span>一份 7 天方案，把节奏狠狠慢下来（如何重新感到自己活着）</h2>
+<p class="lead">好了，你明白了。创造力是一件了不起的事，你大概应当更多地优先考虑它。但怎么做？我们看着问题（过度刺激、过度承诺、头脑臃肿），设计一个能缓解这些的系统。事情不顺利时你就是这样做的；但当你卡在这种心智收窄的状态里，首先很难识别问题是什么，更难改变行为。这就是这样一封信可能有帮助的原因：它打上一束觉察的光（你无法向 ChatGPT 询问你想不到要问的事）。</p>
+<p>我们不需要一次完整的「多巴胺戒断」，但需要承诺。如前所述，这非常简单。这会让有些人觉得自己高于它而不去试。他非常不鼓励那种想法。那也是你不那么有创意的原因之一。</p>
+<h3>第 1–2 天：迅速减少输入</h3>
+<p>这相当于给头脑做间歇性禁食。这些都很重要，即便感觉不对也没关系。</p>
+<ul>
+<li><strong>给工作日加上严格的时间块。</strong>若可以，这一周把工作限制在每天 4 小时。若不能，也没关系。设一个标示结束的闹钟。响了就结束。没有「最后再做一件」。你的工作是：不工作时，不去想工作或生产力。你在练习让某件事在没有焦虑的情况下感到未完成。</li>
+<li><strong>切掉你主要的输入来源。</strong>像夜里柜子里的垃圾食品，选出那个你最无意识伸手去拿的来源。可能是通勤时的播客、睡前的滚动，或早上的新闻。用「无」替换它。坐在安静里。听一个想法。</li>
+<li><strong>去散步。</strong>不是因为会有什么魔法，而是因为想法在运动中被捕捉。不戴耳机。见鬼，甚至把手机留在家里。这第一次散步对你可能不会有太大作用，但相信这个过程。</li>
+</ul>
+<p>就这些。三个简单的改变。从心理上说，去掉持续输入，让大脑的默认模式网络（头脑的「游荡」系统）可以开火。这个网络负责随机洞见、自我反思和想象未来。你在消费时，它无法被激活。</p>
+<h3>第 3–4 天：消化已经在那里的东西</h3>
+<p>既然你已经造出空间，东西会开始浮上来：未完成的念头、被压制的感受、随机的连接，以及你忘了它们存在的想法。头脑终于有时间分解它一直在收集、却什么也没做的东西。在这个阶段（同时保持第 1、2 天做的事），我们练习注意现实更深的层次。</p>
+<ul>
+<li><strong>慢慢读一章书。</strong>你不是要读完它或学到什么，而只是试着注意哪一句话让你停下思考。当它发生，把书放下。坐着，想想那一行为什么击中你。在作者看来，这是最好的阅读方式。不要急着读完一本书，只要拿到你需要的，就放下。那一个想法对你的影响，会大过整本书。</li>
+<li><strong>什么都不做地坐 10 分钟。</strong>你可以称之为冥想，当然可以，但他不希望你用冥想应用或任何引导呼吸技术。只是坐在某个地方，让头脑做它想做的。一开始会混乱，但那就是消化在发生。不要对它做任何事。只是坐着。</li>
+<li><strong>继续散步。</strong>同样的规则，不戴耳机，没有任何刺激。但这一次，试着真正去看。这些东西你经过一百次了，可你注意过人行道的细节、树枝的结构，或天空的广阔吗？作者打赌你上次散步甚至没有抬头。</li>
+</ul>
+<p>我们试图做的，是松开你对潜意识的抓握（那个在后台工作、并浮出「啊哈」时刻的东西）。从任务导向的工作里走开，是做这件事最好的办法。而若那些洞见的时刻导向一个让你能做更好、更高杠杆工作的想法，那么，你岂不是通过「不工作」做成了更多？</p>
+<h3>第 5–6 天：重新对生活感兴趣</h3>
+<p>作者常常想：当人们说自己「找不到任何有趣的东西」，他怀疑他们是否真的朝周围看过。一切都有趣。只是你的头脑被无意义的东西占满，以至于你注意不到。到这时，心智的雾应当正在抬起。你感到锐利了一点，颜色更鲜明，对话更有趣，小事情重新变得有意义。你走到外面，终于又只是享受一口新鲜空气。</p>
+<ul>
+<li><strong>相信想法会回来。</strong>抵抗把一切都记下来的冲动。若它重要，它会找到回到你这里的路。当你有一个有趣的念头，让它自己演完。待在那条意识流里。不要伸手去拿手机。在一个人们不信任自己头脑的世界里，学会信任你的。</li>
+<li><strong>有一次真正的对话。</strong>不是开会前 5 分钟的「叙旧」，也不是为了形成商业连接的「社交」。我们在这里试着不去表演。听别人的视角，并尽量在场。你的大脑也许会亮起来。</li>
+<li><strong>把散步延长。</strong>你也许会发现自己不想停下来。</li>
+</ul>
+<p>在这个阶段，你的多巴胺受体正在重新敏感。你开始因为某件事本身有趣而去做它，这是创造产出的一个巨大预测指标，并完美通向第 7 天。</p>
+<h3>第 7 天：用已经浮现的东西去创造</h3>
+<p>大多数人试图从耗尽的状态去创造，然后奇怪为什么一切都感觉是被迫的。作者很熟悉这种感觉。过去 5 年，他几乎每周写一封 newsletter。但上个月，他找不到要写什么。感觉是被迫的。他已经掉出了创造性的生活方式。现在我们已经花了六天制造空间、处理、让连接形成，你可以从充裕而不是义务中创造。</p>
+<ul>
+<li><strong>在没有计划的情况下做点什么。</strong>写，画，录一段 20 分钟的语音，或不用菜谱做饭。唯一的规则是没有规则。不要战略思考，也不要试图找到完美的角度。开始一条线，跟着它走。</li>
+<li><strong>不要分享它。</strong>他知道这和他平时宣扬的相反，但我们需要记起：在没有无声的意见影响方向时，那是什么感觉。注意「做出一件属于你的东西」的感觉。至少 24 小时之后，若你想回来并把它发到某处，请便。</li>
+</ul>
+<p>若你不知道该发什么或创造什么，同样，写作 / 内容系统的挑战当时快开始了。我们在这里做的，是把生成性思考（产生新想法）和评估性思考（判断和编辑它们）分开。人们典型地试图同时做这两件事，但这样一来，你会压制生成的潜能。</p>
+<p class="one">先减少输入、消化已经在那里的东西，再对生活重新感兴趣；最后从充裕而不是义务中创造。</p>
+</section>
+<section id="c4">
+<h2><span class="no">第四章</span>要有创意，你需要有东西可创造</h2>
+<p class="lead">还记得小学的拼写测验吗？每当他学会一个新词，就会开始在各处听到那个词。他第一次看见一辆从没见过的车，也是一样：看见一次，然后到处都是。接触某些商业机会时也一样。他甚至不知道它们存在，因为被弄得相信朝九晚五就是全部；一旦开始探索，他就到处都看见它们。</p>
+<p>这是创造力最重要的单一催化剂。它是我们头脑里的网状激活系统（reticular activating system）。它过滤我们收到的数百万输入，并把那些匹配你已无意识内化为「这很重要」的东西浮上来。你需要一个有意义的项目去做。你需要一个问题去解决。你需要一份生意去建造。你需要去创造：一篇长文，一个设计，无论什么。你在创造一个透镜，用来重新编程自己的头脑。</p>
+<p>因为若你是你已接受进头脑的那些想法的总和，而你接受的想法基于你认为重要的东西，而曾经对你重要的，只有工业文化渗透进父母、老师和同伴的学校、工作和退休——那么，追求一种稀有生活的主要办法，不过是质疑并选择对你重要的是什么。当你有一件重要的事——一个项目、设计、产品——甚至街上偶然听到的一段对话都会成为创造的燃料。你读一本书，一句话会朝你跳出来；另一个人读同一本，却不会有同样的效果。</p>
+<p>没有项目，头脑就是一条在开阔水面上漂的船。我们走过的 7 天方案平静了风暴，但即便海面平静，若你没有方向，你也只是在漂。这很舒服，但某个时刻你会想做点什么。</p>
+<p>那么，什么构成一个好的框架？什么让一个项目值得被创造？</p>
+<ul>
+<li><strong>它必须对你是尚未解决的。</strong>它不必完全原创或新奇，但必须是一项挑战。必须有某件你还不知道答案的事，好让潜意识成为相关而有用的想法的磁铁。</li>
+<li><strong>它必须对你重要。</strong>你的模式识别由情绪投入驱动。一个你因为「纸面上看起来不错」而选的项目——比如一个你其实并不在乎的高薪学位——不会激活和那个真正让你夜里睡不着的项目相同的雷达。</li>
+<li><strong>它必须可分享。</strong>换句话说，它必须采取某种形式，必须存在于现实中。可以是文字、视觉、代码、一次对话、一份生意，或一顿饭。你必须把脑子里抽象的念头落到现实里，并检验它们的价值。我们在这里不是只想象自己做不到的事。</li>
+</ul>
+<p>那就导向最后一个问题：你如何找到这个有意义的项目？它需要一点挣扎，并不愉快，但若你把问题反过来，会有帮助。你深深地想一想，自己目前为了填满时间而忍受的那些无意义的项目、任务和活动——因为若你没有投入某件有意义的事，你觉得自己的生活会落到哪里？若你培养出对「自己在生活里不想要什么」的深度觉察，那就开始创造你的框架。你会开始在各处看见它。而一旦你看见了，朝相反方向移动就会容易得多。</p>
+<p>— Dan</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2036824811712942576">How to become so creative it feels illegal</a>，2026-03-25 23:17（Asia/Shanghai）。文中的荣格、享乐跑步机、默认模式网络与网状激活系统，以及被如此引用的 Naval 那句「独自坐在房间里」，均出自该篇正文。</p>
+<p class="one">一个对你尚未解决、真正重要、并且会落地成真的项目，会把头脑重新编程成创造的透镜。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>收窄头脑的三件事</td><td>条件作用、把生产力当作优先，以及无限输入却没有处理时间。</td></tr>
+<tr><td>享乐跑步机</td><td>快感很快变成新的正常，需要更强刺激；剥夺快感时，简单的愉悦会回来。</td></tr>
+<tr><td>默认模式网络</td><td>头脑的「游荡」系统，负责随机洞见、自我反思和想象未来；消费时无法被激活。</td></tr>
+<tr><td>网状激活系统</td><td>过滤海量输入，并把匹配「这对你重要」的东西浮上来；所以你需要一个有意义的项目。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-03-25 23:17，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2036824811712942576">https://x.com/thedankoe/status/2036824811712942576</a> —— 全文</li>
+<li>文中的荣格阴影工作、享乐适应、「每秒约 50 比特」的注意力限度、默认模式网络和网状激活系统，均出自该篇正文。Naval 那句关于独自坐在房间里的话，按原文所署引用，虽然它通常被归于帕斯卡。</li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。文中「正好两周后」开始的 14 天内容系统挑战，以及 3 天后结束的早鸟价，是相对于 2026-03-25 这篇发布时的预告；源文本没有附报名链接，译文也不另补。Naval 名下的那句引语按原文保留归属。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

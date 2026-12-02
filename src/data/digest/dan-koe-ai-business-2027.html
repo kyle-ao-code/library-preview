@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 年最赚钱的 AI 生意 / The most lucrative AI business to start in 2027 · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 你要么成为创作者，要么为创作者付钱或干活</a></li>
+    <li><a href="#c2">二 · 一人创意团队</a></li>
+    <li><a href="#c3">三 · 若你是我的客户，我会这样打造品牌</a></li>
+    <li><a href="#c4">四 · 如何拿到第一个客户</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：2027 年最赚钱的 AI 生意 / The most lucrative AI business to start in 2027" width="2912" height="1165">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>2027 年最赚钱的 AI 生意 / The most lucrative AI business to start in 2027</h1>
+  <p class="sub">最赚钱的技能从来都是抓住注意力：要么用它做自己的生意，要么成为别人的一人创意团队。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-11-04 01:06（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2117664712532123680">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">最赚钱的技能，从来都是抓住注意力。原因很明显：如果你的目标是赚更多钱，软件写得再好、书写了三年撕掉无数稿、你再努力自我提升去增加职业机会，都不够。如果没有人知道你是谁、你提供什么，他们怎么可能付钱给你？</p>
+<p>也就是说，无论你做什么工作、建什么生意，抓住注意力并获得客户，才是决定成败的第一件事。这对你自己的生意适用，对别人的生意也适用。而且别人会愿出高价，请你替他们做这件事。</p>
+<p>随着岗位安全感下降，人们面前大致剩三条路：抱怨生活不公然后什么也不做；再学习、再受教育，去找一份更好的工作；或者开始去做那份自己一直想做的生意。会选择第三条的人，多到离谱。</p>
+<p>而他们起步的方式，正是社交媒体上所有人都在喊的：做一个个人品牌。因为注意力是有限资源，而且只会越来越稀缺。人可以再赚到钱，却要不回已经花掉的注意力。</p>
+<p>作者说，这封信要教你如何在社交媒体上掌握「抓住注意力」。至少在未来几年，你在赚钱这件事上不会那么发愁。学会之后，你可以用社交媒体给自己的生意供能，也可以成为「一人创意团队」，帮那些愿出高价买这项技能的公司干活。</p>
+<p>文中有一处推广：他与 Hussain Ibarra（Substack 订阅从 2600 做到 20100）合作，教人写读者真正想读的 newsletter 和文章。若你考虑过做 Substack，或想把 X Article 写得更好，可到<a href="https://eden.so/workshop">这里报名</a>，费用 49 美元，但要教的技能，按他的说法能赚回远不止这个数。文末再次提到，这场工作坊在 11 月 10 日举行。</p>
+<div class="box idea">
+  <div class="lab">这篇长文怎么读</div>
+  <ul>
+    <li><strong>第一章</strong>用数据说明：注意力在社交媒体，创作者经济正在扩大。</li>
+    <li><strong>第二章</strong>提出 2027 年最赚钱的一人 AI 生意：做自己的创意团队，或做别人的创意团队。</li>
+    <li><strong>第三章</strong>按「如果你是我的客户」把流程走一遍，并给出可复制的问题和提示词。</li>
+    <li><strong>第四章</strong>用「无需许可的学徒」方法拿下第一个客户。</li>
+  </ul>
+  <p class="small" style="margin-bottom:0">给 AI 用的提示词保留英文原文，并附中文对照，便于直接复制。文中的金额、年份和百分比与原文一致。</p>
+</div>
+</section>
+
+<section id="c1">
+<h2><span class="no">第一章</span>你要么成为创作者，要么为创作者付钱或干活</h2>
+<p class="lead">数据已经几乎无法忽视。</p>
+<p>高盛（Goldman Sachs）预测，创作者经济将从 2023 年的 2500 亿美元，增加到 2027 年的 4800 亿美元，几乎翻倍。2025 年，创作者的广告收入约为 1850 亿美元，这是他们第一次超过传统媒体。美国品牌在 2021 年在创作者身上花了 139 亿美元，IAB 预计 2026 年会到 439 亿美元，大约五年里变成三倍。</p>
+<p>荒唐——作者自己既是创作者，也为创作者工作过，也付钱给创作者，他觉得现在的报价疯了。大量风险投资砸进来，一条 reel 或 YouTube 上 60 秒的时段就能开到几千美元，而且 90% 的时候并不带来结果。</p>
+<p>重点是：注意力现在在社交媒体上，不再在广播、电视或新闻里。无论你想做谈论自己兴趣的生活方式生意，还是下一只独角兽创业公司，发内容几乎已经是默认的获客方式。</p>
+<p>公司要扩张时，会把数百万美元投进联盟和合作活动。作者不断看到 Hormozi 的广告，说他们每个月付给创作者超过 100 万美元来推广 Skool。更不用说 Hormozi 本人就是创作者，这对 Skool 的增长帮助极大。</p>
+<p>「创始人主导的营销」（founder-led marketing）成了创业圈的时髦词，意思几乎就是：增长创业公司最新最好的办法——你也猜到了——是做个人品牌、发内容。作者补了一句：他们大多数人其实做得很糟，你大概该开始用 <a href="https://eden.so/">Eden</a> 做研究、做出差异，并发布。</p>
+<p>这对你意味着什么？无论你打算为自己工作、已经有生意，还是想为别的生意干活，最该学的赚钱技能都是抓住注意力。放到数字世界里，这项技能就是做内容——做好内容，而不是无限的垃圾内容（slop）。</p>
+<div class="box warn">
+  <div class="lab">爆款不等于品牌</div>
+  <p>你即使掌握了抓住注意力的技巧，也不等于真的抓住了它。一条推文或 reel 有 100 万次浏览，其余每条只有一千次，这样的爆款没有用。它说明内容还行，但品牌不存在。两者都需要。你可以一直追病毒式传播——大多数人就是这么做的，也因此败得很惨——或者你可以建起一个让人忍不住往里走的内容世界。</p>
+</div>
+<p class="one">注意力在社交媒体；只追爆款而不做品牌，等于还没真正抓住它。</p>
+</section>
+
+<section id="c2">
+<h2><span class="no">第二章</span>一人创意团队</h2>
+<p class="lead">内容领域正在发生一次巨大的转移。在作者看来，一个人能做的最赚钱的 AI 生意，是两条路。</p>
+<p>他是 Eden 的创始人。这是给创作者和数字生意用的工具：研究容易传播的想法，规划并排期内容，售卖数字产品，运营邮件列表。他说这不是推销，而是要指出他们几乎独有一批数据——知道哪些主题、钩子和内容风格，在数十亿条帖子里管用。自由职业者和代理机构也用它来运营客户的个人品牌，从内容、邮件营销到数字产品发布和漏斗。</p>
+<p>他们和这些内容机构、媒介团队聊天，听到的话大致是这些（他注明是转述）：</p>
+<ul>
+  <li>「我们还没裁人，但大家的产出都上去了，不加人也能接更多活。」</li>
+  <li>「创作者和创始人请我们，是因为他们连想内容的时间都没有。他们要管团队、跑生意，需要专注。AI 能替他们写，但他们仍知道自己需要一个策略师或创意总监，比他们自己更会用 AI。这仍然需要创造力和思考。」</li>
+  <li>「AI 仍然写不出最好的帖，我也不认为它永远能写出来，但它能研究什么在奏效、理解策略，并写出已经差不多到位的草稿。我现在整天的工作就是审和改草稿。以前要 12 小时，现在 4 小时。」</li>
+</ul>
+<p>于是，最赚钱的一人 AI 生意，在他看来有两层。</p>
+<p><strong>其一</strong>，成为你自己的创意团队：做个人品牌，建受众，做数字产品，做邮件列表，并把这当作唯一焦点。他要你相信，即便有 AI，这也是一份全职工作。如果你是创作者，大概不会在没有团队的情况下去造软件。</p>
+<p><strong>其二</strong>，成为别人的创意团队：帮那些没有创意带宽、做不出不可替代内容的公司、创始人，甚至创作者。大多数创始人仍在发「公告式」内容，并不知道在网上建立影响力要花什么。</p>
+<p>换句话说，你成为自己或他人品牌的创意总监。若能做成，他看不出你为什么不能开出远低于一整支团队的价格：每月 1 到 3 个客户、收 1 万到 7.5 万美元，并非遥不可及——前提是你真正擅长并持续练习，不要让脑子把它当成下一次快速致富的机会。往营销里砸数百万的企业主，对这个价格不会眨眼。</p>
+<p>这个一人创意团队长什么样？你需要学哪些技能？</p>
+<div class="tw"><table>
+  <thead><tr><th>角色</th><th>负责什么</th></tr></thead>
+  <tbody>
+    <tr><td>品牌策略师（Brand Strategist）</td><td>负责定位和观感。会最先说：不要只追趋势、不要每条都想爆。增长和互动重要，但不能牺牲信任和权威。</td></tr>
+    <tr><td>内容策略师（Content Strategist）</td><td>和品牌策略师不是一回事。负责在各主题和定位里侦察什么内容在奏效，提议创作者下一步该发什么。深研帖子格式、YouTube 封面和标题结构、完播和传播。他们擅长把账号做大；但若不考虑品牌策略，创作者一旦停更，不会有人问他们去了哪。</td></tr>
+    <tr><td>内容写作者 / 社交媒体经理</td><td>起草推文、YouTube 或 Reels 脚本、X Article 和 Substack newsletter，做计划并发布。把内容策略师的想法和品牌策略师的方向对齐。</td></tr>
+  </tbody>
+</table></div>
+<p>这就能看清，为什么大多数人用 AI 做不成能持久的东西。他们仍把它当成快速致富：以为只要让 Claude 在没有方向和数据的情况下狂产脚本，就能神奇地和受众建立起连接。几乎没有人考虑品牌策略；有些人会考虑内容策略；大多数人只是把随机想法变成帖，然后祈祷它能表现好。这就是你的竞争，要脱颖而出并不难。</p>
+<p class="one">一人创意团队做两件事：要么经营自己的品牌，要么成为别人的创意总监——关键是策略，不是让 AI 乱产。</p>
+</section>
+
+<section id="c3">
+<h2><span class="no">第三章</span>若你是我的客户，我会这样打造不可替代的个人品牌</h2>
+<p class="lead">作者假装在给你做入职，好让你既能自己执行，也能照此把别人变成内容客户。</p>
+<p>如果你想成为创作者，可以自己走这套流程；如果你想为别人做内容生意（比如代写推文、为品牌写 Substack），这就是你把他们接进来的方式。拿下第一个客户的策略，放在第四章。</p>
+
+<h3>3.1 步骤一：入职通话，做出他们的「智识签名」</h3>
+<p>要把品牌和内容做独特，你需要相当多来自对方的上下文。拿下客户之后，约一次通话，把你需要的都采访到。把通话录下来，好保存转写，并拿去和 AI 对照。</p>
+<p>如果这是为你自己的品牌做，作者已经准备了一份测验 / 提示词，并附带一个 30 天创作者 sprint 课程。它会根据当下正在传播的内容，再混上让你独特的部分，为你生成策略。可在<a href="https://eden.so/sprint">这里尝试</a>。</p>
+<p>下面这些问题，可以问客户，也可以问自己。你也可以把它们贴进 Claude，让它把信息从你嘴里掏出来，存成一份随时可用的品牌文档。</p>
+<p>所有这些问题都在塑造品牌。它们能衍生出内容主题，是你要在 6 到 12 个月里持续发的东西。有人看到会问：「我怎么在一条帖子里把这些都讲完？」你不用一次讲完。这是长期游戏，也是大多数人败得很惨的原因：他们想要快速的注意力和权威。那就祝他们好运。</p>
+<p>因为篇幅长，作者把这些以及更多内容放进了一份<a href="https://app.eden.so/w/dan-s-workspace/notes/bd8c9594-8ce6-4ae5-95a3-86fed3da148b?via=eden-f136db14df6d">综合提示词</a>，可以保存或复制到自己的工作区。</p>
+<p>问题大致分这些块：</p>
+<ul>
+  <li><strong>你帮助谁。</strong>你最想帮的是哪一种真实的人？他们眼下糟糕的一天是什么样？向朋友抱怨时会说什么——用他们的原话。他们已经试过、却没用的办法是什么？</li>
+  <li><strong>你的故事。</strong>你活过、而你的受众正在过的是什么？事情转变的那个时刻是什么（无论多小）？你建造过、尝试过、失败过或搞明白过什么？从大到小列出来，全都值得。你能指出的、属于你或你帮过的人的结果是什么？</li>
+  <li><strong>谁塑造了你的头脑。</strong>哪些人的书、帖子或视频你从不跳过？写出真实的人名和作品名。他们的哪个想法你总会回到，为什么？谁改变了你的思考方式，即便你现在已经不同意他们？</li>
+  <li><strong>内容支柱和独特视角。</strong>你可以聊上几个小时的是什么？全部列出来，哪怕看起来不相关。其中哪两三项对你最要紧？你对每一项的进入角度和别人有何不同（例如「从心理学切入」或「作为前护士」）？人们最常向你求教什么？你反复向人解释的是什么？</li>
+  <li><strong>使命与信念。</strong>用一句话：你想帮人做成什么？你相信、而你这个领域大多数人不相信的是什么？你觉得自己领域里哪条常见建议是错的？</li>
+  <li><strong>你反对什么。</strong>怎样的生活方式正在伤害你想帮助的人？你想帮他们逃出怎样的生活——用你自己的话回答。若可以去掉一个迷思或习惯，会是哪一个？（是习惯或观念，不是某个人或某家公司。）</li>
+  <li><strong>为什么偏偏是现在。</strong>世界上刚刚发生了什么、而大多数人还没注意到的变化？</li>
+  <li><strong>你要把他们带到哪里。</strong>跟随你五年之后，他们的日常生活是什么样？他们会骄傲地在简介里怎么称呼自己？在他们的故事里，你是谁（向导、记录旅途的人，还是走出去又带着地图回来的人）？</li>
+  <li><strong>规则和用词。</strong>你的理想读者每天相信并做什么？列出 5 到 12 条规则。你对自己的想法、方法或问题有没有命名？每个名字写上它的意思。</li>
+</ul>
+<p>把这些信息放在安全的地方，比如 Eden 里的品牌板，以便每次想帖子点子时都能对照。</p>
+
+<h3>3.2 步骤二：如果他们已经在发，抓取他们最好的内容</h3>
+<p>作者认为大家都会同意：AI 复制不了一个人的声音。哪怕接近了，也总会有一点点不对劲。这不是此步的目标。AI 处理公司声音还算可以，但个人品牌之所以「个人」，就是需要那一下独特性。</p>
+<p>采访他们、并拉入他们最好的内容，不是为了把全流程自动化，而是在建立关于这个人一切独特或值得注意之处的知识库。当你用 AI 做头脑风暴、起草或找点子时，会比从零开始容易得多。</p>
+<p>要拉取他们在各平台上最好的内容，把 Eden 通过 MCP 接到 Claude 或 ChatGPT，让它拉入他们的帖或其他正在传播的帖，给它他们的社交账号，并使用类似下面的提示词。同时也值得亲自看看他们在各平台的热门帖，找出可复用的模式。</p>
+<div class="prompt pair"><span class="tag">提示词 · 拉取并分析其最佳内容</span>
+<div class="seg"><button>复制</button><span class="lang">中文</span>从 [@handles] 拉取他们最好的内容。他们所在的每个平台各取 10 到 20 条。然后记下让他们独特的核心想法、带有个性的声音特点，并猜测一种足以把人聚集起来的世界观或哲学。本质上，把一切导致他们增长的东西记下来，整理成一份文档。</div>
+<div class="seg en"><button>复制</button><span class="lang">英文</span>Pull the best content from [@handles]. 10-20 posts from each platform they are on. Then, I want you to note down the core ideas that make them unique, the aspects of their voice that have personality, and a guess at what their worldview or philosophy is that could rally other people behind it. In essence, note down everything that led to their growth, and compile it into a document.</div>
+</div>
+
+<h3>3.3 步骤 2.5：如果你还没开始发内容</h3>
+<p>作为新手，这可能是你能做的最好的事。你必须明白：你的头脑，是被那些影响你最深的人塑成的。你最好的想法——那些将带来增长的想法——是你如何理解自己从别人那里采纳来的想法。这有点像「像艺术家一样去偷」，其实只是头脑的工作方式。</p>
+<p>智力的一个核心标志，是当你接触到一个新观念时，能替换掉正在运行你头脑的那些信念和想法。死守并不能带来有利结果的信念，则是愚蠢的标志。</p>
+<p>作者说，自己的头脑很大程度上是把 Naval、Leo Gura、Mihaly C、Steven Kotler、Ken Wilber 等人的想法捣在一起。这些想法在他脑子里的相互作用，再加上他自己的生活经验，才使他的想法成为他的。</p>
+<div class="box do">
+  <div class="lab">你可以这样做</div>
+  <ul>
+    <li>列出 5 到 10 个对你影响最深的人。如果他们本身是创作者，更好。把他们放进一个列表，好看到他们的全部内容，或直接与这些内容对话。</li>
+    <li>用上面同一条提示词，只是换成他们的社交账号。如果他们没有社交媒体，就请 AI 从网上和他们的书里抽取最好的想法。存成一份文档，放在安全的地方。</li>
+  </ul>
+</div>
+
+<h3>3.4 步骤三：做一张有研究支撑的内容地图</h3>
+<p>到这里，你已经有了足够的品牌上下文来做出独特的东西，也记录了可以复用、重新定位和复制的最好想法。现在要戴上「营销帽」——其实甚至不是营销帽，而是艺术家的帽子。</p>
+<p>大多数「创意人」讨厌去研究爆款帖、表现最好的 YouTube 标题，或根据更可能奏效的东西来做内容。作者认为，这只是你看问题的角度遮住了你实际在做的事：你是在收集参照。艺术家就是这样做的。他们有灵感板和参照来塑造作品。他们不是 1:1 复制，而是抽出模式和原则，让自己的作品更可能表现得好。</p>
+<p>坦诚说，你希望自己的作品成功。你只是觉得看数据恶心，并且认为那不是创造过程的一部分。醒一醒。</p>
+<p>做法很简单：用下面这条提示词，并把你已经做好的两份文档塞进去。作者在此加了一个声明：这封信里多次提到 Eden，是因为在他看来几乎没有别的工具能做这件事。社交抓取工具看不到一个以上账号里什么在奏效；像 GrokBot 这样的应用很出色，但只在 X 上工作。而你最好去研究自己还没在发的平台，才能拿到独特的想法。</p>
+<div class="prompt pair"><span class="tag">提示词 · 生成有研究支撑的内容地图</span>
+<div class="seg"><button>复制</button><span class="lang">中文</span>请做一张有研究支撑的内容地图：3 到 4 个独特而宽的内容支柱，再分出 5 到 7 个主题；这些主题既要基于正在奏效的想法，也要穿过我自己的独特视角，依据是 [@品牌文档] 和 [@内容文档]。每个主题再分出 5 到 10 个可能表现好的点子，每个点子再分 4 到 5 个角度。
+
+先看我的品牌和内容文档，抽出可能的支柱和我的视角，再用 Eden 研究这些主题在各平台上正在奏效的内容。我们要一张独特的内容地图，但也要把它与过去 6 到 12 个月已被证明有效的模式合并。
+
+把结果写成一份好读的文档。</div>
+<div class="seg en"><button>复制</button><span class="lang">英文</span>I want you to create a research backed content map: 3-4 unique and broad content pillars that branch into 5-7 topics that are both based on ideas that are working, through my own unique lens based on [@ brand document] and [@ content document]. Branching off each topic should be 5-10 ideas that are likely to perform well, with 4-5 angles branching off of each of those ideas.
+
+Look over my brand and content docs, pull potential pillars and my lens out of it, then use Eden to research what’s performing across platforms in those topics. We want a unique content map, but we want to merge it with patterns that have been proven to perform over the past 6-12 months.
+
+Put the output in an easy to read document.</div>
+</div>
+<p>这样你大约就有了 6 个月可用的内容点子。你可以让 Eve 或 AI 用前面做好的上下文起草，并依据正在奏效的结构来验证帖子。作者认为，很难否认这套流程会带来结果，也会让你把没有这样做的人甩开很远。整套流程也写在那份可复制的<a href="https://app.eden.so/w/dan-s-workspace/notes/bd8c9594-8ce6-4ae5-95a3-86fed3da148b?via=eden-f136db14df6d">文档 / 提示词</a>里，走完可能要花一点时间，但足够完整。</p>
+<p class="one">先建立独特的品牌上下文，再收集参照，最后做成一张能用半年的内容地图。</p>
+</section>
+
+<section id="c4">
+<h2><span class="no">第四章</span>如何拿到第一个客户</h2>
+<p class="lead">几年前，作者的朋友 JK Molina（在他看来，差不多是「成为 Twitter 代写」这一潮流的发起者）给他发了一条私信。</p>
+<p>大意是：「Dan，我知道你不想让任何人替你写，但我还是给你写了 10 条帖。你先发发看，如果喜欢，就让我再写，或者只给我一条推荐。」</p>
+<p>在做社交媒体之前，作者做过自由职业，冷启动开发是纯粹的地狱，他很讨厌。但收到这条私信时他意识到：这大概是任何人能用来拿下每月 2500 到 5000 美元内容客户的最好策略之一。你可以瞄准现在很忙的创作者、创始人，或正在为增长发愁的人。</p>
+<p>你可以把上面说到的一切，用一条提示词为他们做完，让它起草 10 条帖，再润色，然后每天发 10 条私信。如果你真的这样做，他很难相信你在一个月里拿不到至少一个客户。</p>
+<p>这就是「无需许可的学徒」（Permissionless Apprentice）做法：先为一个理想客户做免费的工作，再想办法放到他们眼前。如果私信不行，就公开做——在 X、Substack 或别的平台都行。</p>
+<p>他举了一个 reel 的例子：那人用这样的钩子把人拉进来——「Grant Cardone 需要一位新的创意总监，这是我的申请。他的内容看起来卡在了 2016 年。」Grant Cardone 回复「Hit me I’m stuck」（来找我吧，我卡住了），以及这条帖的互动，在作者看来证明了这封信里的大部分判断：眼下是一个巨大的机会。你已经有全部工具，去拿下这些客户、完成入职，并为他们做出出色的内容。</p>
+<p>希望这封信有帮助。— Dan</p>
+<p>他再次提醒：教人写出读者忍不住要读的 newsletter / 文章的工作坊在 11 月 10 日举行。若想把长内容当成一项技能来学，可从<a href="https://eden.so/workshop">这里加入</a>。</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2117664712532123680">The most lucrative AI business to start in 2027</a>，2026-11-04 01:06（Asia/Shanghai）。</p>
+<p class="one">先做出对方难以忽视的作品，再把它送到眼前——这比空洞的冷开发更有效。</p>
+</section>
+
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table>
+  <thead><tr><th>用语</th><th>文中的意思</th></tr></thead>
+  <tbody>
+    <tr><td>一人创意团队</td><td>一个人同时承担品牌策略、内容策略和写作发布，或为自己的品牌，或为客户。</td></tr>
+    <tr><td>智识签名（intellectual signature）</td><td>通过采访得到的、使品牌和内容独特的那套上下文：你帮助谁、你的故事、信念、反对什么、把人带到哪里。</td></tr>
+    <tr><td>无需许可的学徒</td><td>先为理想客户做出免费作品（例如 10 条帖），再通过私信或公开帖送到他们眼前。</td></tr>
+    <tr><td>创始人主导的营销</td><td>创业圈的时髦说法：用创始人的个人品牌和内容来增长公司。</td></tr>
+  </tbody>
+</table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+  <li>Dan Koe，X Article《The most lucrative AI business to start in 2027》（2026-11-04 01:06，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2117664712532123680">https://x.com/thedankoe/status/2117664712532123680</a> —— 全文</li>
+  <li>文中引用的高盛预测、2025 年创作者广告收入、IAB 对品牌支出的预测，均出自该篇正文，未另查原始报告。</li>
+  <li>工作坊报名：<a href="https://eden.so/workshop">https://eden.so/workshop</a>；30 天 sprint：<a href="https://eden.so/sprint">https://eden.so/sprint</a>；综合提示词文档：<a href="https://app.eden.so/w/dan-s-workspace/notes/bd8c9594-8ce6-4ae5-95a3-86fed3da148b?via=eden-f136db14df6d">https://app.eden.so/w/dan-s-workspace/notes/bd8c9594-8ce6-4ae5-95a3-86fed3da148b?via=eden-f136db14df6d</a>；Eden：<a href="https://eden.so/">https://eden.so/</a></li>
+</ul>
+<p class="small">说明：正文依据 X 返回的 <code>article.plain_text</code> 译出。给 AI 用的提示词保留英文，并提供中文对照。采访问题在正文中译成中文，完整英文问题清单见作者提供的综合提示词文档。机构团队的三句话，原文已标明是转述。</p>
+</section>
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何在 AI 大规模替代中活下来（并逃离薪水奴役） / How to survive AI mass replacement (&amp; escape wage slavery) · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 如何逃离薪水奴役</a></li>
+    <li><a href="#c2">二 · 成功的五种配料</a></li>
+    <li><a href="#c3">三 · 变得不可雇用</a></li>
+    <li><a href="#c4">四 · 用 15 分钟改变轨迹</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：如何在 AI 大规模替代中活下来（并逃离薪水奴役） / How to survive AI mass replacement (&amp; escape wage slavery)" width="1920" height="768">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>如何在 AI 大规模替代中活下来（并逃离薪水奴役） / How to survive AI mass replacement (&amp; escape wage slavery)</h1>
+  <p class="sub">真正的威胁一直是依赖别人生存；用五种配料做自己的事，并用 15 分钟开始一生的工作。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-06-23 06:29（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2069186019560394833">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">不幸的是，所有工作将在接下来的大约 5 秒里消失。至少，若你把社交媒体上嗓门大的人太当真，感觉会是这样——就像这篇文章的标题。</p>
+<p>你甚至可能把「反 AI」意识形态当成新身份，喊着「去他的 AI」，好让自己觉得在做改变，却并不真正改变行为、拓宽技能，或适应新世界——因为谁会想那样做？谁会想要成长？AI 并不是你以为的那种威胁。真正的威胁一直都是：你的生存和福祉依赖除自己以外的所有人。任何形式的技术总会威胁这一点。你的雇主和政府有他们自己的生存要照看；当某件事威胁到它，他们会降到更低的思考层次，迅速试图调和威胁。这是人性。你可以争辩他们「应当」关心你的福祉，但若你盲目信任他们会兑现，注定会非常、非常失望。</p>
+<p>AI 太大了，哭是控制不了的。在社交媒体上发你有多恨 AI，不会阻止工作被替换（不是说它们真的会被替换，先配合他一下），也绝对不会阻止成功所需的技能随技术一起改变。他希望这封信既给你视角，也给你一个潜在方案（它从时间的开端就存在了）。他有 4 个想法，关于薪水奴役、成为高行动力，以及为什么除非你从根本上改变自己是谁，这些想法都没有意义。结尾有一个短练习，含 6 个问题，也许会为你打开一种新的活法——即便它看起来简单。</p>
+<p>开始之前，两处自我推广（若你会因别人做推广而生气，可跳过）：<a href="https://eden.so/">Eden</a> 当时已有全平台（也包括 Substack）的社交排期，以及在任何平台上研究异常值帖，而且你可以通过 MCP 全部从 Claude 做——完整的内容工作流。首月五折。下一期个人品牌 bootcamp 在 7 月 8 日开始，学习 AI 时代人们真正需要的那套技能，以及如何定位自己的品牌和生意，可在报名日期前从<a href="https://eden.so/bootcamp">这里加入</a>。</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一章</strong>如何逃离薪水奴役：无聊的工作、被抽象化的奴役，以及为何要承诺做自己的事。</li>
+<li><strong>第二章</strong>成功的五种配料：行动力、品味、说服、坚持、迭代。</li>
+<li><strong>第三章</strong>就业的解药是变得「不可雇用」：环境、贴近现实的反馈，以及媒介重于代码。</li>
+<li><strong>第四章</strong>如何开始：用 15 分钟改变轨迹，并在明天发出第一条。</li>
+</ul></div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>如何逃离薪水奴役</h2>
+<p class="lead">薪水奴役，是做你并未选择的、无意义的苦役，为别人做，只为生存。他并不反工作。他认为工作是获得实践经验和技能的有价值垫脚石。但每当他「不好」地谈论工作，总会有人忍不住说：「你是白痴！我其实喜欢自己的工作！」那很好。他不是在对你说话（他也部分认为你在撒谎，只为避免面对自己的潜能，同时又对此无意识）。他是在对那些理解真正享受之心理、并且无法忍受这种念头的人说话：生命的三分之一做你并未选择的工作，三分之一精神耗尽到无法做任何值得的事，三分之一睡着……持续 40 多年。</p>
+<p>你看，享受、意义和满足来自活在能力的边缘。这一点被研究得相当充分。他不会引用出处。享受来自追求刚好高于技能水平的挑战：不至于难到焦虑，也不至于弱到无聊。电子游戏利用这一点。你接受刚好有足够挑战的任务，因为若你是 1 级角色去做 100 级任务，会立刻死掉并恨这个游戏。这是进入心流的单一最大驱动因素；若你能创造一种提高这种心流触发可能性的生活结构，享受就会充裕。</p>
+<p>工作的问题是：几个月后，你已经知道需要知道的一切。你只需打卡、做任务、再打卡离开。你觉得无聊。这违背你的本性。你感觉得到。注意力不再沉浸在任务里，转向「我还能做什么？」对大多数人，那个「还能做什么」并不包含一个有意义的目标。它包含打开手机、把头脑腐烂掉。很少有工作要求你持续提高技能，以匹配更大的挑战。爬职业梯子可能有帮助，但同样，你并不控制挑战的层级。你不是在做自己的项目。好奇、热情、目的、自主和精通注定会缺乏——而这正是心流的 5 个驱动因素。</p>
+<p>这和薪水奴役有什么关系？文明相当字面地由部落奴役其他部落建造。那种动态从未消失。相反，它被抽象进就业、法律和文化。社会本质上变成了一场金字塔骗局。底部的人比顶部多，从数学上不可能人人都在顶部。一个老板，多个雇员，依赖老板生存。</p>
+<p>我们大多数人带着工业标准长大：成为专家。把一个领域学得很硬。找一份高薪工作，好让朋友觉得我的儿子 / 女儿是成功的。既然你那样做了，你对过程的大部分保持盲目。你理解做那份工作的那一项技能，却没有试着理解付给你钱的系统。你没有把时间献给其他领域，于是不知道如何建造自己的东西。你只知道如何在别人的东西里填一个角色。不知不觉，你思考的能力被压碎，即便你在所选技能上曾被视为「聪明」。你赚一份体面的薪水，却并不感到财务稳定，于是被困在混乱的压力回路里。压力收窄头脑。想象一种你真的在建造自己的东西的生活，变得更加困难。你没有资本去做想做的事。没有时间做个人发展。而且你大概太累了（精神上，不是身体上），无法重新教育自己，因为醒着的大部分生命都在喂养别人的愿景。顺便说，那就是你如何在大规模替代中活下来：承诺做自己的事。</p>
+<p>问题是，奴隶不知道自己是奴隶。这远超薪水奴役。我们都以某种方式是奴隶，通常是意识形态和信念系统的奴隶。奴役关乎强制；当我们听到这个词，会想到身体形式。但薪水奴役是财务的。若你无法停止出现在工作上而不发生灾难，又没有技能去创造替代方案，你就符合奴隶的定义，无论「感觉」告诉你怎样。更糟的是，若你已经与工作认同，可能把这当成真正的攻击。你会感到威胁反应。你会想和他争论，那没关系，但这只会进一步证明这一点。他想你明白了。这很糟。他讨厌这种念头。让我们谈谈现在可能的是什么，以及你能为此做什么。</p>
+<p class="one">薪水奴役是为别人做你并未选择的苦役只为生存；活下来的办法，是承诺做自己的事。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>成功的五种配料</h2>
+<p class="lead">若你不创造一套例行，就会被指派一套。大多数人一生中的大部分时间，被训练去学他们不想学的东西，得到一份他们并不在乎的工作，为他们在日常生活里绝不想与之关联的人工作。</p>
+<p>他认为 AI、技术和社交媒体已经把我们加速到理解学校和工作不是唯一道路的程度；他也认为人们只是厌倦了周围世界那种纯粹的无意义。对那些厌倦默认道路的人，有五种配料能让你面向未来，即便 / 若所有工作都被替换，仍能做有意义的工作：</p>
+<ol class="steps">
+<li><strong>行动力</strong>——「只管去做」而不需要许可的能力。看见一个机会，在没有人要求你时就行动。</li>
+<li><strong>品味</strong>——知道什么值得放到世界上的经验。</li>
+<li><strong>说服</strong>——让人在乎你所做之事的技能，不要与操纵混淆。</li>
+<li><strong>坚持</strong>——理解错误不等于死亡，而且它们是必要的。</li>
+<li><strong>迭代</strong>——根据反馈朝目标纠错的过程（若某件事无效，学习并转向，直到成功）。</li>
+</ol>
+<p>眼下人人都执着于成为「高行动力」。他理解。这很重要。所有科技兄弟都在互相复制，说成为高行动力有多重要，这本身在发出他们是低行动力的信号。是的，你需要能朝一个目标发起行动。这是最能区分创业者和雇员的特质之一。创业者是把没有人要求过的东西放到世界上的人。但它只是创业拼图的一块。上面的 5 种配料实际上可以归结为两项技能：把它弄清楚的能力，以及知道需要做什么的经验。</p>
+<p>Strauss Zelnick 说过：到目前为止，AI 非常擅长资产创造，但爆款创造不是资产创造。资产创造是爆款创造的必要但不充分条件。上周任何人都可以做一个电子游戏，就像 5 年前任何人都可以做一个电子游戏。技术现成，已经被商品化。你知道一年发布多少款手机游戏吗？成千上万。你知道一年做出多少爆款吗？零到五个。</p>
+<p>现在任何人都可以建造任何东西，意味着创业（薪水奴役的解药）的进入门槛持续变低，但这并不真的重要：你现在就可以去造一个应用。不是下一个 Notion，而是一个范围可维护、聚焦于人们真正受益的期望结果的应用或工具。某件不必成为爆款也有价值的东西。他其实会建议这样做。他认为软件会是下一种信息产品。意思是，建造软件将成为创作者、独立创业者和其他一人生意的默认选项。信息产品主导了那么久，因为任何人都可以创造它们，当然这并不意味着它们全部成功。</p>
+<p>问题是上面那张图像。你可以建造任何东西，但这并不意味着（1）它值得被建造（2）人们会在乎（3）你有能力根据反馈迭代和坚持，直到它成为值得被建造、人们会在乎的东西。若你真正理解那句话，你会过得很好。第二个问题是：行动力、品味、说服、坚持和迭代，并不是那种你可以去看几条 YouTube 视频就学会的典型「高价值技能」。关于成为高行动力的理论和推文，不会让你更高行动力。练习它们的唯一办法，是开始做自己的事。</p>
+<p class="one">五种配料归结为两项技能：把它弄清楚，以及知道该做什么；唯一的练习办法，是开始做自己的事。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三章</span>就业的解药是变得「不可雇用」</h2>
+<p class="lead">他记得拿到第一个网页设计客户的那天。他相信他们为了一个糟糕的手写代码网站付给他 300 美元。那是一家本地床垫公司，他们只想有一个地方让人看见他们的床垫。就这些。300 美元。那时他咔哒一声明白了。他知道，若能重复、改进并迭代他刚刚用来赚钱的那件事，就会以某种方式对自己的生活方式和未来获得更多控制。这让他变得不可雇用。它形成一种深深的确信：他再也不会接受一份工作，他会为自己的生存而战——尽管听起来戏剧化。但单单那个数字，300 美元，并不能说明导向那一刻的一切——身份改变，以及先骗自己相信这是可能的。它也不能说明他在接下来 7 年里学到的。</p>
+<p>他想提供两件事：一次身份转变的开始，好让你成为那个不可雇用的人，而不只是喜欢这个想法的人；以及任何人都可以用自己独特方式跑起来的行动计划。</p>
+<ol class="steps">
+<li><strong>把自己扔进一个迫使成长的环境。</strong>改变生活最快的办法，是把自己从（物理和数字）环境里撕出来。一夜之间改变一切：你去的地方，关注的账号，消费的信息，等等。很难，但绝对有效。行为改变等于身份改变。你可以试着节食减掉 30 磅，但若你不是那个看重健康的人，也不享受健康的生活方式，就会一直觉得自己在往山上跑。你会像大多数人一样把体重全部增回来，除非从根本上改变自己是谁。你怎样做？先知道自己今天是如何成为这个人的，会有帮助：你出生在一个有特定价值的家庭和文化里；即便父母没有强迫你，你也被那些价值灌输；你去一所有特定价值的学校，被有特定价值的老师教导；你暴露于荒诞数量的信息，可能把价值转向反叛、懒惰、受害者心态；你有了手机，那个条件作用过程因社交媒体和我们无法自控的猴子头脑而指数增长。当然还有更多，但你明白了。这并不坏，在某种程度上是必要的。他听过许多「真实性」兄弟说他们讨厌「模仿」或复制的念头，但他们仍用两只脚走路、说英语，因为，好吧，那就是你做的事。你模仿。这叫做学习。当行为不再有助于你的核心在呼唤的那种生活——那个低声说「你注定有更多」的内在声音——时，它才变坏。重新条件作用从环境开始。你必须对所有刺激变得极其有意识，因为它们全部喂进你是谁。你要做的是：一夜之间扳动开关。明天醒来，至少这一天，什么都不一样地做。把闹钟设到不同的时间。精确计划醒来要做什么。吃不同的食物。和不同的人说话。消费不同的内容。一切。随着我们推进，你会开始理解应当朝哪个方向策展环境。</li>
+<li><strong>选择一个反馈尽可能贴近现实的容器。</strong>最危险的生活方式，是脱离持续试错的那种。脱离纠错过程，就是脱离挑战、发现，以及导向成长、再导向满足的辛苦得来的智慧。这不仅适用于挑战层级在你习惯任务后就正常化的工作。它也适用于生意和创业，以及那些带着雇员心态的人：总是需要被告诉该做什么，或总是需要一本手册才对自己的步骤感到自信。他的问题是：在互联网之前，在「如何做」指南和逐步流程充裕之前，人们如何把事情弄清楚？第一枚火箭是怎样被造出来的？他们试了。他们失败了。他们不让失败说服自己相信这不可能，或不让失败把他们扰乱到沉溺于快速快感。他们根据现实给出的反馈设定新方向。最终，他们在干草堆里找到了针。他们是智能的。因为智能系统的标记是根据反馈修正航向。他们有一座灯塔，被吹离航线时也不放弃。当他谈创业，他指的就是这个。他指的是进入你的自然状态。进入创造。追求那些要求失败才能达成的未知目标。这是大多数成功者的单一特质。失败对他们不是负面概念，它是过上好日子所必要的常量。</li>
+<li><strong>若想在未来兴旺，学会这两项技能中的 1 项。</strong>Naval 说过：代码和媒介是无需许可的杠杆。它们是新富人群背后的杠杆。你可以创造软件和媒介，在你睡觉时为你工作。作为初学者、作为一个人，你没有认识到自己有多少杠杆可用，尤其是有了 AI。他不是在谈更低层次的 AI 使用，那些随便问问 ChatGPT 的人，以及因 AI 偷了作品而生气的艺术家。他谈的是这个层次：你理解自己几乎可以建造任何东西，因为 AI 把你放进试错的流里。当然，大多数第一轮输出不是你预期的；但若你有行动力，若你迭代，若你坚持，若你积累品味，你就可以几乎建造任何东西，而这很可能只会变得更真。然后，若你能说服，你建造的东西可以在你睡觉时付给你钱。这在 AI 之前当然也是可能的。核心问题是，大多数人不理解：只要时间视界够长，并拥有成功的五种配料，任何事都是可能的。AI 只是让你能做得更多、更快，并给了你此前没有的通道——比如创造软件，以及被增压的学习和研究版本。话说回来，他认为媒介比代码更重要。这里的媒介，指的是内容：帖子、视频、播客或写作，你发布一次，就可以被数千乃至数百万人看见。在他看来，那会是值得拥有的技能，尤其当更多人试图全部用 AI 来做。因为对内容，你需要知道「好」长什么样。你仍需要 AI 给不了你的教育，因为你还没有开始试错过程。你不知道该问什么。内容的价值是主观的。读每一句的每一个人都会用不同方式解释它。换句话说，没有一种会得到结果的唯一正确办法。另一方面，代码的价值相对客观。你怎样写它并不真的重要，只要它得到你在寻找的结果。正如上面看到的，手机应用比以往更多，但下载量和使用实际上下降了。为什么？因为它们没有分发。它们不理解媒介和内容。它们无法让人使用，尤其无法让人足够在乎以至于付钱。顺便说，他不是在谈那种 Instagram 上有人说「我让 Claude 访问我的社交媒体，它一夜之间让账号涨了 10 万粉丝」的内容。那几乎没有价值，除非你通过叙事和权威在建造信任和忠诚。你可以在 Eden 里做这个，但若你知道自己在做什么，会更有帮助。正如 JK Molina 所说，赞不是现金。智能的内容创造远不止为了赞和关注而发激怒人的帖。顺便说，若你还没有猜到：为了身份改变而暴露自己的环境，应当由与你想要的生活对齐的人、地方和习惯触发组成。这是其中一部分。</li>
+</ol>
+<p class="one">把自己扔进迫使成长的环境，选择反馈贴近现实的容器；媒介比代码更重要，因为没有分发，产品不会被人在乎。</p>
+</section>
+<section id="c4">
+<h2><span class="no">第四章</span>如何开始：留出 15 分钟改变轨迹</h2>
+<p class="lead">你已经改变了环境。你已经选择了容器。你知道媒介胜过代码，因为内容的价值在观者眼里，这会迅速把 AI 生成的内容商品化，因为它变成正常，从而为真正的创作者打开空间——无论他们是否使用 AI，因为同样，AI 不是问题。现在你需要回答唯一重要的问题：你一生的工作是什么？我们在建造的是一生的工作，不是个人品牌。</p>
+<p>Peterson、Huberman、Watts——他们都有「个人品牌」，但他们与自己的目的深深对齐。他们知道自己要什么，并把社交媒体当作实现它的工具，因为那，加上 AI，是你现在作为一个人用来做更多的技术；若你从零开始，大概不会在电视、广播或出版社那里得到多少成功。（Alan Watts 当然并不打算拥有「个人品牌」，但他绝对有，要点仍然成立。）他们的个人品牌就是他们是谁。那是他们的身份。若你想看见自己的身份活着、就在眼前，只需走一遍 Eden 的欢迎流程。它会为你把它建成一张可以探索的图。</p>
+<p>大多数人喜欢这个想法，但很快卡住。他们寻求快速多巴胺冲击，搜索「内容创作里最能赚到六位数的定位是什么」，而不是挖进他们已经从多年积累的经验和故事里拥有的价值——他们觉得那没有价值，因为对自己来说太正常了。一生工作的原材料已经在你里面，被多年「被告知要专精、要实际、少问那么多问题」埋住。这个过程不是为了给你某个新的、新奇的想法。相反，它是为了向你展示你已经拥有的。</p>
+<p>认真对待这个。关掉标签页。打开一份空白文档。设一个 15 分钟的计时器。用文字回答下面每一个问题。不要跳过不舒服的那些。</p>
+<ol class="steps">
+<li><strong>挖掘你的原材料。</strong>让你有趣的大部分，已经被从你身上训练出去。你的好奇心被当成分心。你多样的兴趣被贴上缺乏焦点的标签。系统想要一个服从的工人。你的内容只有来自真正属于你的材料时才会有效。回答这些；若没有答案，就继续走，让问题坐在潜意识里：有什么是你知道得太多、不可能是偶然的？哪个主题你跨过几十个来源、花了多年研究，却没有人付钱让你这样做？你为自己解决过哪个问题，却假定其他人都已经弄清楚了？对你来说自然而然、对其他所有人却像会把他们弄垮的，是什么？小时候你因为什么惹麻烦，而那其实只是早期的品味？在有人告诉你不实际之前，你执着过什么？现在圈出一个答案。那个让你有感觉的。那就是原材料。不必担心定位、内容支柱或那些。担心想法的质量，因为那才是最终会赢的。</li>
+<li><strong>为你的逆势脊柱命名。</strong>没有人需要又一个把常识重新包装的人。你的内容需要一个只有你能看见的视角。那个视角来自你相信主流搞错了的那一件事。品味不是知道什么是好的。品味是知道什么是破的，并且无法把目光移开。回答这些：哪条主流建议主动让你的生活更糟？你必须忘掉什么才能变得能运转？关于你的领域，你相信什么是专家会称为幼稚、但你无法摆脱的？你所在行业里，每个人都在假装看不见的是什么？把第一步和第二步的答案放在一起看。它们重叠的地方就是你的方向。这些问题的答案，就是你的第一批帖。最好的品牌，是那个人的世界，被公开发布，供人探索。</li>
+<li><strong>明天发出你的第一个想法。</strong>这是一封信，不是一门课。他希望这里能有 20 个模块，但不能。那是 bootcamp 的事。最后一种配料，标记对别人的财务依赖开始结束的，是真正去做那件事；而真正去做那件事，从一条帖开始。你从上一布就已经把帖子点子写下来了。拿一条。想想如何让钩子抓住注意力。想想如何把正文写得有冲击力。接受第一轮迭代会很糟，以及你无法改进不存在的东西。若想要一点帮助，当时有一条提示词 / skill，帮你头脑风暴角度并起草变体，好让你感受「好」长什么样。它们都建立在有效的东西上。他此前在「在社交媒体上增长是容易的」那封信里谈过。你的任务很简单。从第一步拿一个答案，从第二步拿一个答案。把它们合成一句只有你能写出的句子。然后明天把它作为你的第一条内容发布出去。一条帖。一条视频。一封 newsletter。形式（暂时）并不重要。现在你真正有了对照现实的反馈。若它不奏效，很好，你必须学习。你必须研究，找到一个可以在下一条帖里尝试的说服战术，然后再下一条，直到掌握这项技能，因为技能获得只是在遇到问题时堆叠技术。若你现在属于那种说「我希望这更实用」的人，你是瞎的。他刚刚给了你做任何事的公式。而你刚刚从自己的头脑收到了反馈，却没有把它登记为一个要纠正的误差。</li>
+</ol>
+<p>就是这些。下一封再谈。</p>
+<p>— Dan</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2069186019560394833">How to survive AI mass replacement (&amp; escape wage slavery)</a>，2026-06-23 06:29（Asia/Shanghai）。文中的 Strauss Zelnick、Naval，以及 JK Molina 的「赞不是现金」，均出自该篇正文。</p>
+<p class="one">用 15 分钟挖出已经在你里面的原材料，为逆势视角命名，明天发出第一条；不存在的东西无法被改进。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>薪水奴役</td><td>做并未选择的无意义苦役，为别人做，只为生存；若停下就会灾难，又没有替代技能。</td></tr>
+<tr><td>五种配料</td><td>行动力、品味、说服、坚持、迭代；可归结为「把它弄清楚」和「知道该做什么」。</td></tr>
+<tr><td>不可雇用</td><td>一旦体验过为自己迭代并赚钱，就形成再也不接受一份工作的确信。</td></tr>
+<tr><td>媒介重于代码</td><td>内容的价值是主观的，需要知道「好」长什么样；没有分发，产品不会被人在乎或付钱。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-06-23 06:29，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2069186019560394833">https://x.com/thedankoe/status/2069186019560394833</a> —— 全文</li>
+<li>文中的 Strauss Zelnick、Naval、JK Molina，以及 7 月 8 日 Bootcamp 预告，均出自该篇正文。</li>
+<li>Eden：<a href="https://eden.so/">https://eden.so/</a>；Creator Bootcamp：<a href="https://eden.so/bootcamp">https://eden.so/bootcamp</a></li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。开篇推广（Eden 首月五折、7 月 8 日 Bootcamp）是相对于 2026-06-23 这篇发布时的预告。文中提到的提示词在纯文本里没有附链接，译文也不另补。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

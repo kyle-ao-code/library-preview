@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我求你多写一些长文 / I&#x27;m begging you to write more essays · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 互联网正在杀死我们</a></li>
+    <li><a href="#c2">二 · 破坏思考的三种力量</a></li>
+    <li><a href="#c3">三 · 长文何以是最后堡垒</a></li>
+    <li><a href="#c4">四 · 意义经济</a></li>
+    <li><a href="#c5">五 · 如何在公开场合思考</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：我求你多写一些长文 / I&#x27;m begging you to write more essays" width="1920" height="768">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>我求你多写一些长文 / I&#x27;m begging you to write more essays</h1>
+  <p class="sub">现代信息环境正在破坏思考能力；长文也许是真正思考的最后堡垒，也是进入意义经济的路径。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-04-03 00:15（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2039738438602403899">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">我求你多写一些长文。或者，若你还没开始，就从写长文开始。不是学校布置的那种作文，而是最伟大的工具之一：学得更快，想得更深，把想法和信念说得更清楚，并避免被 AI 替换。</p>
+<p>这些还只是写作的自私个人好处。还有更深的一层。现代信息环境正在破坏我们思考的能力，大多数人甚至没有注意到。长文也许是仅存的、真正发展你理解现实之能力的内容形式之一。</p>
+<p>我们正活在人类历史上最大规模的「假思考」生产之中。后果相当严重，而只有少数人在乎。这封信要精确说明：若这场流行病继续下去，它不仅会让你自己的生活更糟，还可能导向社会的崩塌。然后，作者想帮你写出第一篇长文，好修复你拥有的最珍贵资源之一——你的头脑。（把它做成一份事业或一份副收入，也不会有坏处。）</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一章</strong>互联网没有死，但它正在杀死我们：被污染的认识公共领域。</li>
+<li><strong>第二章</strong>破坏文明思考能力的三种力量，以及 Daniel Schmachtenberger 的「元危机」。</li>
+<li><strong>第三章</strong>为什么长文可能是真正思考的最后堡垒：快内容与慢内容，文章与 essay。</li>
+<li><strong>第四章</strong>意义经济，以及如何在其中兴旺。</li>
+<li><strong>第五章</strong>如何在公开场合思考：开始写的几条实践。</li>
+</ul></div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>互联网没有死，但它正在杀死我们</h2>
+<p class="lead">把书写的文字当作主要媒介，也许是民主得以运转的必要条件，因为它要求你有能力把注意力在一个想法上停留足够久，以理解它。—— Daniel Schmachtenberger</p>
+<p>社交媒体和 AI 相当字面地是对文明的威胁。这听起来很疯狂。在 Instagram 上滚动，怎么会导向社会崩塌？看一点 TikTok 舞蹈不会伤害谁，对吧？午餐时在 X 上读别人对特朗普的 5 秒意见，只是午休的一部分，是吗？是的——但只有当你如此聚焦于自己的时候。当你拉远镜头，看见真正在发生的事，就很难再看不见。</p>
+<p>这里有三层。请跟住，因为会走得很深。</p>
+<p><strong>第一层：认识的公共领域（epistemic commons）正在被毒化。</strong>它是什么？把它想成我们的水源，只不过是信息的水源，而这极为重要。大多数人看新闻是为了保持「知情」，或教育自己，但若你仔细看，他们只是在变得自满。他们的生活并没有朝更好的方向改变。事实上，大多数人变得更愤世、更极化、更暴力。</p>
+<p>每当你在社交媒体上发帖，每当有人制作电视节目或电影，每当有人在 Spotify 上制作音乐，认识的公共领域（或公共信息环境）就会增长。这显然会变得复杂，需要系统思考才能完全判断；但若你在公共场合发布的内容伤害大于帮助，而又没有被真正有帮助的内容对冲，我们的知识水源就会被污染。</p>
+<p>为什么这很糟？因为你或任何个人消费的信息，会影响他们的身份。身份影响人生轨迹和行为。你消费的内容形式，训练你的注意广度、对复杂性的耐受、握住矛盾的能力，以及细微差别的容量。这不就是你学习的原因吗？用知识和认知能力装备自己，去达成想要的生活？但问题正在这里：在你能解决气候、治理、AI 对齐、公共卫生或其他任何文明级威胁之前，你需要一个有能力连贯理解问题的人群。99% 的人甚至不知道这些问题包含什么，因为他们乐于对着手机上的猫视频流口水。</p>
+<p>我们稍后会再碰到的要点是：你消费或创造的东西，是否导向你自己和他人的有益行为改变？还是你在无意识地浸泡在悄悄让生活更糟的信息里，并通过自己贡献的内容毒化信息环境？这是第一层。</p>
+<p>当时的提醒：为期 14 天的「用 2 小时做出一套内容系统」挑战在 4 月 7 日开始（距这封信只有几天）。若你有兴趣把有思考的写作做成一份现代事业，或只是想意识到自己确实有值得公开写出的想法，可考虑在开始日期前加入。</p>
+<p class="one">认识的公共领域像水源：伤害大于帮助的内容会污染它，并塑造人的身份与行为。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>破坏文明思考能力的三种力量</h2>
+<p class="lead">当技术正在赋能我们的选择、我们几乎得到了神一般的力量时，你必须有近乎神的爱与智慧来运用它，否则就会自我毁灭。</p>
+<p>作者想介绍我们这个时代最重要的思想者之一：Daniel Schmachtenberger。他发得不多，偶尔会出现在播客上。听的时候，你会立刻感到他是一个平静、有细微差别、不极化的系统思考者。他把一生献给自己所称的「元危机」（Metacrisis）。它比互联网上发什么内容要深得多，但我们这里聚焦的是内容这一面。</p>
+<p>简而言之，Schmachtenberger 认为有 3 种巨大威胁，可能导向 3 种结果，其中两种是灾难性的。他把这 3 种威胁称为「生成函数」（generator functions）：</p>
+<ol class="steps">
+<li><strong>对抗性动态（Rivalrous dynamics）。</strong>一方的得是另一方的失的零和游戏。比如军备竞赛、企业竞争、社交媒体内容，以及学术发表（囤积数据以便抢先发表）。</li>
+<li><strong>基底消耗（Substrate consumption）。</strong>「基底」是某物要存在所需要的东西，像植物需要的土壤、媒介需要的注意力、市场需要的信任。当系统消耗自己的基础，快过它能再生，那就糟了。比如耗尽形成需要千年的表层土壤，以及注意力经济消耗人类认知容量的速度，快过它恢复的速度。</li>
+<li><strong>指数技术（Exponential technology）。</strong>以加速速率自我改进、超过人类智慧的工具和系统。比如能力翻倍的 AI、自动化武器，以及进化速度快过我们能研究其心理影响的社交媒体算法。</li>
+</ol>
+<p>当这三件事汇合，结果可能是文明崩塌（核战争、未对齐的 AI、生态毁灭、被工程化的大流行病），或是反乌托邦的控制（全面监控、数字威权、个体行动力的消除）。他称这些为「吸引子」，或复杂社会倾向于落入的盆地。这里的「第三吸引子」，也就是好的结果，是一个存在意义建构、共享理解和对齐激励的世界。</p>
+<p>当我们看互联网、AI 和社交媒体，很容易看见这正在如何展开。当创作者为注意力竞争，他们为参与度而不是转变为优化（对抗性动态）。算法只测量你点了多少、看了多少、赞了多少，于是创作者更可能为了让人反应而放弃真理和影响力。这是一个明显的问题。当参与度被优化，个人消费的内容不要求思考或理解，那块肌肉就会萎缩。被消耗的「基底」是认知容量，它在注意力的下游。</p>
+<p>AI 加速了内容生产，是的，但它也加速了模仿；当只有破坏性内容可模仿，你能看见那会走向哪里。AI 本身不是问题。问题是它可以模仿「看起来像真正思考」的东西，却不要求创造者或消费者付出任何认知力气。于是默认的结果是：认识的公共领域（或心智水源）被毒化得极快，因为它为「看起来应当能改变你的思考、但在结构上做不到」的内容而优化。这就导向第三层——你可以为此做什么，以及如何以有意义的方式从中获益。</p>
+<p class="one">对抗性动态、基底消耗和指数技术汇合时，社会容易滑向崩塌或控制；好的出路是意义建构与对齐的激励。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三章</span>为什么长文可能是真正思考的最后堡垒</h2>
+<p class="lead">智慧不是算法的，也不能被做成算法的。</p>
+<p>过去几十年，某类内容主导了互联网：给出结论、却不要求思考的内容。它是头脑的快餐。我们把这类媒介叫做「快内容」——因为社交媒体公司用的心理触发，和快餐公司一样：后者发现脂肪、糖和盐曾是稀缺品，我们的头脑没有为充裕而接线；找到这些资源会让多巴胺飙升，因为它们帮助生存。</p>
+<p>在快内容这一端，有 BuzzFeed 清单、愤怒推文、AI 生成的摘要、热辣看法、为参与度优化的串帖，以及让你在 30 秒里感到自己「懂了」的 TikTok 解说。也就明白为什么现在人人都觉得自己是专家。互联网早期采用者可以发一篇「30 岁前致富的十大习惯」，被数十万人围观，但景观已经变了。</p>
+<p>在慢内容这一端，或要求你思考的内容，有长文、未经优化的长对话、某些书、某些讲座，甚至被写得让你必须思考才能得到洞见的推文。作者个人想聚焦于长文。为什么？因为它们是你可以独自生产、并借以抓住我们正在进入的意义经济的东西。而且，长文是最可扩展、最耐久的形式。一次有意义的对话可以改变一个人，但它活在、也死在参与者的记忆里。一篇长文发展读者和写作者的思考容量，并且可以在几十年里对数千人这样做。</p>
+<p>此外，大多数人带着从未想穿过的意见走来走去。他们觉得自己相信某件事，却从未试着把它写下来，让它经得起一个聪明读者的审视。世界上一些最受尊敬的头脑，也是通过写长文锻造出来的：Paul Graham、牛顿、巅峰期的 Peterson、尼采、爱默生，等等。</p>
+<p>长文的决定性特征是：AI 写不出来。为了理解，把「文章」（article）和「长文」（essay）区分开是有帮助的：</p>
+<div class="tw"><table>
+<thead><tr><th>文章</th><th>长文（essay）</th></tr></thead>
+<tbody>
+<tr><td>是答案</td><td>是论证</td></tr>
+<tr><td>包装已有的知识</td><td>改变作者的信念</td></tr>
+<tr><td>从结论开始</td><td>在过程中把它弄清楚</td></tr>
+<tr><td>告知或教育</td><td>是一种思考的行动</td></tr>
+<tr><td>传达已经在那里的东西</td><td>发现还不在那里的东西</td></tr>
+</tbody>
+</table></div>
+<p>若你想一想，只有人能写长文，因为机器人没有处境化的视角。它没有直接经验。它可以模拟你让它采用的视角，但缺乏把你带向特定方向去思考和提问的信念、偏见和情绪。而且老实说，几乎不可能把那全部语境交给 AI：每一刻都在影响你的视角；为了拥有有意义的视角，你不能一天 24 小时坐在桌前和 Claude 对话。你必须进入新奇的经验。</p>
+<p>更重要的是，AI 摧毁惊喜和发现的魔力。这是关键一点。你可以让 AI 分享新奇的东西，但那时你已经在预期它，它不再是惊喜。你摧毁了偶然撞见一次发现的任何机会。它也许会给你很好的写作材料，但那不是出自你自己的创造能力和思考。作者越使用 AI，越发现它有用；但在剑的另一刃上，他发现它会极快地耗尽创造力。即便作为支持 AI 的人，他也忍不住相信：互联网上大多数真正相关的内容，将会是长文的形式。慢内容。</p>
+<p class="one">文章包装已有的知识，长文改变作者的信念；AI 可以模拟视角，却没有处境化的经验。</p>
+</section>
+<section id="c4">
+<h2><span class="no">第四章</span>意义经济，以及如何在其中兴旺</h2>
+<p class="lead">意义是此刻文明里最稀缺的商品。工业化之前，我们赞美天上的神；工业化时期，我们把生产力当成神；今天，「更多」是我们的神：更多钱，更多信息，更多内容。我们拥有的东西更多，目的却比以往更少。</p>
+<p>意义经济已经冒头几年了，AI 只是加速了它。在作者看来，意义将被以溢价出售。人们会比现在更渴望它。而谁比那些塑造认识公共领域的人更适合提供意义？那些对抗水源被毒化的价值创造者。</p>
+<p>意义如何被创造和被体验？意义是有序意识的体验。当注意力碎片化、散开、被拉向相互竞争的方向，那是心理熵。它感觉像焦虑、无聊和坐立不安。混乱。当注意力被投资在一项复杂、有挑战、有清晰反馈的活动里，那是心理负熵。它感觉像心流、目的和意义。秩序。</p>
+<p>所以，意义不是你在外面世界「找到」的东西，它是一种意识状态：当你的注意力被导向一件足够复杂、能完全吸住你的事时，它才会出现。若你是 10 级，1 级的挑战很无聊，20 级的挑战令人生畏，而 11 级的挑战刚刚好，能把你锁进去。意义通过「整理意识」的过程被创造。把混乱做成结构、与复杂性摔跤直到它连贯——这个行动的结果就是意义。若你曾经陷在一个坑里，与人生该往哪走摔跤，最终得到一阵清晰，把你射进一段有意义的生活的模糊奔流里，你就已经直接体验过这一点。</p>
+<p>这和内容与长文有什么关系？快内容（熵增的、预消化的、算法的、AI 生成的）跳过整理过程，交付预先包装好的结论。读者的意识保持并变得更加失序。他们收到了信息，却没有生成意义。这就是为什么他们觉得自己知情，却是空的。慢内容（长文、公开的真正思考、需要力气的洞见）要求写作者和读者都进入整理过程。写作者通过写作整理自己的意识；读者通过好好消化那些思考，重新整理自己的念头。</p>
+<p>机会在哪里？世界不需要更多人去竞争最能激怒人的帖。它也不需要更多人试图成为世界上最高产的人，去建下一家十亿美元的 AI 公司。它需要的是普通人：弄清自己的头脑，并在公开场合记录下来。作者此前称这些人为「价值创造者」（以区别于典型的网红或个人品牌）。这样的人选择一条正向的人生轨迹，深深在乎那些能推动指针朝那个方向移动的兴趣和技能，并把这段旅程从自己的视角传给能共鸣、并能从中受益的人。</p>
+<p>按所有尺度，他相信这是一种面向未来、又深深有意义的活法。当然，你不是在创造一件可触摸的实物产品，但你在引起更大的级联：你提供的是根——影响身份、影响行为、影响文明兴盛或毁灭的信息。即便造火箭，也不一定有那么大的力量。</p>
+<p class="one">意义是注意力被导向足够复杂之事时出现的有序意识；慢内容要求写作者和读者都进入这个整理过程。</p>
+</section>
+<section id="c5">
+<h2><span class="no">第五章</span>如何在公开场合思考（以及为什么这是你能发展的最有价值的技能）</h2>
+<p class="lead">有趣的是，你们看不见，但这封信写得极其困难。作者废弃了三份关于「你为什么该写一篇长文」的草稿，它们都感觉不对。然而，他坚持这个挑战，并综合出一个视角，导向了对他想说之事更深的理解。若这封信以正向的方式改变你的头脑和行为，那会给他的生活和你的生活带来更多意义。他希望你也能体验到同样的感觉。</p>
+<p>那么，落到可做的事上。下面是他能为你起步整理出的几条，然后我们再谈长文可以发到哪里。</p>
+<ol class="steps">
+<li><strong>为发现而写，不为表演而写。</strong>大多数社交媒体的参与度反正来自包装，那可以以后再学。从一个概念、观点、问题、经验、念头、一件让你烦的事，或一个主题开始。一篇长文从不确定和开放的头脑开始。</li>
+<li><strong>写真正让你感兴趣的事。</strong>聚焦于一个主要想法。把这当成研究和学习的时间。钻进兔子洞。挑战每个人的观点。不要把某一个来源当成法律。</li>
+<li><strong>抵抗模板。</strong>你会在写得更好时，找到自己喜欢的结构。记住，这是一项技能。眼下，只管写。和自己辩论。用问题让文字继续走。然后再担心结构，若你愿意也可以请 AI 帮忙。先做思考。</li>
+<li><strong>问：「我真的相信这个吗？」</strong>写自己已经相信的东西很容易，但这件事的意义是改变你所相信的。这是最难的部分。抵抗表现得自己绝对正确的冲动。</li>
+<li><strong>读长文，消费向心力的内容。</strong>你的意义建构容量由输入塑造。你不能指望「为你推荐」页把这类内容喂给你。你必须主动搜索、策展、养育自己的数字信息流。</li>
+<li><strong>建造一套作品，而不是一份内容日历。</strong>人们追随创作者，不是因为一条内容，而是因为一套连贯的作品。每一篇长文建立在上一篇之上。AI 无法复制一套通过多年真正思考建起的连贯哲学。</li>
+</ol>
+<p>有道理，但从哪里开始？X 或 Substack。这是仅有的两个优先长形式写作和思考的平台。他此前已经写过好几次，就说到这里。若你想要一个有引导的挑战来做这件事，并学习有影响力的写作的里外，可考虑在 4 月 7 日之前加入那个挑战。</p>
+<p>— Dan</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2039738438602403899">I'm begging you to write more essays</a>，2026-04-03 00:15（Asia/Shanghai）。Daniel Schmachtenberger 的引语与「元危机」框架，以及文中列举的长文作者，均出自该篇正文。</p>
+<p class="one">先思考再结构；写是为了改变自己所相信的，并在公开场合积累一套连贯的作品。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>认识的公共领域</td><td>公共信息环境，像水源；伤害大于帮助的内容会污染它，并影响身份与行为。</td></tr>
+<tr><td>元危机 / 三种生成函数</td><td>Schmachtenberger 提出的文明级威胁：对抗性动态、基底消耗、指数技术。</td></tr>
+<tr><td>快内容 / 慢内容</td><td>给出预包装结论、不要求思考的内容，对比要求写作者和读者整理意识的内容。</td></tr>
+<tr><td>文章与长文</td><td>文章包装已有知识并从结论开始；长文是论证，会在过程中改变作者的信念。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-04-03 00:15，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2039738438602403899">https://x.com/thedankoe/status/2039738438602403899</a> —— 全文</li>
+<li>文中的 Daniel Schmachtenberger（书写文字与民主、元危机、三种生成函数与吸引子），均出自该篇正文。</li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。文中提到的 4 月 7 日「2 小时内容系统」挑战，是相对于 2026-04-03 这篇发布时的预告；源文本里没有附报名链接，译文也不另补。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

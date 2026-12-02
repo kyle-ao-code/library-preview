@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>完整课程：如何把兴趣做成能养活自己的生活方式生意 / Full Course: How To Turn Your Interests Into a Profitable Lifestyle Business · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 内容地图</a></li>
+    <li><a href="#c2">二 · 软件栈</a></li>
+    <li><a href="#c3">三 · 微型产品和微型服务</a></li>
+    <li><a href="#c4">四 · 如何拿到第一个客户</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：完整课程：如何把兴趣做成能养活自己的生活方式生意 / Full Course: How To Turn Your Interests Into a Profitable Lifestyle Business" width="1920" height="768">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>完整课程：如何把兴趣做成能养活自己的生活方式生意 / Full Course: How To Turn Your Interests Into a Profitable Lifestyle Business</h1>
+  <p class="sub">不必缩进窄定位：用内容地图、一套简单软件，以及微型产品和四次通话的服务，把兴趣做成软性的富。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-10-06 00:48（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2107151068446789829">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">若你有多种兴趣，大概不知道生活该怎么办。你觉得学校是浪费时间。也许上过大学，却觉得选一件事学 4 年等于好奇的死亡（他相信自己换过 5 次专业……5 年后没有毕业，还欠下数万美元学生贷款）。你也不知道职业该做什么，因为想做的事太多。</p>
+<p>你在社交媒体上听过「开始一份生意」的建议，但故事全一样：「选一个目标受众。」「缩进窄定位，只谈一件事。」诸如此类。若你听这些建议，只会再进另一份朝九晚五，为你讨厌的人做你讨厌的项目，只不过一天从 8 小时变成 12 小时，仍然付不起账单。顺便说，他是在凭经验说话。这正是他的故事。</p>
+<p>他第一个半成功的「生意」是网页设计自由职业。但他厌倦了做别人的项目，想做自己的。于是他从社交媒体起步（因为若能建立受众，就能建造任何一种想要的生意，并以此启动）。那时他看见创作者真正在做的事。他们并不是一遍遍只谈一个主题。因为那并不是别人一开始追随你的原因。当你在社交媒体上滚动，是只在读完全相同的主题，还是看见跨越许多兴趣的不同帖和想法？他意识到，一个对自我提升感兴趣的人，大概也能对心理学、哲学和举铁感兴趣——因为，好吧，他对这些都感兴趣。认为必须「缩进窄定位」，在你真正考虑自己是在对人类说话时，相当愚蠢：一个人可以变得对任何事感兴趣，只要它被恰当地呈现（那就是内容创造的艺术）。</p>
+<p>那时开始咔哒一声。若他学会把兴趣变成吸引广泛人群的社交帖，受众几乎会无限增长。然后，他可以把兴趣变成足够有说服力、足够有价值、人们愿意购买的产品，收入会相应增加。当然还有更多，但这正是这封信要做的：向你展示如何把兴趣、技能和知识做成一份生意。这会相当长，但他希望它比外面 99% 的商业内容更直接、更有用。请享用。</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一步</strong>内容地图：从 A 点到 B 点的使命，以及宽主题、子主题和具体点子。</li>
+<li><strong>第二步</strong>软件栈：流量、邮件、收款与托管、保存想法。</li>
+<li><strong>第三步</strong>微型产品和微型服务：卖什么、如何定价、四次通话里发生什么。</li>
+<li><strong>第四步</strong>如何拿到第一个客户：问卷、对话，以及一个月 5 个 1000 美元客户的算术。</li>
+</ul></div>
+</section>
+<section id="c1">
+<h2><span class="no">第一步</span>内容地图</h2>
+<p class="lead">这封信的标题「如何靠兴趣变富」，并不意味着你以为的那个意思。他不是在谈赚数亿美元。他是在谈感觉富有。当他没有两支团队、一家软件公司和一家电商公司时，他感觉富有得多，也有更多钱可以花。当只有他自己，或他自己加编辑，赚到的每一美元几乎都是纯利润。作为一个人出售知识，一年赚 100 万美元，会比用一支小团队和传统商业模式赚 1000 万美元，感觉富有得多。我们就把它叫做「软性的富」（soft rich）。</p>
+<p>我们将聚焦的商业模式极其简单：社交媒体作为流量来源，因为注意力现在在那里，而且它是免费的；基于你自己知识的微型产品或服务，好让你能迅速开始变现。这就是全部生意。要在社交媒体上做好，你需要知道自己发什么、以及为什么别人应当在乎。他发现最有效的练习，是建造一张内容地图。</p>
+<p>开始之前：拿一支笔和一张纸。不是笔记应用或 Google 文档。用手写有某种东西，会迫使头脑放慢，真正思考，而不是只打出脑子里最先出现的东西。把这张纸放在工作处旁边。你会常常回来看它。大多数人放弃，是因为他们没有关于品牌 6 个月后——更不用说 2 年后——看起来像什么的清晰图像。于是他们挑随机主题，发几次，没有牵引力，就假定自己没有值得说的东西。停止把帖子想成朝板子扔的单独飞镖，希望有一个击中靶心。开始把帖子想成拼图的碎片。每一片都加进更大的图像。可以说，是一张地图。随着它增长，人们有更多理由狂看你的作品。你不再依赖一条传播开的内容。</p>
+<p>你的定位，是你如何帮人转变他们的生活。人们追随你有 3 个原因（就以转变优先的个人品牌而言，不是梗图账号或 TikTok 舞者）：你的帖娱乐、教育或启发了他们；你谈他们感兴趣的事；他们相信你能帮他们改变生活。前两个是一致性和写出有质量内容的自然副产品。但第三个最有冲击力。若沿用前面的地图类比，那张地图的北极星是你的使命。它是你正在帮受众到达的期望目的地。它是你引导他们穿过的有趣故事。它是对他们不想再过的当前生活的解决方案。</p>
+<p>在那张纸上，他希望你在两端各放一个点：</p>
+<ul>
+<li><strong>A 点：</strong>用一句话，读者正试图逃离的生活是什么？他们卡在什么处境里？这是你的反愿景。你的品牌所反对的东西。「敌人」。</li>
+<li><strong>B 点：</strong>用一句话，你正在帮他们走向的生活是什么？当他们「懂了」时，它看起来像什么？这是你的愿景。目的地。</li>
+</ul>
+<p>这就是你的品牌使命。你的使命是帮尽可能多的人从 A 点走到 B 点。为什么这重要？因为内容地图上的一切都需要活在这两点之间。A 点是读者所在之处。B 点是你正在帮他们去的地方。你写的每一个想法，都是那条路上的一步。这也是你解决「我兴趣太多」问题的方式。你也许在乎哲学、健身、商业和心理学。这听起来是散的，直到你意识到这四项都在帮某人从一种注意力散乱的生活，走向一种有意图的自我掌握的生活（或无论你特定的使命是什么）。</p>
+<p>现在纸顶上有了使命、A 点和 B 点，该填地图了。从 2 到 3 个宽主题开始。把它们想成地图上的主要领地。它们应当宽。比你以为的更宽。为什么？人们在社交媒体上不是在搜索特定知识。他们不是在 Google「如何优化早晨的皮质醇反应」。他们在滚动。他们在消费任何抓住注意力的东西。社交媒体是为此存在的。不是价值，是注意力。你的产品才是你把他们领进去的价值。若主题太窄，对 95% 真正会从你的想法中受益的人，你是看不见的。这是他的写作哲学与别人不同的地方。他用一张宽网吸引人，再用各种 offer 对准受众里的特定的人。「缩进窄定位」这条路绝对有效，但他喜欢有谈论任何想谈之事的自由，所以需要创造一种能这样做的办法。拓宽的例子：若你对服务生意的线索生成感兴趣，宽主题是「线上生意」；若你对建造 AI 自动化工作流感兴趣，宽主题是「人工智能」；若你对肉食饮食感兴趣，宽主题是「健康」或「营养」。你用某件宽的、帮他们在生活里达成一个目标的东西吸引人，然后稍后用他们会主动要求的具体东西打中他们。那时你再创造 offer、免费指南，等等。</p>
+<p>几点说明：若现在只有 1 到 2 个宽主题，没关系。从那里开始。你被允许在旅程中迭代。他转向的次数数不过来。若完全不知道该写什么，想想你已经在消费的内容，或塑造了你是谁的那些书。你因为真正觉得有趣而读、看或听的是什么？那就是起点。最好的主题坐在你深深在乎的、和有潜力帮助别人的交叉处。他保证，无论你对什么感兴趣，已经有创作者在把它变现。你的工作不是发明一个新类别。而是把你的视角和意见带到一个已有的类别里。</p>
+<p>我们有了领地。现在需要城市。对每个宽主题，写出 3 到 5 个更具体的、从它分支出去的子主题，像一张思维导图。这是你独特角度开始出现的地方。两个人都可以写「商业」，但一个聚焦自由职业、销售和客户工作，另一个聚焦数字产品、内容策略和受众建造。同样的宽领地，完全不同的品牌。健身的子主题可以是营养、训练、习惯、生活方式、恢复。个人发展的子主题可以是心态、专注、日记、情绪调节、目标设定。商业的子主题可以是写作、数字产品、受众建造、技能获得、AI 工具。若卡住，可以请 AI 给出一份宽主题的子主题清单，再选最感兴趣的。但先试着自己生成。自然进入脑子的那些通常是对的。把这些写在纸上，从每个宽主题分支出去。</p>
+<p>真正的价值从这里开始显现。我们有了领地和城市。现在需要给人真正可以参与的东西：他们可以学习、不同意、或分享给朋友的具体、具体的想法。对每个子主题，写出 3 到 5 个具体内容点子。可以想：人们经历的痛点——什么让他们沮丧？他们做错了什么？什么让他们卡住？这些会做成很好的帖，因为它们立刻让人感到被看见。「如何做」的想法——逐步过程、方法、框架。人们喜欢可以立刻尝试的可行动建议。你学到的课——你现在知道、一年前还不知道的是什么？你犯过什么错？你会告诉一个刚起步的人什么？为什么它重要——为什么有人该在乎这个子主题？忽略它的代价是什么？他们做对时会改变什么？刺耳的真相——这个空间里没有人想说的是什么？大多数人回避的不舒服现实是什么？这些往往表现极好，因为它们切开噪音。你对流行想法的意见——其他人关于这个主题说的、你不同意或会用不同方式框定的是什么？哪条常见建议其实是错的或不完整的？（顺便说，你可以把这封信贴进 AI，请它带你走完这个过程。）</p>
+<p>你也许会走到这一节，想：「我是谁，居然写这个？我什么也没做成。我不是专家。」让他重新框定这个。你不需要是权威。你需要真正感兴趣，并且比读者领先一步或两步。事实上，你甚至不必领先他们 1 到 2 步。你只需对这个想法有一种不同的思考方式。单单那一点就有价值。网上一些最有说服力的内容，来自人们写自己正在积极学习的东西，而不是多年前已经掌握的。有一种「这是我正在弄清楚的」的生涩和可共鸣，是打磨过的专家无法复制的。若你对它好奇，并且它连接到你的使命，它就属于你的地图。把具体想法从每个子主题分支写出来。先不要评判它们。只要把它们放到纸上。</p>
+<p class="one">定位是帮人从 A 点走到 B 点；地图上的一切都活在这两点之间，兴趣因此不再显得散乱。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二步</span>软件栈</h2>
+<p class="lead">这一节谈的一切，是你如何运转生意。这些是你会每天或每周登录的工具。明智的做法是注册它们并加上书签。大多数一开始是免费的。建立一份线上生意，你需要 4 样东西：一个产生流量的地方（吸引潜在客户）；一个收集邮件的地方（好直接接触感兴趣的潜在客户，并再营销给他们）；一个接受付款并托管产品或服务的地方（向前面两类人提供，以赚钱）；一个保存想法和写作的地方（用于营销、客户工作、产品规划和内容）。</p>
+<p>他试过市场上每一种可能的软件。既然我们试图把事情保持得尽可能简单和低成本，若他从零开始，会这样做：</p>
+<ol class="steps">
+<li><strong>一个产生流量的地方。</strong>你们许多人不会喜欢这个。但最简单、最可进入的开始产生流量的办法，是在社交媒体上写作。为什么？社交媒体是免费的。任何人只要练习够多都能建立受众（是的，社交媒体是一项技能，不是运气）。你可以每天向社交媒体受众发布内容并推广产品（付费广告和赞助播客或 newsletter 要花钱）。你可以用内容无尽地测试想法，看什么最能导向增长和销售，而这可以变成更多产品或广告。用写作，你不需要学视频剪辑、音频剪辑或平面设计。任何人都可以写出并发布一个有冲击力的想法。选项有：X、Threads、Substack 或 LinkedIn。选你最有共鸣的那一个，把全部能量聚焦在那里。X 有很多潜力和深层想法。Threads 眼下对初学者似乎很好，但市场成熟度较低（像 Instagram），所以人们会相当多地捣乱。LinkedIn 钱最多，但相当无聊和专业。然而，Substack 是他个人的首选。深度思考者住在那里，而且你的「关注者」就是 newsletter 订阅者，于是你不需要另一个平台来收集邮件。</li>
+<li><strong>一个收集邮件的地方。</strong>你现在用社交媒体产生流量。现在，你需要一个展示胜任的地方。因为同样，社交媒体是为了捕捉注意力。受众非常宽。想要更多的人在你的邮件名单上被培育。几乎每个顶级创作者都这样做。邮件远没有死。只有不在局里的人才相信它死了。你需要一个地方，能把产品或服务直接推广给一份感兴趣的潜在客户名单（这是你会赚到大部分钱的地方）。这最好用更长形式的内容来做。换句话说，你需要一份 newsletter。为什么？他喜欢把一个短形式平台和一个长形式平台配对，或者若选择 Substack，两者合在一处。你可以把 newsletter 换成播客或 YouTube 频道，但有几个下行处：你需要音频和视频设备；你需要音频、视频和大量社交媒体技能；你反正还得建一份邮件名单，好有一个可以在社交媒体之外对他们说话的地方。若你在 Eden Store 里把一个产品作为线索磁铁发出——那是唯一可以创造一门带 AI 的课程或数字产品的地方——它会自动把他们导入你的 Substack、Kit 或 Beehiiv 名单。不过，他们也有 newsletter 和序列。若想把 newsletter 订阅者导入 Substack，可以选择那样；也可以把免费下载者或买家放进培育序列，从而不需要单独的订阅。若你真的想，也可以把付费 / 免费 newsletter 托管在 Eden 上。</li>
+<li><strong>一个付款和产品 / 服务托管的地方。</strong>现在你有了两个客户触点，社交媒体和 newsletter，需要一个可以链接并推广、好让他们为产品或服务付钱的地方。生意就是这样运转的。你就是这样做成销售的。你有一个产品或服务，把社交媒体 / newsletter 的流量送到那里。就这些。那些就是杠杆。你直接控制内容有多好、推广有多频繁，以及 offer 有多好。既然我们把事情保持得尽可能简单，你还需要一个有落地页、AI 产品、数字产品托管、课程和教练通话排期的地方。他在不同软件里折腾过一轮。有那么多可以选择：Stan、Teachable、Kajabi、Clickfunnels、Gumroad，以及更多。它们大多数都很好，但他的问题是，它们仍然没有把内容研究和项目管理放在一个为创作者建造的工作区里。坦白说，它们全都是散的、昂贵的。于是他们花了几年建造 Eden，要做市场上最好的。仅仅通过在 Eden 上托管，你就会因为其结构而赚更多钱。这是基于你的知识建立一份线上生意最简单的办法。</li>
+<li><strong>一个保存营销和内容想法 / 写作的地方。</strong>作为线上生意所有者，工作的 80% 归结为想法和写作：营销的想法、内容的想法、newsletter 的想法、产品的想法、服务的想法，以及把它们全部列出并写出来。一个献给写内容、newsletter 和推广的 1 到 2 小时时间块是必要的。更进一步，你需要一个地方把数字产品或服务写清楚。有时你需要一个地方托管模板、客户工作表，或一般的客户工作。Notion 可以。Google 文档可以。Obsidian 绝对可以，并且通过 Claude MCP 是很好的配对。但这又是他们建造 Eden 的原因。它既是工作区也是商店，因为大多数其他软件不理解创作者需要什么。当然，你可以手工研究表现最好的内容，或在 Apple Notes 里做以后再也找不到的散笔记，那些也可以；但最终你会想要某件更认真的东西，因为这毕竟是一份生意。</li>
+</ol>
+<p>现在的问题是：我卖什么？</p>
+<p class="one">四个地方就够了：流量、邮件、收款与托管、保存想法；先选一个短形式平台，再配一份长形式的名单。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三步</span>微型产品和微型服务</h2>
+<p class="lead">若他从零再来，会精确这样做。首先，写下 5 到 10 个风格与他想创造的相近的创作者。为什么？因为他可以看他们表现最好的内容，研究他们如何增长，并用自己的故事、想法和经验制定复制计划。他也可以看他们卖哪类产品，作为自己的灵感。每个伟大的艺术家在创造时都带着参照。它帮你把灵感和结构带到正在试图完成的事上。接下来，他会创造两样东西——一个微型产品和一个微型服务。</p>
+<p>微型产品是某件愚蠢地简单的东西，比如把他基于一个已验证主题写的、有价值的 newsletter，变成一份帮他们落实的模板、提示词或文字指南，他对此只会收大约 19 美元。微型产品的目标还不是赚大量收入，因为受众还小。微型服务是大约 4 次教练通话的一套，帮他们解决一个围绕你所谈之事的问题。他会为此收 500 到 1000 美元。他可以收一次性教练通话的钱，但不能收那么多，而且坦白说价值没那么大。多包含几次通话几乎不增加额外工作，却能赚更多钱。然后，他的两个杠杆是：写已验证的社交媒体内容来建立受众，以及每天推广一次产品或服务。现在他有了来自现实的直接反馈。若他没有在社交媒体上增长或赚钱，现实就在告诉他当前行动不正确，或他漏了什么，于是他需要学习，每天实验新战术，并迭代。</p>
+<ol class="steps">
+<li><strong>如何选择卖什么。</strong>不要把这个弄复杂。先不必担心产品或服务的类型。聚焦于痛、热情或过程。你生活里解决过的、别人可以从那个方案中受益的痛是什么？想想健康、财富、关系和幸福。你克服过什么？无论多小？你有的、为生活质量加分、也会为别人的生活质量加分的热情或兴趣是什么？比如哲学，显然可以让人的生活受益。见鬼，Paul Musso 把他的付费 Substack 做成一所哲学学校，并且做得极好。你可以变现任何东西。他不想听没有经验的反对。给你带来生活里特定结果的过程或例行是什么？可以是一套早晨生产力例行、一套写作系统、一套营养方法，或某件你做的、哪怕只是稍微独特的东西。再次，不要想过头。我们只需要一个起点。你不是从一块已经凿好的大理石开始。你从一块丑陋的石头开始。你随时间打磨它。</li>
+<li><strong>找到一个已验证的角度，那就是你如何卖掉任何东西。</strong>他做这件事已经相当久了。他看见初学者试图建造第一个产品时最大的问题，是他们没有先搜索正确的角度。所谓角度，是你如何定位产品，让人把它知觉为有价值。你不会只把产品标题写成「写作课程」，而会写成某件在对方心里点燃欲望的东西。通常，你通过广泛而无聊的市场研究找到正确角度。但在今天的世界，你有社交媒体。你可以精确看见人们想要什么。怎么看？看一条帖的参与度。若一条题为「如何连续专注 12 小时」的 YouTube 视频传播开，你就可以假定一个题为「如何连续学习 12 小时」的产品会卖得极好，尤其当它被链在那条视频的简介里。它可以是一门带 AI 学习伙伴帮你学习的课程，外加一份专注追踪模板。那么我们在这里做什么？先拿你产品的主题。然后打开 Eden，或使用连上 Eden MCP 的 Claude（这让它可以研究趋势帖、安排帖子、并运转你的创作者生意——比如帮你建造产品），再贴上这段：我正在建造一个关于［主题］的产品。它帮人［转变］。我想请你研究所有平台上表现最好的、可以作为我产品出色角度的社交帖，然后帮我头脑风暴产品该如何命名。一个粗糙的例子：一条题为「如何一天专注 12 小时」的传播开的 YouTube 视频，可以作为生产力产品或学习伙伴产品的灵感。它随后会在数百万条传播开的帖的语料里搜索，找到最像你产品的那些。奖励：你可以把这些社交帖当作自己帖的灵感。若你把那些想法纳入内容，再在简介或评论里插入产品，就更可能既传播开又带来大量销售。</li>
+<li><strong>微型产品。</strong>你大概不会相信，但你已经有一个数字产品躺在周围。若你谈职业建议，可以为一份附带「它如何奏效」拆解的简历副本收 10 美元。而在 Eden 里，既然你可以创造自己的 AI 产品，可以为同样的东西收 49 美元，但 AI 帮他们写出自己的简历。那就是微型产品：拿走已经躺在笔记、Google 云盘、甚至你读过的书里的知识；或者，你已经写出的内容。若你是初学者，也可以用别人在你的主题或定位里已经写出的、已验证的内容。他不是在说偷他们的内容。相反，用同样的 Eden 或 Claude 设置试这条提示词：研究［主题］里表现最好的 YouTube 视频，尤其是那些以某种方式帮人改善生活的。然后，帮我围绕那个头脑风暴自己独特的产品想法。对一条传播开的自我提升视频，产品可以是某种「30 天生活重置」，带一个采访他们并创造定制计划的 AI。对一条健身视频，可以做同样的事，但是定制营养或训练计划。不要期望任何 AI 给你完美想法。AI 的输出只是你可以迭代的灵感。进行一场对话，并把它导向感觉最真实的方向。</li>
+<li><strong>微型服务。</strong>微型服务是一套 4 次一对一通话，你在其中帮某人得到一个特定结果。他们付钱给你。你一个月每周见一次。你带他们走完步骤，给他们作业，并修好他们上周卡住的地方。就这些。对那些还不觉得准备好建造完整教练项目、但也不想做一堆工作只为卖掉一次 100 到 200 美元通话的人，这是快乐的中间点。他会收 500 到 1000 美元。若这听起来很多，它大约是一个线上私教的价格。而且价格只是一个测试点。若 5 个人每人付 1000 美元，那就是你第一个 5000 美元的月。现在你有了把价格提高、或把它做成更大东西所需的全部证明。为什么是 4 次通话而不是 1 次？你可以今天就开始。不需要网站、标志或课程大纲。一次通话是一次打气。四次通话有足够时间真正改变某件事。卖掉 4 次通话并不比卖掉 1 次多做什么，你却赚 4 倍的钱。你第一手听到顾客的痛点，这让你接下来建造的任何东西好 10 倍。你的教练笔记会变成你的课程。他一遍遍看见的错误是：自由职业者、教练和顾问觉得必须把一切就位才能卖。落地页。品牌颜色。12 个模块的项目。错了。你只需要能教你知道的。你大概在某项技能或兴趣上比某人领先 1 到 2 步，那就够了。</li>
+</ol>
+<p>选你的路线：教程还是教练。微型服务有两种。<strong>教程（基于技能）。</strong>你有一项人们通常付钱给自由职业者的技能：网页设计、平面设计、编程、写作、视频剪辑、线索生成。不要替他们做，教给他们。「替你做完」的市场小而竞争激烈。「教我」的市场巨大：想要一项新技能的人，雇不起人的独立生意所有者，想转行的人。你能在 4 次通话里帮他们建造第一个网站、设计第一个品牌，或写出前 4 封 newsletter 吗？<strong>教练（基于兴趣）。</strong>你朝生活里的一个结果教练某人：健身、营养、睡眠、生产力、心理健康、关系、金钱、精神性，或只是把方向带回他们的生活。有一个人称自己为 BTC Coach。他教人关于比特币，因为他认为这值得知道。那就是他的生意。你可以变现任何改善某人生活的东西。</p>
+<p>微型服务实际由什么组成：这是大多数人跳过的部分。他们知道想「做教练」，却不知道通话里会发生什么。你需要这些（拿出内容地图用的那张纸）：<strong>1）你的故事。</strong>你从哪开始？什么让你想改变？你与什么摔过跤？你的「啊哈」时刻是什么？你希望自己当时做得不同的是什么？当你回看自己的转变，要提供什么就变得明显。奖励：你在这里写的一切都是内容。它是你的第一条故事线。<strong>2）他们现在在哪。</strong>描述你最能帮助的那个人的平均一天。什么让他们沮丧？他们已经试过什么？若什么也不变会发生什么？<strong>3）他们 1 个月后想在哪。</strong>让它具体而可信。不是「掌握网页设计」，那要花 6 个月。而是：「30 天内建造你的第一个网站」。不是「练成形」。而是：「减掉最初的 10 磅，并建立一套你真正会坚持的训练例行。」<strong>4）步骤。</strong>他们精确需要知道和做什么，才能从 A 点走到 B 点？先不要试图组织步骤。若你同时头脑风暴和分组，最终会什么也没有。先把每一步倒出来。当他列出一个网页设计 offer 时，原始清单看起来像这样：设置托管，连接域名，学习设计基础，选一个模板，挑选品牌颜色和字体，为每一页写文案，结构页面，把文案放到页面上，上线。然后把它们分成 4 次通话。若需要更多，就收更多钱。若需要更少，就做 2 次通话，收更少的钱。这一切都是灵活的。若有些步骤是模糊的，就研究它们。读你主题上的畅销书（大多数教练项目只是一本被一对一教的书）。买 3 到 5 个已经在卖给你受众的产品，看看里面有什么。你不是在复制。你是在确保自己没有漏掉任何东西。<strong>5）一个名字。</strong>给步骤起一个名字，好让人把它们看成新的东西。「网页设计起步包。」「30 天重置。」「创作者磁铁。」系统会卖，而一个名字让步骤感觉像一个系统。<strong>6）作业。</strong>每次通话后，给他们一份短任务清单，像私教那样。他们做工作，写下卡住的地方，带到下一次通话。<strong>7）入职。</strong>第一次通话前，你需要知道他们从哪开始。健身教练会问体重和测量。网页设计教练会问他们用过什么工具。你可以发几个问题，或加一次「第零次」启动通话，这样就变成 5 次。</p>
+<p>那之后的每一次通话都遵循同样的三部分结构：上周的任务——进展如何？他们卡在哪？痛点——处理他们正在摔跤的东西。边走边教。下一步——带他们走完这周该做的。计划每次通话 30 到 60 分钟。有时更长。没关系。若你在 4 次通话里帮他们够多，其中许多人会想再要 4 次。现在就是 2000 美元而不是 1000 美元。若想要帮助把它列出来，可以把这段贴进 Eden 对话，或贴进连上 Eden MCP 的 Claude：帮我列出一个微型服务：一套定价 500 到 1000 美元的 4 次一对一通话。我的技能或兴趣是［主题］。一次一个问题地采访我，关于我的故事和我帮助的人。然后写出：他们现在在哪，一个具体的 1 个月结果，到达那里的每一步并分成 4 次通话，每次通话后的作业，5 个入职问题，以及 3 个名字想法。</p>
+<p>在 Eden 里设置：微型服务是一个 Coaching 产品。大约要 10 分钟。到 Store → Products，点 New product，选 Coaching。设定价格（500 到 1000 美元）。在 Coaching 步骤，把包含的通话设为 4（或带启动通话的 5），选择通话时长，并把教练设为持续 4 周。在 Booking 下，贴上你的排期链接。在 Applications 下，打开 People apply first。这就是你的问卷（下面会再谈）。你的页面现在显示 Apply 而不是 Buy。在 Before the first call 下，加入职问题。客户在预约前回答它们。写一页短文，覆盖痛点、结果，以及 4 次通话覆盖什么。连接 Stripe，发布，并把它加到简介链接页。每个客户都有自己的私密空间用于通话和资源，于是你不必在 Google 文档和邮件线程之间折腾。</p>
+<p class="one">先卖大约 19 美元的微型产品，再卖 500 到 1000 美元、共 4 次通话的微型服务；你不必先有完整的品牌和课程。</p>
+</section>
+<section id="c4">
+<h2><span class="no">第四步</span>如何拿到第一个客户</h2>
+<p class="lead">若受众很小（或没有），一开始你要亲手做这件事。这不是坏事。这是你学习销售的方式，也是学习顾客真正想要什么的方式。随着时间，内容会接管，并把人带到你这里。流程是这样的：对准微型服务所解决痛点的社交帖——它们抓住注意力，并为对话打开门；你的 newsletter，证明你知道自己在说什么，并在那些痛点上走得更深；一份问卷，让人举手表示想和你一起工作；与填写问卷、回复 newsletter 或与帖互动的人的私信；付款链接。注意，没有销售页。这让人困惑。旧的商业建议是为付费广告和 SEO 建造的，陌生人冷着陆到你的网站，需要一页长销售文来说服他们。我们不是在做那个。你的内容已经做了说服。你只需要一个办法找出谁感兴趣，好和他们说话。</p>
+<ol class="steps">
+<li><strong>建造你的问卷。</strong>问卷是一份短申请。它做三件事：滤掉只是看看的人。你不想花一小时和某个从来不会买的人通话。让人觉察到自己的痛。好问题让某人意识到自己有多卡住。那才让他们想要帮助。降低压力。「这是我的日历，预约一次销售通话」令人却步。「填这份短表，看看我能不能帮上忙」则不会。你会抓住许多安静、感兴趣、却永远不会预约通话的人。在顶部写类似这样的话：若你在以下方面挣扎：［痛点］［痛点］［痛点］请填写下面的问卷。若我认为我能帮忙，会再带着几个问题联系你。然后从这份清单里选 5 到 8 个问题：你的社交媒体账号（重要：这是你私信他们的方式）；你做什么工作？你现在在［主题］上处在哪？（收入、健身水平、技能水平等）；你想在［时间范围］内到达哪？你最挣扎的是什么？（多选）；你尝试获得［结果］有多久了？在 1 到 10 的尺度上，你对获得［结果］有多认真？若我们合适，你准备好向前走，还是需要别人的批准？把「你最挣扎的是什么？」做成多选，用你 offer 的痛点作为选项。这是表上最重要的问题。人们读选项并想「那就是我」。它替你销售。在 Eden 里，这就是你在 Coaching 产品里打开的申请。你可以加最多 8 个问题，并标记意味着某人不合适的答案。每份申请都会进 Store → Clients。</li>
+<li><strong>把它放到各处。</strong>没有人看见的问卷没有用。把它放在：简介链接里；每封 newsletter 的中间和结尾（「若你想和我一起做这件事，填这份短问卷，我会联系你。」）；对准你 offer 痛点的帖和串帖结尾；微型产品里面（付了你 19 美元的人，远更可能付你 1000 美元）。然后每天推广一次。每一天。大多数人一个月提一次 offer，然后奇怪为什么没有人买。</li>
+<li><strong>开始对话，而不是销售演讲。</strong>人们用疯狂的私信脚本把这件事弄复杂。你不需要它们。你需要一次有趣的对话。大多数好对话是这样走的。<strong>第一步：问他们的目标。</strong>人们喜欢谈自己正在做的事。从那里开始。对话从哪来？回复你帖的人。转发你的人。回复 newsletter 的人。私信你的人。以及最重要的，填写问卷的人。若他们填了问卷：「嗨［名字］，收到你在问卷上的回复。能再跟我多说说你在［主题］上的目标吗？」若他们回复了你的帖：「从你在我帖下的回复接着聊，因为在这里跟踪对话更容易。你现在在［主题］上做着什么吗？」若他们回复了 newsletter，先回答他们说的，然后：「你现在在［主题］上做着什么？有卡住的地方吗？」<strong>第二步：给出一条专家级的提示。</strong>一旦他们告诉你目标和障碍，展示你懂行。给他们一条他们没听过的建议。「哦真好。上周我刚帮过有同样问题的人。奏效的是找到一条在他们主题里爆发的 YouTube 视频，把它当作 newsletter 主题，然后不看视频就写出自己的角度。好的 newsletter 很像好的视频。你试过类似的东西吗？」若你还没帮过任何人，就分享你自己如何得到那个结果。<strong>第三步：软性推广。</strong>回复他们说的任何话，然后随口提到你的 offer：「若你感兴趣，我一对一帮人做这个。我们用 4 次通话完成，我会带你写出接下来的 4 封 newsletter。目标是让每一封的表现都是上一封的两倍。」没有压力。没有倒计时。只是让他们知道它存在。<strong>第四步：用价值跟进。</strong>钱是在这里赚到的，因为大多数人从不跟进。若他们不回应，等 2 到 3 天。找某件帮得上他们目标的东西（一条视频、一条帖、一条串帖）并发出去：「嗨，听这个的时候想到了你。觉得它也许对［他们的目标］有帮助。［链接］」没有回应？下周再跟进一次。仍然没有？放开。他们准备好时会回来，而且令人惊讶的是，许多人会。</li>
+<li><strong>完成销售。</strong>若他们感兴趣，会问几个问题。回答它们，然后：「这是准备好时可以报名的页面。不着急：［链接］」在 Eden 里，打开 Store → Clients 里他们的申请，点 Approve。Eden 会给他们发一封带付款链接的邮件，你也可以把同样的链接复制进私信。想先谈谈？改为点 Invite to a call。一旦他们付款，他们会自己回答入职问题并预约第一次通话。就这些。这里没有魔法。若他们想买，他们会买。若不想，就不会。不是每个人都会买，那没关系。</li>
+</ol>
+<div class="box do"><div class="lab">算术</div>
+<p>假设你这样做一个月：帖子获得 1000 到 5000 次展示（任何初学者都能做到）；30 到 40 人填写问卷；你再给 20 到 30 个点赞、回复或分享了你帖的人发消息。出了那么多力气，他很难相信你拿不到 5 个人每人付你 1000 美元。那就是一个月 5000 美元。作为一个人。没有网站，没有团队，没有广告预算。而且每天只需 1 到 2 小时：写帖，推广问卷，查看申请，并开始 3 到 5 次对话。给它 2 到 3 个月。即便只有一个人付钱，你也已经证明存在需求。然后你可以提高价格，把通话做成一门课，或建造你真正想建造的产品，因为现在你精确知道人们会为什么付钱。那就是软性的富。</p></div>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2107151068446789829">Full Course: How To Turn Your Interests Into a Profitable Lifestyle Business</a>，2026-10-06 00:48（Asia/Shanghai）。文中的价格、问卷问题和一个月的算术，均出自该篇正文。</p>
+<p class="one">内容做完说服，问卷找出谁感兴趣，对话完成销售；每天 1 到 2 小时，就可能在一个月里做成软性的富。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>软性的富</td><td>作为一个人出售知识感到富有；一年 100 万美元的纯利润，可能比带团队的 1000 万美元感觉更富。</td></tr>
+<tr><td>内容地图</td><td>从读者要逃离的 A 点，到你帮他们走向的 B 点；宽主题、子主题和具体点子都活在这两点之间。</td></tr>
+<tr><td>微型产品 / 微型服务</td><td>约 19 美元的模板、提示词或指南；以及 500 到 1000 美元、共 4 次一对一通话、朝一个具体结果前进的服务。</td></tr>
+<tr><td>问卷</td><td>短申请：滤掉只是看看的人，让人觉察自己的痛，并降低预约销售通话的压力。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-10-06 00:48，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2107151068446789829">https://x.com/thedankoe/status/2107151068446789829</a> —— 全文</li>
+<li>文中的 Paul Musso 哲学学校例子、19 / 49 / 500–1000 / 5000 美元等数字，以及 Eden 的产品设置步骤，均出自该篇正文。</li>
+<li>Eden：<a href="https://eden.so/">https://eden.so/</a></li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。软件和价格建议按原文保留，它们是作者当时的建议，不是对任何产品的担保。原文一处把 nutrition 写成 nurition，译文按明显笔误改正。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

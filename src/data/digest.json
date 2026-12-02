@@ -1,7 +1,398 @@
 {
-  "_note": "文摘：Kyle 想留下的文章，和首页馆藏、晨报、官方消息无关。新增一篇：1) 把文章 html 放到 src/data/digest/（整页文件，正文不要改）；封面放到 public/digest/<slug>/cover.png，文章里用 <img class=\"hero-cover\" src=\"cover.png\">，相对这篇文章的地址。2) 在 items 末尾加一条，slug 用小写连字符，tags 用下面 tags 里已有的名字。顺序就是列表顺序。dateLabel 是卡片上的日期行，照卡片文案写。",
-  "tags": ["Grok Bot", "方法论", "智能体", "土豆姐 (poteto)", "Naval Ravikant", "纳瓦尔", "财富"],
+  "_note": "文摘：Kyle 想留下的文章，和首页馆藏、晨报、官方消息无关。新增一篇：1) 把文章 html 放到 src/data/digest/（整页文件，正文不要改）；封面放到 public/digest/<slug>/cover.png，文章里用 <img class=\"hero-cover\" src=\"cover.png\">，相对这篇文章的地址。2) 在 items 末尾加一条，slug 用小写连字符，tags 用下面 tags 里已有的名字。顺序就是列表顺序。dateLabel 是卡片上的日期行，照卡片文案写。源 html 若漏了包住目录和正文的 <div class=\"wrap\">，嵌进页面时会自动补上这层，不用改正文。",
+  "tags": [
+    "Grok Bot",
+    "方法论",
+    "智能体",
+    "土豆姐 (poteto)",
+    "Naval Ravikant",
+    "纳瓦尔",
+    "财富",
+    "Dan Koe",
+    "Addy Osmani",
+    "写作",
+    "专注",
+    "事业",
+    "心智",
+    "AI",
+    "创意",
+    "学习"
+  ],
   "items": [
+    {
+      "slug": "dan-koe-deep-work-routine",
+      "file": "dan-koe-deep-work-routine.html",
+      "title": "改变我人生的深度工作习惯（每天早上 1 小时） / The deep work routine that changed my life (1 hour every morning)",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "如果你能花 8 小时为别人的梦想干活，就能每天抽出 1 小时，为自己真正想过的生活做事。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：改变我人生的深度工作习惯（每天早上 1 小时） / The deep work routine that changed my life (1 hour every morning)",
+      "tags": [
+        "Dan Koe",
+        "专注",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-ai-business-2027",
+      "file": "dan-koe-ai-business-2027.html",
+      "title": "2027 年最赚钱的 AI 生意 / The most lucrative AI business to start in 2027",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "最赚钱的技能从来都是抓住注意力：要么用它做自己的生意，要么成为别人的一人创意团队。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：2027 年最赚钱的 AI 生意 / The most lucrative AI business to start in 2027",
+      "tags": [
+        "Dan Koe",
+        "AI",
+        "事业"
+      ]
+    },
+    {
+      "slug": "addy-osmani-critical-thinking",
+      "file": "addy-osmani-critical-thinking.html",
+      "title": "当智能体替你干活时的批判性思维 / Critical thinking when agents do the work",
+      "kicker": "Addy Osmani · @addyosmani",
+      "excerpt": "整理 Addy Osmani 这篇 X 长文。他并不主张少用智能体工作流，而是提醒：模型越好，越要把批判性思考自己嵌进日常。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "浅色底封面：左侧是英文标题 Critical thinking，副题 when agents do the work；右侧是从 offloading 经 deferral 下滑到 surrender 的曲线示意。",
+      "tags": [
+        "Addy Osmani",
+        "智能体",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-age-of-experience",
+      "file": "dan-koe-age-of-experience.html",
+      "title": "网红已死，体验的时代到了 / The influencer is dead. The Age of Experience is here.",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "世界不再需要更多内容创作者，而需要能坐下来把一件事想清楚的人；用社交媒体补贴你那份能活得比算法更久的作品。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：网红已死，体验的时代到了 / The influencer is dead. The Age of Experience is here.",
+      "tags": [
+        "Dan Koe",
+        "写作",
+        "事业"
+      ]
+    },
+    {
+      "slug": "dan-koe-lifestyle-business",
+      "file": "dan-koe-lifestyle-business.html",
+      "title": "完整课程：如何把兴趣做成能养活自己的生活方式生意 / Full Course: How To Turn Your Interests Into a Profitable Lifestyle Business",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "不必缩进窄定位：用内容地图、一套简单软件，以及微型产品和四次通话的服务，把兴趣做成软性的富。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：完整课程：如何把兴趣做成能养活自己的生活方式生意 / Full Course: How To Turn Your Interests Into a Profitable Lifestyle Business",
+      "tags": [
+        "Dan Koe",
+        "事业",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-self-disciplined",
+      "file": "dan-koe-self-disciplined.html",
+      "title": "如何练成强得不像话的自律 / How to become disgustingly self-disciplined",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "先用厌恶或启发把火箭送出去，再把想做的事变成阻力最小的路，直到自律不再被当成自律。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：如何练成强得不像话的自律 / How to become disgustingly self-disciplined",
+      "tags": [
+        "Dan Koe",
+        "心智",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-be-delusional",
+      "file": "dan-koe-be-delusional.html",
+      "title": "想成功，你得有点妄想 / You need to be delusional if you want to succeed",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "看起来不可能的目标，会重写你的注意力；「现实的」目标，往往只是别人早就为你选好的笼子。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：想成功，你得有点妄想 / You need to be delusional if you want to succeed",
+      "tags": [
+        "Dan Koe",
+        "心智"
+      ]
+    },
+    {
+      "slug": "dan-koe-digital-renaissance",
+      "file": "dan-koe-digital-renaissance.html",
+      "title": "我们正处在数字文艺复兴的半途，请好好抓住 / We are in the middle of the digital renaissance, please take advantage of it",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "未来会分出三类人；通才与品味会在 AI 时代胜出，前提是你既不做纯粹主义者，也不做自动机。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：我们正处在数字文艺复兴的半途，请好好抓住 / We are in the middle of the digital renaissance, please take advantage of it",
+      "tags": [
+        "Dan Koe",
+        "AI",
+        "事业"
+      ]
+    },
+    {
+      "slug": "dan-koe-impossible-to-manipulate",
+      "file": "dan-koe-impossible-to-manipulate.html",
+      "title": "给我 20 分钟，我让你再也无法被操纵 / Give me 20 minutes and I'll make you impossible to manipulate",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "提高认知弹性，从脚本反应走到能同时握住多种视角；每天四个 10 分钟的习惯。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：给我 20 分钟，我让你再也无法被操纵 / Give me 20 minutes and I'll make you impossible to manipulate",
+      "tags": [
+        "Dan Koe",
+        "心智",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-strategic-thinking",
+      "file": "dan-koe-strategic-thinking.html",
+      "title": "战略思维的艺术（如何变得极其成功） / The Art Of Strategic Thinking (How To Become Wildly Successful)",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "战术人人能学，真正拉开差距的是战略思维：先进入更优位置，战术才会自己出现。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：战略思维的艺术（如何变得极其成功） / The Art Of Strategic Thinking (How To Become Wildly Successful)",
+      "tags": [
+        "Dan Koe",
+        "心智",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-remember-everything",
+      "file": "dan-koe-remember-everything.html",
+      "title": "如何记住读过的一切（别再死记了） / How to remember everything you read (stop trying)",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "记住的关键不是记忆术，而是先有目标和项目；学习是输出，常备手册是创造的燃料。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：如何记住读过的一切（别再死记了） / How to remember everything you read (stop trying)",
+      "tags": [
+        "Dan Koe",
+        "学习",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-writing-habit",
+      "file": "dan-koe-writing-habit.html",
+      "title": "拯救了我大脑（也拯救了我未来）的写作习惯 / The writing habit that saved my brain (and my future)",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "写作同时训练思考、学习和分发，是最容易获得的数字杠杆；作者把它收成一套每周一个主题的系统。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：拯救了我大脑（也拯救了我未来）的写作习惯 / The writing habit that saved my brain (and my future)",
+      "tags": [
+        "Dan Koe",
+        "写作",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-most-profitable-skill",
+      "file": "dan-koe-most-profitable-skill.html",
+      "title": "21 世纪最赚钱的技能（不是 AI） / The most profitable skill of the 21st century (not AI)",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "永远不会过时的元技能是人性：理解头脑如何注意、如何行动，其他技能才会增值。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：21 世纪最赚钱的技能（不是 AI） / The most profitable skill of the 21st century (not AI)",
+      "tags": [
+        "Dan Koe",
+        "心智",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-survive-ai-mass-replacement",
+      "file": "dan-koe-survive-ai-mass-replacement.html",
+      "title": "如何在 AI 大规模替代中活下来（并逃离薪水奴役） / How to survive AI mass replacement (& escape wage slavery)",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "真正的威胁一直是依赖别人生存；用五种配料做自己的事，并用 15 分钟开始一生的工作。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：如何在 AI 大规模替代中活下来（并逃离薪水奴役） / How to survive AI mass replacement (& escape wage slavery)",
+      "tags": [
+        "Dan Koe",
+        "AI",
+        "事业"
+      ]
+    },
+    {
+      "slug": "dan-koe-mind-game",
+      "file": "dan-koe-mind-game.html",
+      "title": "人生是一场心智博弈。赢法在这里。 / Life is a mind game. Here's how you win.",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "改变难，是因为模因要活下去；先把生存机制转向你想成为的人，再学会在事情没做成时不为所动。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：人生是一场心智博弈。赢法在这里。 / Life is a mind game. Here's how you win.",
+      "tags": [
+        "Dan Koe",
+        "心智",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-write-more-essays",
+      "file": "dan-koe-write-more-essays.html",
+      "title": "我求你多写一些长文 / I'm begging you to write more essays",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "现代信息环境正在破坏思考能力；长文也许是真正思考的最后堡垒，也是进入意义经济的路径。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：我求你多写一些长文 / I'm begging you to write more essays",
+      "tags": [
+        "Dan Koe",
+        "写作",
+        "心智"
+      ]
+    },
+    {
+      "slug": "dan-koe-so-creative-it-feels-illegal",
+      "file": "dan-koe-so-creative-it-feels-illegal.html",
+      "title": "如何变得有创意到几乎犯规 / How to become so creative it feels illegal",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "创造力被干扰埋住，而不是天赋缺失；一份 7 天方案，加上一个真正重要的项目，会让头脑重新活过来。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：如何变得有创意到几乎犯规 / How to become so creative it feels illegal",
+      "tags": [
+        "Dan Koe",
+        "创意",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-human-3-0",
+      "file": "dan-koe-human-3-0.html",
+      "title": "Human 3.0：一张通往前 1% 的地图 / Human 3.0 – A Map To Reach The Top 1%",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "用四个象限、三个层次和通道，绘制自己的发展，并更快冲破心智、身体、精神和职业的平台。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：Human 3.0：一张通往前 1% 的地图 / Human 3.0 – A Map To Reach The Top 1%",
+      "tags": [
+        "Dan Koe",
+        "心智",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-5d-thinking",
+      "file": "dan-koe-5d-thinking.html",
+      "title": "如何像战略天才一样思考（五维思维） / How to think like a strategic genius (5d thinking)",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "从一维走到五维：线索、层次、高度，再加上四个视角与时间中的演化模式。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：如何像战略天才一样思考（五维思维） / How to think like a strategic genius (5d thinking)",
+      "tags": [
+        "Dan Koe",
+        "心智",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-future-of-work",
+      "file": "dan-koe-future-of-work.html",
+      "title": "当工作失去意义，工作的未来是什么 / The future of work when work is meaningless",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "工作本身开始失去意义时，该把人生与价值安放在哪里：护城河是你始终在演化的视角。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：当工作失去意义，工作的未来是什么 / The future of work when work is meaningless",
+      "tags": [
+        "Dan Koe",
+        "AI",
+        "事业"
+      ]
+    },
+    {
+      "slug": "dan-koe-extreme-focus",
+      "file": "dan-koe-extreme-focus.html",
+      "title": "完整指南：如何随心召唤极度专注 / Full guide: how to unlock extreme focus on command",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "专注不是等来的，是可以练习、并在需要时调用的：每天一小时，也可以大幅改变生活。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：完整指南：如何随心召唤极度专注 / Full guide: how to unlock extreme focus on command",
+      "tags": [
+        "Dan Koe",
+        "专注",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-articulate-yourself",
+      "file": "dan-koe-articulate-yourself.html",
+      "title": "如何把话说得清晰、有分量 / How to articulate yourself intelligently",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "先准备 8 到 10 个打磨过的大想法，再用微型故事、金字塔原则和跨领域综合，把话说清楚。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：如何把话说得清晰、有分量 / How to articulate yourself intelligently",
+      "tags": [
+        "Dan Koe",
+        "写作",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-fix-your-entire-life",
+      "file": "dan-koe-fix-your-entire-life.html",
+      "title": "如何在一天内修正整个生活 / How to fix your entire life in 1 day",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "用一天深入看清自己真正想要什么，并启动真正的改变：先改你是谁，行为才会跟上。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：如何在一天内修正整个生活 / How to fix your entire life in 1 day",
+      "tags": [
+        "Dan Koe",
+        "心智",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-multiple-interests",
+      "file": "dan-koe-multiple-interests.html",
+      "title": "如果你兴趣很多，别再把未来两三年浪费掉 / If you have multiple interests, do not waste the next 2-3 years",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "多种兴趣不是缺陷；错过的是把它们做成事业的那几年——用一个容器把兴趣导入有意义的工作。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：如果你兴趣很多，别再把未来两三年浪费掉 / If you have multiple interests, do not waste the next 2-3 years",
+      "tags": [
+        "Dan Koe",
+        "事业",
+        "方法论"
+      ]
+    },
+    {
+      "slug": "dan-koe-most-important-skill",
+      "file": "dan-koe-most-important-skill.html",
+      "title": "未来十年最该学的技能 / The most important skill to learn in the next 10 years",
+      "kicker": "Dan Koe · @thedankoe",
+      "excerpt": "最该学的不是某一项会被替换的技能，而是行动力：无需许可地迭代，并把生活当成一场实验。",
+      "date": "2026-12-02",
+      "dateLabel": "12月2日 · 整理",
+      "coverAlt": "封面：未来十年最该学的技能 / The most important skill to learn in the next 10 years",
+      "tags": [
+        "Dan Koe",
+        "方法论",
+        "AI"
+      ]
+    },
     {
       "slug": "naval-rich",
       "file": "naval-rich.html",

@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给我 20 分钟，我让你再也无法被操纵 / Give me 20 minutes and I&#x27;ll make you impossible to manipulate · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 三个思考层次</a></li>
+    <li><a href="#c2">二 · 社交媒体把你放在哪里</a></li>
+    <li><a href="#c3">三 · 四个每天 10 分钟的习惯</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：给我 20 分钟，我让你再也无法被操纵 / Give me 20 minutes and I&#x27;ll make you impossible to manipulate" width="2400" height="960">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>给我 20 分钟，我让你再也无法被操纵 / Give me 20 minutes and I&#x27;ll make you impossible to manipulate</h1>
+  <p class="sub">提高认知弹性，从脚本反应走到能同时握住多种视角；每天四个 10 分钟的习惯。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-08-20 06:30（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2090204670845387043">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">检验智力的唯一真正标准，是你是否从生活里得到了自己想要的东西。—— Naval Ravikant</p>
+<p>智力低下的一个核心迹象，是无法同时在脑子里握住两个互相矛盾的想法。大多数人把一个想法当成一支要加入的队伍。一旦入队，对立的观点就变成威胁。他们停止思考，开始反应。这比看起来危险得多：因为生活的结果取决于你做的选择，而你的思考层次决定你能看见哪些机会——你花在反应、被冒犯、或复述社会与文化训练进脑子的脚本上的时间越多……</p>
+<p>我们的目标并不是以某种方式变得「更聪明」，而是提高认知弹性：让自己能想得更久、更深，而不被对对立想法的反应劫持。今天的世界到处布着思维陷阱，让你保持愤怒、愚蠢和贫穷——我们很快会谈如何躲开它们。思考有三个层次。</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一章</strong>三个思考层次：NPC、主角、程序员。</li>
+<li><strong>第二章</strong>社交媒体如何把你困在低层次思考，以及它为何仍可能是解决方案。</li>
+<li><strong>第三章</strong>每天各 10 分钟的四个习惯：提问、策展、阅读、创造。</li>
+</ul>
+<p class="small" style="margin-bottom:0">原文开篇有一句在 X 返回的 <code>plain_text</code> 里被截断，译文按现有文字处理，不强行补全。</p></div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>三个思考层次：NPC、主角、程序员</h2>
+<p class="lead">这些不是永久的心智等级，而是暂时的状态。你随时可能退回第一层，尤其是在压力或混乱的时期。</p>
+<h3>第一层：NPC</h3>
+<p>Kapil Gupta 写过：世界是一座马戏团，霓虹、警报、闪亮的物件；制度、教条和宣传被造出来控制大众。政治、宗教、学校、球队、灵性、自我提升，以及它们造出的制度和教条，是为了把人编排进相互竞争的群体，好控制他们。</p>
+<p>在电子游戏里，「NPC」是非玩家角色。他们按脚本运行；你跟他们说话，他们只能说那几句。这几乎是每个人的起点。你出生在一种特定文化、一套特定价值里。对大多数人，那意味着被教导去上学、找一份好工作、赞美你的神。除非父母本身是高行动力、会质疑自己信念的人，他们大概不会教你那样做；事实上，若你决定不当好学生、不当机器上的一颗齿轮，他们会觉得受到威胁。</p>
+<p>这是认知发展的前理性阶段。这个阶段的人把权威当成地面真理：服从牧师、父母、老师、教材，或最喜欢的网红和名人，而不是按价值和批判思考来评估想法。对他们来说，世界是二元的：对/错、我们/他们、神圣/亵渎。他们很难处理细微差别，因为没有握住悖论的认知架构。他们的身份与部落合一：他们是谁，就是工作、宗教、球队或政党的直接表征；其中任何一项被质疑，他们会像遭到身体攻击一样反击。</p>
+<h3>第二层：主角</h3>
+<p>某个时刻，你决定停止过别人指派给你的生活，开始追求自己的。有人称之为反叛阶段。批判思考开始成为默认，而不只是偶尔露头。你开始质疑自己被养大的方式、信仰、道路、政治，以及此前不加思索就服从的权威和传统。世界变成一道谜题、一串任务。你开始把选择看成自己可以控制的事：换职业，寻求个人发展，开始副业，或放纵好奇心，把头脑朝自己想要的方向重新编程。</p>
+<p>然而，对第二层思考者，对权威的服从并没有消失。逻辑和证据变成了新的权威，他们常常看不见这一点。他们看不起那些盲目听从权威的人，自己却在做同样的事：只是把盲目的信仰换成了金钱、科学和硬数字。从第一层走到第二层必须发生的心理转变，是行动力和自我署名。这是理性阶段。理性主义者写自己的脚本：设定自己的目标，定义自己的成功，选择自己的价值。这是一次巨大的发展跃迁。</p>
+<h3>第三层：程序员</h3>
+<p>在最高的思考层次，身份和视角变成工具。第一层只有一种视角（群体或部落）；第二层也只有一种（他们自己的）；第三层能同时握住几种，并理解每一种里都有真理的核。他们能在最有利于情境时采用特定视角：做商业决策时戴上商业透镜，重连意义时戴上精神透镜，需要逻辑时戴上科学透镜。他们能从尽可能高的位置做决定，因为不被困在单一视角里。换句话说，他们能解决生活里更多问题。</p>
+<p>一个只会敲圣经的人把问题交给上帝；一个科学家把一切还原成原子。但第三层思考者的头脑，不会在暴露于有威胁的视角时关掉。他们抽取那些视角里有用的部分，比任何其他层次都走得更远。更低层次的人不会理解他们。</p>
+<p>第二层和第三层最大的差别，在于直觉、身体性的知道，以及审美感。第二层无法使用它们，因为它们在逻辑上「没有用」；第三层能理解这种隐藏的智力形式，并把它看成互补的。</p>
+<p>NPC 反应，主角思考，程序员思考自己的思考。NPC 跟随脚本，主角写脚本，程序员审视「写脚本」这件事本身——于是他们能改换透镜或框架，让脚本呈现全新的形状。头脑是一台故事引擎，第三层暴露这个故事是如何被塑成的。他们理解操作系统，并能重写它。若你想过上好日子，摆脱遮蔽决策的情绪不稳，成为第三层思考者是基础。</p>
+<p class="one">NPC 反应，主角思考，程序员思考自己的思考；目标是把更多时间叠在更高层次上。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>社交媒体把你放在它想要的位置：肥胖而成瘾</h2>
+<p class="lead">在信息过剩的时代，曾经让我们聚焦的好奇心，现在让我们分心。它导致一场知识肥胖的流行病，恶质垃圾堵塞了头脑。—— Gurwinder</p>
+<p>我们正处于一场知识肥胖危机的中间。我们对信息上瘾，就像对食物上瘾。更难注意到的是你看不见的东西。头脑越来越胖，从内部腐烂。为什么？头脑为狩猎采集环境演化出奖赏回路。当我们寻找脂肪、糖和盐这些稀缺资源时，大脑释放多巴胺，标示它们对生存的重要。</p>
+<p>人属大约出现在 200 万年前，智人大约 30 万年前。工业时代大约始于 300 年前（人类演化的千分之一）。那时脂肪、糖和盐开始不再那么稀缺，因为我们可以迅速制造和分发它们。1950 年代快餐连锁出现，电视的黄金时代让信息可以大规模传播。再往后是互联网：一开始美妙，然后 Google、Facebook 和其他即将巨大的公司加入一场以利润取胜的竞赛。这从一开始就是糟糕的激励。</p>
+<p>快餐公司已经在测试脂肪、糖和盐的无限组合，以最大化顾客的快感，让他们再来。互联网公司如法炮制，采用广告模式，很快发现极化、煽动性的内容最能抓住注意力。他们优先展示这些，因为利润是主要激励。社交媒体算法并不展示你想要的，而是展示你最可能反应的——把你困在更低的思考层次。</p>
+<p>既然媒介是信息的大规模传递，这就会导向一个为「一颗棉花糖」思考而优化的社会：现在吃一颗，或以后吃两颗，我们忍不住选现在。即时满足本质上是熵增的，会降解系统。短视频那种注意力黑客内容没有贯穿线，没有更大的目的，没有意义建构。成千上万无意义的想法涌进头脑，我们无法从混乱中理出意义，于是被困在低意识状态。长文的写作和阅读则是向心力的（centropic）：它治愈头脑，让它想得更久、更深，朝向更有意义的结果。</p>
+<p>但请不要误会。作者不是那种傻到相信「戒掉社交媒体就是解决方案」的人。AI 也一样。创新带来进步，也带来问题；问题必须用创业者的精神去解决，而不是用受害者的精神——那种想不出办法、除非把一切拆掉才行的精神。事实上，他认为社交媒体就是解决方案。</p>
+<ul>
+<li><strong>它是新的教育系统。</strong>对自我教育者，你不再依赖正规教育来真正教育你。你自己动手，找到已经达成你想达成之事的人，寻求特定知识，朝自己的愿景推进。</li>
+<li><strong>它是无需许可的职业路径。</strong>你不再需要出版社才能写书，不再需要唱片公司才能做音乐，不再需要雇主才能有收入。你发展自己，把社交媒体当成公开日记，围绕最独特的品牌——你自己——建立受众。你解决自己的问题，并出售解决方案。</li>
+<li><strong>它是自然的生活方式。</strong>人类是创造者。识别问题、想象方案、并把它带进存在的过程，带来满足。这与工业范式卖给我们的机械生活相反。工厂和格子间摧毁灵魂。</li>
+</ul>
+<p>做「个人品牌」或「内容创作者」，只是一种现代的、有杠杆的回归本性的方式。它是一个容器，通过创造把经验变成价值，以正向的方式贡献给人类。那是最有意义的活法。世界需要更多价值创造者：那些把自己献给探索现实的一条缝隙、追随好奇心、并公开分享所学、从而有益而非伤害他人头脑的人。这也是他们在 Creator Bootcamp 里教的：如何创造个人垄断、找到该谈什么，以及其他社交增长战术——但对象不是那些只想当「网红」的人。</p>
+<p>当然，社交媒体仍然感觉有毒，但只对那些没有意识到自己有多爱这种迷醉的人来说是这样。若你也觉得累了，厌倦了ragebait和低层次思考，下一章就是如何避开它，并改变认知架构，提高更发达思考的容量。</p>
+<p class="one">算法展示你最可能反应的东西，把你困在低层次；但社交媒体也可以是自我教育和无需许可的职业路径。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三章</span>如何提高高阶思考的容量（四个每天 10 分钟的习惯）</h2>
+<p class="lead">若你想保持愤怒、愚蠢和贫穷：让每次分歧都像人身攻击；消费被设计来挑起反应的信息，再把那种反应误当成原创想法；用短内容填满每一个空隙，让头脑永远没有空间打开创造能力；从父母、政党、最喜欢的网红，或今天早上算法端上来的东西里借信念；变得知识肥胖，塞满想法，却无法把它们做成任何有用的东西。</p>
+<p>社会希望你待在那里。政府、学校和社交媒体公司未必会明确说要你停在那里，但这就是系统和激励的本性。他们从利润和服从中获益。于是公共教育、工作和媒介慢慢长成一种黑客你心理、让你保持依赖的形状。</p>
+<p>大多数问题的解决方案，从头脑开始。在低层次的心智里，问题变成死刑判决；当你扩展思考和细微差别的容量，问题变成你喜欢解的谜题，从痛苦变成好奇。为什么这重要？因为你想要的生活，就在一连串问题的尽头。若你能解决那些问题（财务的、心智的、情绪的、社交的、身体的、精神的），你就能从生活里得到自己想要的。像电子游戏里的技能树：每解决一个问题，就给那项技能加点；解决得够多，你就会成为场上最强的玩家之一。</p>
+<p>改进思考，或认知容量，归结为两件事：打破你目前思考的习惯；把头脑训练成朝新的方向想。也就是说，一切都归结为习惯，归结为你每天做什么，以及它是改进还是毁掉你思考的能力。在作者看来，有 4 个习惯必须被放进生命的每一天。每天各 10 分钟。不多，也不难。把它们时间块化，写下来，设提醒，做成仪式。你知道，除非几乎强迫自己每天做，它们不会成为习惯。</p>
+<p>但有一个前提：把自己淹没在迫使你成为理想自我的信息里。把自己从当前环境里撕出来。因为你暴露于其中的信息和经验，会悄悄影响住在脑子里的想法。头脑像一座房子，大多数人并不在乎别人闯进来把它当成自己的：一场 24 小时的兄弟会派对，没有人想事后收拾。那些想法影响行为；行为再形成反馈回路，强化身份；一旦它成为身份，没有一场肮脏的战斗，很难再出来。</p>
+<p>我们生活在第三个千年，信息时代。祖先用工具狩猎和生存，但现在的生存看起来不同了。现代生存是心智的，不是身体的。你持续处在一场观念的精神战争里。若想活下来，需要合适的工具、实践和例行，保护头脑不被渗透和摧毁。你必须让环境与理想的头脑、身体、精神和事业对齐。取消关注任何不服务于此的人。屏蔽每个试图把你从路上拉开的人。密切注意你每天暴露于哪些人和经验：没有前途的同事、没有未来的同伴，全部。你必须对此无情。这是你的该死的头脑，是你与现实的接口。不要让流窜的想法劫持它。</p>
+<ol class="steps">
+<li><strong>提问——确定性是思考死去的地方。</strong>最有力的思考工具是问一个问题。然后再一个，再一个，再一个。一旦停止提问，你就停止思考。你当然不能余生只思考，但这暴露了愚蠢的标记：愚蠢始于你找到一个「好到不必再检验或探索」的答案。答案硬化成身份，此后任何挑战都像攻击。几种明显的原型：停止学习的专家——二十年前上过大学或当过专家，觉得自己什么都懂，哪怕已经远远落后于心态开放的初学者；一切的受害者——把世界看成反过来的，所有人都有责任解决他们的问题、结束他们的挣扎，他们不相信自己能影响生活的方向，从未问过「为什么我不能？」；虚假二分法思考者——社交媒体上泛滥，你不是支持我们就是反对我们，你信这个宗教或政党我们就不能做熟人，你不把头像换成黑方块……你明白了。逃出这种悲惨的活法的唯一办法，是问一个问题，然后再一个。这必须成为自然过程。每天留出时间质疑自己思考的方式。早上、晚上、下午、走路时，作者不在乎。你必须做。把它放进日历，当真当成优先事项。若你不做，就没有给头脑生长的土壤。</li>
+<li><strong>策展——现代世界的生存习惯。</strong>未经策展的信息流，是头脑的垃圾食品。若你默认主时间线，就是在世界最大的自助餐上吃什么端什么，而那些食物被工程化成上瘾和廉价多巴胺。策展信息等于给头脑节食；若你想心智敏捷而健康，就能理解这有多重要。而且，若信息影响行为、行为影响身份，策展信息是最接近「重造自己」的行动。不要滚主时间线：把最喜欢的账号链接存进笔记，手动去每个主页；在社交工具里建名单，从那里读；用一个单独邮箱订阅 newsletter，只滚那个收件箱；或者，按今天的标准做一件疯狂的事——读一本真正的书。</li>
+<li><strong>阅读——真正的书，长形式的思考。</strong>你只能用冰箱里有的东西做饭。也就是说，你只能想你被暴露过的念头，说你被暴露过的词。若不阅读、不学新信息，知识容量会保持狭小而未发育。大多数人卡在父母和老师给的陈旧知识和信念里，意味着他们知道的机会，只是他们已经意识到的那些。他们对未来只有一套结果，而对大多数人，那个结果是平均而平庸的。短内容打散注意力：你从一念跳到另一念，相隔 30 秒，不给自己消化正在吃的心智食物的时间；既然已经是垃圾食品，它还在伤害你的肠胃。长内容整理注意力。Csikszentmihalyi 说过：一条新信息要么在意识里制造失序——把我们全部发动起来面对威胁——要么强化我们的目标，从而释放心理能量。心理熵——头脑趋向失序——发生在注意力没有东西可以组织，或进来的输入与注意力所指的东西打架时。这就是焦虑、念头狂奔、过载或失去自我控制的原因。过量廉价多巴胺已经是问题，社交媒体上的短的熵增内容只会让生活更糟，你甚至不会知道焦虑和过载从哪来。阅读是解药。哪怕从每天 1 页开始。那已经足以让你接触到一个可能改变人生方向的想法。随着时间，你训练头脑停止以那样散、那样分心的方式思考，对生活的享受会大幅增加。</li>
+<li><strong>创造——头脑的训练。</strong>你可以每天提问、策展和阅读，仍然知识肥胖：只吃不动，就会变胖。心流，或最愉悦的意识状态，只是信息和经验的流动：输入进来的速度，和被消化成输出的速度一样快。你可以整天读第三层的想法，却仍是第一层思考者。NPC 不会因为读了尼采就不再是 NPC，他只会变成一个引用尼采的 NPC。你必须把那个东西写出来，必须把那个东西造出来，而且必须是你自己的东西。若你能花 8 小时建造别人的梦，你就能花 1 小时建造自己的。是品牌、生意、长文、设计、短片还是软件，并不重要。世界不需要更多消费者。它需要只有你能创造的东西。它需要会质疑一切、避免困在愚蠢思考里、发展出独特头脑、并把视角分享给世界的好奇的人。</li>
+</ol>
+<p>— Dan</p>
+<p>若希望这些文章每周寄到你那里，或不想错过（因为算法未必会展示给你），可从<a href="https://letters.thedankoe.com">这里加入</a>。</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2090204670845387043">Give me 20 minutes and I'll make you impossible to manipulate</a>，2026-08-20 06:30（Asia/Shanghai）。文中引用 Naval、Kapil Gupta、Gurwinder 与 Csikszentmihalyi，均出自该篇正文。</p>
+<p class="one">每天 10 分钟提问、策展、阅读、创造：打破旧的思考习惯，把头脑训练成朝新的方向想。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>认知弹性</td><td>能想得更久、更深，而不被对对立想法的反应劫持。</td></tr>
+<tr><td>三个层次</td><td>NPC 反应并跟随脚本；主角写自己的脚本；程序员审视并改写操作系统。</td></tr>
+<tr><td>知识肥胖</td><td>像对食物一样对信息上瘾，头脑被恶质垃圾堵塞，无法把想法做成有用的东西。</td></tr>
+<tr><td>向心力的 / 熵增的内容</td><td>长文治愈并整理注意力；短的注意力黑客内容打散注意力，把人困在低意识状态。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-08-20 06:30，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2090204670845387043">https://x.com/thedankoe/status/2090204670845387043</a> —— 全文</li>
+<li>文中的 Naval Ravikant、Kapil Gupta、Gurwinder、Csikszentmihalyi，以及 Creator Bootcamp 的提及，均出自该篇正文。</li>
+<li>写作站点：<a href="https://letters.thedankoe.com">https://letters.thedankoe.com</a></li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。开篇有一句在源文本中不完整；原文把 NPC 误写成 “NCP” 的一处，译文按明显笔误改正。文末「join here」在纯文本里没有附链接，按作者一贯的名单地址补上。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 ---
-// 文摘正文：/digest/<slug>/。馆只包顶栏和页脚，文章原文（目录、提示词、图、深浅色脚本）原样嵌进来。
+// 文摘正文：/digest/<slug>/。馆只包顶栏和页脚，文章原文（目录、提示词、图、深浅色脚本）嵌进来。
+// 源 html 若漏了包住目录和正文的 .wrap，embedDigestArticle 会补上这层，不改正文。
 import fs from 'node:fs';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';

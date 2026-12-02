@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网红已死，体验的时代到了 / The influencer is dead. The Age of Experience is here. · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 三种创作者：网红、个人品牌、工匠</a></li>
+    <li><a href="#c2">二 · 先建一座想法的博物馆</a></li>
+    <li><a href="#c3">三 · 当所有人都在说同一句话时，如何显出来</a></li>
+    <li><a href="#c4">四 · 用 AI 更快地把一生的工作变现</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：网红已死，体验的时代到了 / The influencer is dead. The Age of Experience is here." width="1920" height="768">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>网红已死，体验的时代到了 / The influencer is dead. The Age of Experience is here.</h1>
+  <p class="sub">世界不再需要更多内容创作者，而需要能坐下来把一件事想清楚的人；用社交媒体补贴你那份能活得比算法更久的作品。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-10-21 00:47（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2112586533610156368">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+<section id="intro">
+<p class="lead">几乎没有哪一天，作者看不到一位四十多岁、并非技术出身的妈妈，用一个简单的数字产品——比如一个 30 天挑战——做成百万美元级别的发布。她们建等待名单，围绕那个主题发布已经验证过的内容，再向名单和 Instagram 账号发布。人们买账，这有充分的理由。</p>
+<p>没人能代入一个坐拥百万粉丝的人（作者说这对他也不妙）、一种脱离现实的奢侈生活，或一具远在触及范围之外的身体。他们能代入的，是那个和自己处境相同、生活并不闪亮的人。</p>
+<p>所以，如果你有一个故事可讲（无论它看起来多无聊），有一项值得学习的小技能，或有能帮人把生活过得更好的知识——请好好利用接下来的 12 个月。已经没有人想再当网红了。世界也不需要更多「内容创作者」。</p>
+<p>Benjamin Antoine 说过：我们需要更多原创的思考者，更多叛逆者和反文化的人，更多能在一件事情上坐得足够久、先理解再下判断的人。这在今天已经很少见，而且每过一小时都更值钱。</p>
+<p>就在几年前，人人都想成为 YouTuber。也就是说，人人都想辞掉那份在心理和身体上把自己关进盒子、每天 8 到 9 小时的工作，改为全职探索自己的兴趣。那曾是梦想。</p>
+<p>作者小时候放学回家，会直接冲向家里的电脑，看他当时关注的健身网红最新的 vlog。他们是他的榜样，让举铁成了他至今仍保持的热情。如果没有对营养和训练的着迷，他的生活不会是现在这样。这些他不会在学校学到（至少学不到他靠自学达到的那个程度）。年纪更大、对商业发生兴趣之后，同样的事又发生了：他找到那些一边做大生意、一边分享所学的创作者。那教给他的，比五年大学还多。</p>
+<p>他相信社交媒体有潜力成为一个去中心化的教育系统，比它现在已经做到的更进一步：你从自己独特的视角分享知识和兴趣，那些与你性格共鸣的人会来向你学习。这就是他所说的「你就是定位」（you are the niche）。你写内容时做的事和往常一样，但最高优先级变成了你的信念、看法和视角。</p>
+<p>他自己并不能代入那些四十多岁的妈妈，这很明显；她们大概也不能代入他（不过他感谢受众里的妈妈们，他知道你们在）。她们更适合从一个只比自己领先一到两步的人那里，学习内容创作、AI、园艺或其他兴趣。这就是你的机会。</p>
+<p>Mauricio Ruiz 说过：个人品牌已经不再个人。你是艺术家，并没有报名去当网红。没错。但除非你打算在网上既穷又神秘，否则最好学会「被看见」这门生意。</p>
+<div class="box idea">
+  <div class="lab">这篇长文怎么读</div>
+  <ul>
+    <li><strong>第一章</strong>分出三种创作者：网红、个人品牌、工匠（artisan）。差别在于什么东西占有了他们。</li>
+    <li><strong>第二章</strong>先建一座想法的博物馆，并按「想法密度」挑选来源。</li>
+    <li><strong>第三章</strong>人追随的是视角，不是信息；用研究和角度写出你的第一条帖。</li>
+    <li><strong>第四章</strong>产品像内容一样，来自已经被信号验证的需求；文末有一份 30 天的起步安排。</li>
+  </ul>
+  <p class="small" style="margin-bottom:0">可复制提示词保留英文并附中文对照。作者提到的产品提示词因太长未贴进原文，译文给出原链。</p>
+</div>
+</section>
+
+<section id="c1">
+<h2><span class="no">第一章</span>三种创作者：网红、个人品牌、工匠</h2>
+<p class="lead">社交媒体上有三种创作者。他们的差别，在于什么东西占有了他们。</p>
+<p><strong>对网红来说，社交媒体就是他们的工作。</strong>他们被注意力本身所激励，所以内容必须被优化成「看完即忘」——廉价多巴胺。这高度熵增，对人们思考能力的破坏，远超过 AI。至少和 AI 的一次对话还有一条贯穿线，并且有可能教你一点有用或新鲜的东西。</p>
+<p><strong>对个人品牌来说，社交媒体的存在是为了变现。</strong>每条帖都是漏斗里的一步，通向一门课、一套模板或一个项目。他们一开始是因为热爱这个游戏，后来意识到必须活下去。于是内容被优化成信任和转化。这比网红更好，坦率说也对社算不上净负面——至少他们有一个意在教育或改善别人生活的产品——但作者认为还有更进一步的东西。</p>
+<p><strong>工匠用社交媒体来补贴一整份作品。</strong>想想 James Clear、Jordan Peterson，或其他公共知识分子。他们当然也有个人品牌，你甚至可以把他们看成网红。他们也需要注意力，就像任何需要支持者的人一样，但他们的唯一目标，是因为做自己热爱的事而得到报酬，并且这种方式要大大有益于支持他们的人。</p>
+<p>他们有一本书、一场公开演讲、一项研究、一套哲学，或一份能活得比算法更久的作品。即便 Alan Watts 已经不在了，他今天仍有一个「个人品牌」。马可·奥勒留等人也是。作者甚至写到：耶稣的个人品牌简直拉满了。</p>
+<p>社交媒体只是一个容器（而且是非常好的容器），把人吸引到你希望比自己活得更久的那份作品上。使用社交媒体的终极目标，是抵抗住诱惑，不去为「作品的影响力」以外的任何东西做优化——你的产品、写作、视频，以及最重要的：那些活在读者脑子里、正向影响他们行为、再轻轻荡开去影响人类的想法。</p>
+<p>这并不意味着你可以忽略获取注意力、以及为自己的工作获得报酬。它需要一次视角上的转变：理解到，当这件事做好时，注意力和金钱是做好作品的副产品。</p>
+<p>在我们正在进入的第二次文艺复兴里，作者相信未来属于工匠，因为过去已经属于他们。网红和个人品牌一开始也是为了这个理由，却被短期激励分心了。</p>
+<p>如果你有自己停不下来要谈论的兴趣、知识或专长——下一章开始，就是如何抓住这个机会。</p>
+<p class="one">网红为注意力优化，个人品牌为转化优化；工匠建造一份能活过算法的作品，并让社交媒体为它付钱。</p>
+</section>
+
+<section id="c2">
+<h2><span class="no">第二章</span>先建一座想法的博物馆</h2>
+<p class="lead">建立一个对想法有磁力的头脑。在作者看来，值得为之付钱的最终护城河，或者说最后的竞争优势，是一个观点。</p>
+<p>一种只有你能看见的视角，因为它是由你独一无二的生活经验造出来的。这也许就是别人复制不了的最后一样东西——尤其当任何人都能用 AI 在 10 秒内生成 1500 个听起来不错的词。这就是你的优势，而且了不起的是，每个人都有一个。他们只是看不见其中的价值，因为还没有为它建一座博物馆。</p>
+<p>到现在，你已经消费过成千上万个想法：书、播客、对话、和陌生人的争论。它们与少数几件给你自己故事的生活事件一起，锻造了你的视角。每一个都在你解释现实的方式里加了一条连接，而这种复利，是这里 AI 无法为别人生成的唯一资产，因为 AI 只能想被要求去想的东西。但现在它是看不见的，不只对别人，对你也是。你指不出自己的视角，就不能在它上面建造，于是只能退回到正在流行的东西，因为那是你唯一看得清楚的。更糟的是，想法若不捕捉，一天之内就会蒸发（也就难怪你想不出要写什么、发什么）。</p>
+<p>来把这件事修好。你想用哪个应用都行。作者用的是 Eden，所以示范也用它，但苹果备忘录或 Notion 完全可以。习惯比应用更重要。</p>
+<p>Eden 里有一个策略页，会问你关于自己的 7 个问题，然后为你建立内容支柱、「智识签名」（让你独特的东西），研究已经验证过的主题，再分出几十个你可以拿去发布的点子。用过的人提到，他们终于清楚该发什么，不只是今天，而是接下来几个月。可以在<a href="https://eden.so/sprint">这里尝试</a>，它也附带一个 30 天创作者 sprint 课程。</p>
+<h3>2.1 步骤一：建一座想法博物馆</h3>
+<p>你喜爱的大多数创作者，秘密在于他们毫不留情地策展笔记、想法和灵感来源。营销人称之为「素材档案」（swipe file）。你需要一个地方，想法一出现就记下来——如果你只信任记忆，淋浴时撞上的那个点子，午饭时就没了。不要把这件事复杂化。</p>
+<p>捕捉随机念头、启发过你的社交帖、视频笔记，以及其他任何东西。作者自己喜欢把想法存进两类看板：「已验证的想法」和「最爱的想法」。已验证＝已经传播开的帖；最爱＝你热爱的想法。当你从自己的视角把两者合在一起，就会有一条好的社交帖。</p>
+<p>简而言之，捕捉想法，是任何经得起时间考验的创作者最简单、却也最根本的习惯。</p>
+<h3>2.2 步骤二：按密度来策展想法</h3>
+<p>大多数人的输入和所有人一样。他们看同样的新闻、同样的趋势，写出和所有人一样的想法。这就是为什么社交媒体上的一切听起来都一样，而 AI 只是在加剧这一点。</p>
+<p>若想拥有别人没有的想法，你需要别人没在读的来源。具体来说，你需要「想法密度」高的来源：几乎每一句都好到你无法忽视的书、文章或账号。密度最高的，往往是古老或少为人知的书、为你挑选最好想法的策展博客和账号，以及少数总能发出值得一想的东西的创作者。</p>
+<p>作者把这些创作者放在 Eden 的一个「列表」里（你加入创作者后，可以滚动并过滤他们的信息流，也适合做竞品研究），这样查看时不会被其余信息流打断。当他不知道写什么时，就打开这个列表，找到自己有看法的东西，开始在排期器里起草一个想法。</p>
+<p class="one">先把想法收起来，再按密度挑选来源；你看不见的视角，是 AI 替不了你生成的资产。</p>
+</section>
+
+<section id="c3">
+<h2><span class="no">第三章</span>当所有人都在说同一句话时，如何显出来</h2>
+<p class="lead">人们追随的不是信息，而是视角。</p>
+<p>10 个人可以谈论同样的老主题，但其中一个人能用一种带来全新意义的方式来说。那才是人们会关注的人。大多数新手以为自己必须说出新东西。他们不必。人们来社交媒体，不是为了全新的想法，而是为了看看已经在被谈论的事情，从一个他们喜欢的创作者那里看。</p>
+<p>作者在 2019 年写过一条以「如何领先 99% 的人」开头的帖。几年后他把它做成视频，成了他表现最好的一条，有 170 万次观看。然后 Mark Manson 用同一个标题做了视频，接着是 Alex Hormozi，再是 Tom Bilyeu。没有人拥有一个主题。以为自己拥有某个主题或想法，是愚蠢的。你只拥有你对那个主题或想法的视角。</p>
+<p>你最好的内容，会来自把两类想法配对——像上一章说的：你热爱的想法（来自博物馆、书和人生），以及已经被证明有效的想法（表现远好于平常的帖）。作者想带你走到写出第一条帖的那一步。</p>
+<h3>3.1 研究已经在奏效的东西</h3>
+<p>选出 3 位不是名人、也不是无名之辈的创作者。名人每条都能拿到百万次浏览，那不是判断「什么管用」的好标准。把这些创作者保存在安全的地方，比如在笔记应用里存一条指向他们主页的链接。或者把类似下面的提示词贴进 Eden，或贴进已连接到 Eden 的 Claude（以便搜索正在传播的帖和创作者）：</p>
+<div class="prompt pair"><span class="tag">提示词 · 拆解中等体量创作者的策略</span>
+<div class="seg"><button>复制</button><span class="lang">中文</span>我谈论的是 [主题]。请研究在这些主题上做得好的中等体量创作者，再从他们最好的帖里反向拆出策略。把这些帖放进素材板，每条附注说明它为什么对他们奏效。然后采访我的视角和信念，好开始形成我自己的策略。</div>
+<div class="seg en"><button>复制</button><span class="lang">英文</span>I talk about [topics]. Research mid-sized creators who are doing well in those topics, then reverse engineer their strategy from their best posts. Put the posts on a swipe file board, each with a note explaining why that post did well for them. Then, interview me for my own perspective and beliefs so we can start to formulate my own strategy.</div>
+</div>
+<p>注意一件重要的事：你不是在拿走那个想法。就像学习任何一种写作或手艺，你拿走的是让它奏效的原则，再应用到自己的策略上。你是在做研究。每个创作者都会把参照当作作品的起点。</p>
+<h3>3.2 找到你的角度</h3>
+<p>从你保存的想法里挑一个你热爱的。如果按你找到它时的样子发出去，那你发的大概已经被人说过一千遍。你必须改变视角。作者会就同一个想法写出 5 个角度：</p>
+<ul>
+  <li>我热爱的某位思想者会怎么说？</li>
+  <li>我会怎么对我过去的自己说？</li>
+  <li>我怎样重新定义这个想法？</li>
+  <li>常见的视角是什么，我又不同意什么？</li>
+  <li>这件事为什么对普通人重要？</li>
+</ul>
+<p>一个想法可以写出成千上万个角度。和 AI 一起做头脑风暴在这里也可能有帮助。假如你保存了「约束让你更有创意」这个想法，当你不同意它，就会得到新的东西——比如：约束并不让你更有创意，它让你更决断，因为空白的一页是一个伪装成灵感问题的决策问题。现在你发的是只有你会说的话，而且这个月可以用十一种方式说，而不必重复自己。</p>
+<p>若需要找角度的帮助，可以用这条提示词：</p>
+<div class="prompt pair"><span class="tag">提示词 · 为常见想法找出新角度</span>
+<div class="seg"><button>复制</button><span class="lang">中文</span>帮我给一个常见想法找出新的角度。角度应来自我的思想者、兴趣和人生，而不是通用建议。如果你还不够了解我，先问我。
+
+这个想法：[常见想法]
+
+1. 说出它底下的普遍真相：我的读者已经感受到的痛苦或欲望。
+
+2. 给我 7 个角度，每个用 1 到 2 句平常的话，并给每个角度命名其镜头。至少 2 个来自塑造过我的思想者，2 个来自其他领域，1 个来自我自己的生活，1 个重新定义这个想法，1 个与常见看法相反。
+
+3. 标出最强的 2 个并说明原因，标准是：好共鸣、有新意、简单。
+
+角度弱的时候直接告诉我。不要写帖子。</div>
+<div class="seg en"><button>复制</button><span class="lang">英文</span>Help me find new angles on a common idea. The angles should come from my thinkers, interests, and life, not generic advice. If you don’t know enough about me, ask me first.
+
+The idea: [the common idea]
+
+1. Name the universal truth underneath it: the pain or desire my reader already feels.
+
+2. Give me 7 angles, each in 1 or 2 plain sentences, and name the lens for each. At least 2 from thinkers who shaped me, 2 from other fields, 1 from my own life, 1 that redefines the idea, and 1 that disagrees with the common view.
+
+3. Flag the strongest 2 and say why, using relatable, novel, and simple.
+
+Tell me when an angle is weak. Don’t write the posts.</div>
+</div>
+<p class="one">没有人拥有一个主题；你只拥有自己的视角。把你热爱的想法，和已经验证过的模式配对。</p>
+</section>
+
+<section id="c4">
+<h2><span class="no">第四章</span>用 AI 更快地把一生的工作变现</h2>
+<p class="lead">上一章给了你内容这一面，也就是如何把人吸引到你的作品上，并最终得到报酬。现在要把你一生的工作推到第一轮迭代，而且要快。</p>
+<p>一生的工作不是一句你能向别人清楚说出的静态句子。你是通过实验和迭代把它创造出来的。作者把这一节写得很短。</p>
+<p>产品和内容完全一样。表现最好的产品，建立在人们已经在用信号表明他们想要的东西，再加上一个你在自己生活里解决过的问题。换句话说，当你研究内容、看到什么正在传播时，那就是你能做的最好的市场研究。</p>
+<p>假如他谈论专注、效率和心理学，并注意到一个模式：围绕「如何每天花 1 小时专注做副业」的帖有些传播开了，那就是一个机会。他可以做一个低价的付费社区，给那些想用 30 天挑战、和组里其他人一起「锁定」自己生意的人，再配上一个小小的专注追踪器。他已经知道那会非常奏效；既然那个主题正在传播，他自己围绕它的内容也很可能表现得好。</p>
+<p>人们想赚钱时面对的最大问题，往往不是没有可能购买的受众。你已经把这个问题解决了，因为你在写好内容。</p>
+<p>他留下一条用于开始做第一款产品的提示词，同样在 Eden 里，或在连接到 Claude 的 Eden 里使用。Eden 可以托管产品、社区和邮件列表，所以你一旦决定要做什么产品，它也能帮你搭出来。提示词很长，原文没有贴出，可以在<a href="https://app.eden.so/w/dan-s-workspace/notes/9bdd7f65-bd6a-4d30-94ff-4c11f51f135f?via=eden-f136db14df6d">这里复制或拷贝</a>。</p>
+<div class="box do">
+  <div class="lab">如何在接下来 30 天开始你一生的工作</div>
+  <p>你可以按自己的速度走，作者只是按周列出，但你也可以在一天里全部做完。</p>
+  <ol class="steps">
+    <li><strong>第一周：建博物馆。</strong>在手机上设置捕捉，列出 5 位创作者，每天保存一个想法。</li>
+    <li><strong>第二周：找 3 位中等体量的创作者，反向拆他们的策略。</strong>每天就一个想法写出 5 个角度，把最好的发出去。</li>
+    <li><strong>第三周：继续发布，并留意哪些帖收到最多回复和问题。</strong></li>
+    <li><strong>第四周：挑一个问题，做一份回答它的一页指南，作为免费指南发出去以收集邮箱，再用产品提示词做更大的一版。</strong></li>
+  </ol>
+  <p>然后，在接下来的 12 个月里继续这样做。</p>
+</div>
+<p>网红为注意力优化。个人品牌为转化优化。工匠一份作品、一个想法、一个项目地建造，并让社交媒体为它付钱。</p>
+<p>感谢阅读。— Dan</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2112586533610156368">The influencer is dead. The Age of Experience is here.</a>，2026-10-21 00:47（Asia/Shanghai）。Benjamin Antoine 与 Mauricio Ruiz 的话，出自该篇正文。</p>
+<p class="one">先把想法收好、把视角做出来，再让产品和内容从已经被验证的需求里长出来。</p>
+</section>
+
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table>
+<thead><tr><th>用语</th><th>文中的意思</th></tr></thead>
+<tbody>
+<tr><td>工匠（artisan）</td><td>用社交媒体补贴一份能活过算法的作品，目标是因做热爱的事而得到报酬，并真正有益于支持者。</td></tr>
+<tr><td>想法博物馆 / 素材档案</td><td>立即捕捉想法和灵感来源的习惯；作者分成「已验证」和「最爱」两类看板，再从自己的视角合并。</td></tr>
+<tr><td>想法密度</td><td>几乎每一句都好到无法忽视的来源，往往是古书、少为人知的书，或严格策展的账号。</td></tr>
+<tr><td>你就是定位</td><td>最高优先级是你的信念、看法和视角；共鸣你这个人的人会来向你学习。</td></tr>
+</tbody>
+</table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article《The influencer is dead. The Age of Experience is here.》（2026-10-21 00:47，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2112586533610156368">https://x.com/thedankoe/status/2112586533610156368</a> —— 全文</li>
+<li>30 天创作者 sprint：<a href="https://eden.so/sprint">https://eden.so/sprint</a>；第一款产品提示词：<a href="https://app.eden.so/w/dan-s-workspace/notes/9bdd7f65-bd6a-4d30-94ff-4c11f51f135f?via=eden-f136db14df6d">https://app.eden.so/w/dan-s-workspace/notes/9bdd7f65-bd6a-4d30-94ff-4c11f51f135f?via=eden-f136db14df6d</a>；Eden：<a href="https://eden.so/">https://eden.so/</a></li>
+<li>文中引用的 Benjamin Antoine、Mauricio Ruiz 的话，以及 2019 年那条帖后来做成 170 万次观看视频等细节，均出自该篇正文。</li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。原文在「步骤一 / 步骤二」上用了两套编号（先是博物馆与密度，后是研究与角度），译文按主题分成第二、三章，不改步骤内容。产品提示词因原文未粘贴，只提供原链。</p>
+</section>
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

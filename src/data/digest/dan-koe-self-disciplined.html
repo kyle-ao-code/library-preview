@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何练成强得不像话的自律 / How to become disgustingly self-disciplined · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 厌恶到除了赢，你没有别的选项</a></li>
+    <li><a href="#c2">二 · 你还不是那种不把它看成自律的人</a></li>
+    <li><a href="#c3">三 · 用输入和输出变成一个新的人</a></li>
+    <li><a href="#c4">四 · 把成功变得容易到失败才荒唐</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：如何练成强得不像话的自律 / How to become disgustingly self-disciplined" width="1920" height="768">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>如何练成强得不像话的自律 / How to become disgustingly self-disciplined</h1>
+  <p class="sub">先用厌恶或启发把火箭送出去，再把想做的事变成阻力最小的路，直到自律不再被当成自律。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-09-20 01:24（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2101361833940791607">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">告诉我这听起来熟不熟悉。你非常想改变生活。你厌倦了现在的位置：厌倦体型，厌倦头脑不像朋友，厌倦每月为付不起账单发愁，或担心自己会孤独终老。</p>
+<p>你终于有了动力：开始去健身房，开始做生意，开始和更多人说话——你知道那一套。快进 2 到 4 周，什么都没变。你甚至不知道怎么发生的，只是又回到旧生活，没有任何进展。而且这不是第一次。你锁定、掉队，再锁定、再掉队，十年就这样过去（对有些人来说，整个人生都这样过去），始终没能打破「做最差的自己」这个习惯。</p>
+<p>这很糟糕。就像你从未真正尝试过改变。因为，坦率说，你没有。你并没有真正去试。</p>
+<p>那该怎么办？看看那些顶尖运动员、创业公司创始人、愿景者和战略家，他们似乎每天工作 16 小时还不费吹灰之力。你觉得他们是在挣扎着做到这一点，还是他们本来就想这样做？对他们来说，这真的「难」吗？不。事实上，让他们去做普通人做的事，才极其困难。哪怕只是感觉自己正在滑向平庸的生活，对他们都是活地狱。为什么？因为那就是他们是谁。我们如何在自己的生活里复制这一点？系好安全带，会有点颠簸。</p>
+<div class="box idea">
+  <div class="lab">这篇长文怎么读</div>
+  <ul>
+    <li><strong>第一章</strong>先谈「发射燃料」：厌恶、痛苦或战术性压力，把你推出去。</li>
+    <li><strong>第二章</strong>真正的自律，是你不再把它看成自律——身份变了。</li>
+    <li><strong>第三章</strong>用输入和输出改写你是谁：信息饮食、周围的人、信念、主动消费。</li>
+    <li><strong>第四章</strong>把成功变得容易到你再不做，才显得荒唐：环境、信号、行为、回报。</li>
+  </ul>
+  <p class="small" style="margin-bottom:0">作者举的「租不起的公寓」「去 rave」是他自称用过的方法，不是对所有人的指令。译文保持为作者自述。</p>
+</div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>厌恶到除了赢，你没有别的选项</h2>
+<p class="lead">火箭在发射和加速时，会用掉总质量的 85% 到 90% 作为燃料；一旦达到轨道或逃逸速度，滑行就不再消耗燃料。也就是说，让你起步的东西，并不是让你继续下去的东西。</p>
+<p>这有违直觉，人生的多数真相都是如此：若想要可持续的改变，你得先用蛮力闯进去。那是第一阶段。发射燃料：动机、痛苦、一场胜利、一场失败，或一股意志力。某种把你送进一段剧烈改变的东西。</p>
+<p>作者说，自己人生中有很多次用过他称为「战术性压力」（tactical stress）的东西。举例来说，他搬进一套负担不起的公寓，从而迫使自己把生意做成到付得起房租的程度，否则就得无家可归。他当然不会真的无家可归，但他当时相信会。他多次这样做，并认为这是他找到的最大的「生意增长黑客」。这听起来极端，而重点正在于此。它不适合所有人，只适合那些相信自己的人。</p>
+<p>大约五年前，他还会故意每两个月左右去 rave、喝酒、派对，作为过度优化生活里的一次故障。他也享受这样做，那是对系统的一次小小冲击。第二天早上，可想而知，他感觉很糟。他感到生意和健康上的进展在滑动；因为那些目标对他要紧，第二天早上他通常会带着重新燃起的动力，去尽全力推进。</p>
+<p>这通向他找到的第二种最强燃料：对那种自己绝不想过的生活，抱有强烈的厌恶。这几乎是任何想改变的人都可以利用的。宿醉醒来是一种办法（前提是你真有一个目标，让宿醉成为坏事）；若这不合你的口味，还有另一种。</p>
+<div class="box do">
+  <div class="lab">这个星期你可以做的事</div>
+  <p>观察社会，看看大多数人最终会到哪里。并不好看。通常是穷、超重、和渐渐互相厌恶的人结婚，淹没在利用他们处境的财务责任里，几乎不可能脱身。这就是普通人生活的默认终局。谢谢，熵。</p>
+  <p>如果想上一个星期还点不着你肚子里的火（作者每次想起来都会被点燃），下一个选项就是先放任自己，直到痛苦大到你再也不想过那种生活。对许多人来说，这并不遥远。问题是他们把痛苦麻痹了，把它塞到脑子后面，因为面对它太痛。若你能面对一个星期，那就够了。</p>
+</div>
+<p>但有了发射燃料之后，如何把它变成可持续的东西？</p>
+<p class="one">让你起步的燃料，往往又脏又猛；没有它，你很难冲出大气层。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>你还不自律，是因为你还不是那种不把它看成自律的人</h2>
+<p class="lead">米哈里·契克森米哈赖（Mihaly Csikszentmihalyi）说过：在我们历史的这个节点，一个人应当有可能建造一个自我——它不只是生物驱力和文化习惯的结果，而是一种有意识的、属于个人的创造。</p>
+<p>作者恳求你理解这一点。你觉得埃隆·马斯克醒来会躺在床上，惧怕即将到来的一天吗？你觉得他会按五次贪睡，梦想着不必去工作吗？你觉得阿诺德·施瓦辛格必须骗自己去吃得健康、一天训练两次吗？你觉得这种量级的高表现者，会用你所说的那种「难」，去看待做困难的事吗？还是他们热爱它？这只是他们做的事。它是自动的。</p>
+<p>如果他激光般对准一个目标，比如在达到宏量营养素目标的同时减重，麦当劳的一顿放纵餐对他来说并不美味，而是该死地恶心。你得把他从椅子上撬起来，他才会去舔一口双层四分之一磅芝士堡。要他去吃平庸的食物，反而需要极大的自律。</p>
+<p>他知道这听起来傲慢，但对他来说，减掉 10 到 20 磅，会远比那个忍不住想着下一次把自己淹在油脂里的人容易。无法理解这一点的人会说「你就不能找点乐子！放松一点！」——作为保护自己身份的防御。他们不理解的是：他现在得到的乐趣，已经多于跟着你用 15 分钟吃掉一整天的热量，然后食物昏迷、剩下的时间像树懒一样晃荡。是啊，真有趣！</p>
+<p>世界上最美好的感觉之一，就是在追求自己的潜力，而「你是谁」和「你想成为谁」之间几乎没有缝隙。你活在心流里，像一款电子游戏，接下一连串你选择接受的高挑战任务，并为此得到充分的奖赏。也许不是以钱的形式，而是洞见、经验和来自现实的直接反馈。</p>
+<p>但身份改变太抽象了。你看不见自己的身份。它不像生意那样，有金钱这种直接而迅速的反馈机制：如果没在赚钱，现实在告诉你做错了什么；如果在赚钱，现实在告诉你，就收入而言，你正在该在的位置。那么，我们如何把那股肮脏的发射燃料，变成一套最终成为「这就是我」的可持续系统？</p>
+<p class="one">高表现者并不觉得「难事」难；难的是过回平庸的生活。那是身份，不是技巧。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三章</span>给我 10 分钟，我让你变成一个全新的人</h2>
+<p class="lead">詹姆斯·克利尔（James Clear）说过：你应当远更关心自己当前的轨迹，而不是当前的结果。你是你反复所做之事的统计总和。而你所做的，远多于那些身体上的决定。</p>
+<p>你是流经你的一切——两个方向，输入和输出——累积的结果。<strong>输入</strong>是你暴露于其中的一切：读的每本书，瞥了一眼的每条帖，称为朋友的每个人，父母和老师在你还不能同意之前就安装进去的每个信念，你为了「保持知情」而读的新闻，无意中听到的对话，你远远看着的那些人的生活。<strong>输出</strong>是你在世界上生产的一切：决定、行动、作品和工作；没人看时你做什么，所有人看时你做什么。这几乎就是全部方程式。输入塑造那个感知情境并做决定的头脑；输出塑造那份带来下一次输入的生活。它会复利。要改变我们是谁，就必须改变这股信息和行动的流。</p>
+<p>对输入，规则很简单：策展并保护你的头脑每天暴露于其中的一切。你必须让自己浸在与「你想成为的那个人」相匹配的刺激里，并让从前的那个你挨饿。旧的你必须死去。</p>
+<p>有些人看到下面这些会想：「哦我早就知道了。」或「这不过是基本的自我帮助。」但如果你真的知道，你就不会落在现在这个处境里，对吗？把它写成「太基础」，会让你看不见这一切有多简单。你并不特殊，也不需要某种新奇的东西来改变生活。你需要的，是人类存在以来就被证明有效的东西。</p>
+<ol class="steps">
+  <li><strong>选择你的信息饮食。</strong>大多数人在智识上是肥胖的。取消关注、静音、退订任何降低你标准或浪费注意力的东西。关注并阅读那些抬高标准的人和想法。你的社交时间线和其他环境一样，你生活在其中，它也在影响你。</li>
+  <li><strong>选择你周围的人。</strong>他们的价值观、恐惧，以及对「什么是正常、什么是可能」的假定，即使你以为不会，也会渗进你。这是最难的部分。你可以试着把朋友一起带上，但要帮助那些不想被帮助的人，极其困难。</li>
+  <li><strong>审问头脑里那些并不服务你的信念。</strong>你关于钱、关于你在这辈子该得到什么、关于什么是可能成就的大多数信念，是在你还不能理解自己所说的语言之前就被决定的。若你还没觉察到这些信念，它们就不太可能已经移动过。你无法改变未经检视的东西。</li>
+  <li><strong>把被动消费换成主动消费。</strong>快速读十多条帖，和慢慢读一本书，差别巨大。作者打赌，你昨天读过的社交帖，你连两条都说不出来。但一段用心做成的、改变人生的 YouTube 视频、播客、书中一章或 Substack 文章，会黏在你身上，并把你往更好的方向推。</li>
+</ol>
+<p class="one">你是输入加输出的累积；要改变你是谁，先改变每天流经你的东西。</p>
+</section>
+<section id="c4">
+<h2><span class="no">第四章</span>把成功变得容易到你再不做，才显得荒唐</h2>
+<p class="lead">这是改变的第二阶段。第一阶段是发射：用那股肮脏的燃料获得起步的动机。没有它，你大概不会去改输入，也冲不出大气层，无法靠下面这套可持续系统滑行。</p>
+<p>你的输出，也就是决定和行动，发生在一个四段反馈环里：环境 → 信号 → 行为 → 回报。这本质上是 B.F. 斯金纳操作性条件作用里的习惯环，后来被查尔斯·杜希格《习惯的力量》和詹姆斯·克利尔《原子习惯》普及。线索 → 反应 → 奖赏，是教科书里的行为心理学。它有效。</p>
+<ol class="steps">
+  <li><strong>让想要的输出成为阻力最小的路，让不想要的输出变得极其不方便。</strong></li>
+  <li><strong>创造一个触发或信号，最好每天都有，用来启动通向想要输出的行为。</strong></li>
+  <li><strong>把成功降到输出的最小可识别版本</strong>（不是一次出色的训练，而是踏进健身房）。</li>
+  <li><strong>回报：</strong>行为之后立刻给一样愉快的东西，每次都给，直到行为本身成为回报。</li>
+</ol>
+<p><strong>目标一：在健身房增肌。</strong>先策展输入：关注两到三个灵感和教育来源，让信息流在你做改变时提醒你的目标；取消关注那些贩卖不安全感和接受平庸的健身内容；至少和一位已经在训练的人在一起，因为他们的常态会变成你的常态；检视那些关于身体和能力而被安装进你的信念。然后设计输出：前一晚把衣服摆好，柜子里去掉所有垃圾食品，研究第二天的动作，好有清晰感，也许还有一点想去试试的兴奋——这是环境。每天同一时间去，作者大约是上午 11 点；若你刚开始，为那个时间设闹钟，并让铃声成为一种代表去健身房的独特音调——这是信号。到场后只向自己承诺做最小的量，一组认真的组，既然已经在了，你多半会想继续——这是行为。去当地的冰沙店，甚至加油站，买一杯蛋白奶昔——这是作者刚开始时的回报。它们对你大概并不那么好，但从大局看，你追求的终局，重于它造成的任何轻微损害。</p>
+<p><strong>目标二：把兴趣或写作变成生意。</strong>输入：关注你想效仿的创作者，以及能磨利你想法的思想者；让自己挨饿，远离其他一切，让算法变成灵感来源；读那些已经做成你想做之事的人的书和长内容，他们是你的导师；建立一群正在做同样事情的新数字朋友——也许就能在这篇文章的评论区遇到；检视你关于钱的信念：你是否相信赚钱很难，财富是运气还是技能。环境：把捕捉想法的应用加成手机快捷方式；让写作 / 排期应用开着，好让文章、帖子和 newsletter 几乎自己写出来；把优先级最高、杠杆最高、最难的任务集中在早上。信号：早上第一杯咖啡摆在桌前，或一首特定的歌开始写作；但永远不要只靠灵感当作创造的信号。行为：发布必要的最小量内容——一天一条帖，一周一封 newsletter，质量只需最低限度。你只需要它发出去，不必完美或卓越。一致性既会跑赢品味，也会造就品味。回报：作者喜欢走路，总想待在外面；早上完成两三项主要优先事项后，走路就是回报。对你来说，也可以是记下连续天数、看数字往上走，或吃早餐（他也喜欢一边工作一边「禁食」，尽管还不够长到能称为间歇性禁食，但有助于专注）。</p>
+<p>要点你应该明白了：发射火箭。让自己被深深启发，或对当下的生活深深厌恶。你靠哪一种燃料生长都可以，只要把它导向有意义的事。不要浪费那股漂亮而强劲的燃料，用它来建造系统。让行为变成自动的，最终它会成为「这就是我做的事」。</p>
+<p>如果最后一个例子让你有共鸣：你现在可以在 <a href="https://eden.so/features/store">Eden</a> 售卖数字产品。不只是一门课或一本电子书，而是一种把兴趣和知识变现的更好方式。把它想成一门可以对话的课，或一本可以对话的电子书，甚至一篇能帮你落实其中内容的文章（他可以很快把这篇文章做成产品，卖 10 美元，并在这里放上链接）。它是你自己的 AI，里面装着你的知识。你不必再自己建造或维护 AI 应用，也不必担心 AI 成本，他们为你处理。若你在卖电子书或课程，或给出提示词、Custom GPT，或有值得售卖的东西——在 Eden 上卖，你会赚得更多，产品也会被看成更有价值。信息产品远没有死，它们只是还没有进化到活在 AI 时代。那是你的知识，别人可以在你不在场时与它对话。可在<a href="https://eden.so/features/store">这里了解更多</a>，或用这个<a href="https://app.eden.so/ai/product-builder?_gl=1*140mpm6*_ga*MTA5MzU3MjA1My4xNzgyNjE1ODc5*_ga_D7Z9V00ZKQ*czE3ODk4MzU0NjQkbzE5MyRnMCR0MTc4OTgzNTQ2NyRqNTckbDAkaDA.">定制 AI</a> 帮你想出一个能赚钱的数字产品点子，并帮你把它做出来。</p>
+<p>感谢阅读。回头再谈。— Dan</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2101361833940791607">How to become disgustingly self-disciplined</a>，2026-09-20 01:24（Asia/Shanghai）。契克森米哈赖与詹姆斯·克利尔的话，出自该篇正文。</p>
+<p class="one">先用燃料把火箭送出去，再把想做的事变成阻力最小的路，直到它成为「这就是我」。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table>
+<thead><tr><th>用语</th><th>文中的意思</th></tr></thead>
+<tbody>
+<tr><td>发射燃料 / 战术性压力</td><td>把你送进一段剧烈改变的动机：痛苦、厌恶、一次冲击。作者举过自己搬进负担不起的公寓、或故意打乱作息后再重启的例子。</td></tr>
+<tr><td>输入 / 输出</td><td>输入是你暴露于其中的一切，输出是你在世界上做出的一切；二者互相塑造并复利。</td></tr>
+<tr><td>环境→信号→行为→回报</td><td>作者所用的习惯环，来自操作性条件作用，后被《习惯的力量》和《原子习惯》普及。</td></tr>
+</tbody>
+</table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article《How to become disgustingly self-disciplined》（2026-09-20 01:24，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2101361833940791607">https://x.com/thedankoe/status/2101361833940791607</a> —— 全文</li>
+<li>文中的契克森米哈赖、詹姆斯·克利尔，以及提及的斯金纳、杜希格，均出自该篇正文。</li>
+<li>Eden 售卖数字产品：<a href="https://eden.so/features/store">https://eden.so/features/store</a>；产品点子 AI：<a href="https://app.eden.so/ai/product-builder?_gl=1*140mpm6*_ga*MTA5MzU3MjA1My4xNzgyNjE1ODc5*_ga_D7Z9V00ZKQ*czE3ODk4MzU0NjQkbzE5MyRnMCR0MTc4OTgzNTQ2NyRqNTckbDAkaDA.">https://app.eden.so/ai/product-builder?_gl=1*140mpm6*_ga*MTA5MzU3MjA1My4xNzgyNjE1ODc5*_ga_D7Z9V00ZKQ*czE3ODk4MzU0NjQkbzE5MyRnMCR0MTc4OTgzNTQ2NyRqNTckbDAkaDA.</a>；Eden：<a href="https://eden.so/">https://eden.so/</a></li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。作者的极端自述（负担不起的房租、派对作为系统冲击）保持为他的做法，没有改写成对读者的命令。产品链接按原文保留。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

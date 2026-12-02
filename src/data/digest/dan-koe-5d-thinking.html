@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何像战略天才一样思考（五维思维） / How to think like a strategic genius (5d thinking) · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 若你那么聪明，为什么还穷</a></li>
+    <li><a href="#c2">二 · 高度、层次和线索</a></li>
+    <li><a href="#c3">三 · 四维思考</a></li>
+    <li><a href="#c4">四 · 第五维与身份</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：如何像战略天才一样思考（五维思维） / How to think like a strategic genius (5d thinking)" width="2400" height="960">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>如何像战略天才一样思考（五维思维） / How to think like a strategic genius (5d thinking)</h1>
+  <p class="sub">从一维走到五维：线索、层次、高度，再加上四个视角与时间中的演化模式。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-01-28 01:22（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2016200242690195509">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">你思考的能力，决定生活的结果。这不是夸张，而且学习如何思考从未如此重要。尤其若你认为自己是聪明人，因为你最可能像白痴一样思考。</p>
+<p>这在社交媒体上到处都是。几乎没有一天，你看不见一个可验证地高智商的人掉进明显的陷阱。有许多聪明人住在妈妈的地下室里，离一次心脏病发作只差一根薯条；也有许多「笨」人异常快乐、健康和富有。与其谈第一性原理思考、系统思考、元认知，或任何你可以让 ChatGPT 教你的东西，他想给你一些不同的。我们将从一维思考开始，慢慢走到五维思考。若你仔细读，会体验到在一个新层次上思考是什么样。</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一章</strong>若你那么聪明，为什么还穷：愚蠢思考的特征，以及知道与理解的差别。</li>
+<li><strong>第二章</strong>思考的高度、层次和线索：宽度、深度和高度。</li>
+<li><strong>第三章</strong>如何解锁四维思考：现实的四个视角。</li>
+<li><strong>第四章</strong>如何进入第五维：把时间与演化模式加进去；身份为何让人停止思考。</li>
+</ul></div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>若你那么聪明，为什么还穷</h2>
+<p class="lead">信仰远好过信念。信念是别人在替你思考。—— Buckminster Fuller</p>
+<p>思考提示第一条：若你想理解某物是什么，比如天才级的思考，那么理解它不是什么会有帮助。这样我们就能识别并避开愚蠢的思考。观察愚蠢思考长什么样，会得到几点洞见：</p>
+<ul>
+<li>愚蠢思考是一维的。人们试图把一切塞进自己的视角，很难看到外面。</li>
+<li>愚蠢思考是还原论的。一个领域的专家，比如商业，会试图把一切还原成一个「策略」问题。</li>
+<li>愚蠢思考是部落的。你只信任自己的群体、政党或部落，并认为其他人都错，因为他们不服从。</li>
+<li>愚蠢思考不去提问。你的辩护是「事情就是这样做的」。</li>
+</ul>
+<p>总体而言，愚蠢思考是：一旦到达你所知的极限，就把头脑关掉。愚蠢思考是过早停止思考。到达一个点，你用预先编程的念头反应，无法到达任何新奇的洞见。由此，我们可以开始猜测一个值得的「天才思考」定义，它可能是：把有威胁的想法保持在可能性的领域里，并配上理解而不仅是知道的意图。天才思考的标记，由你能在不被切断的情况下思考的宽度、深度和高度来说明——切断常常是因为把一个想法当成绝对。它是你穿越完整的、普遍的想法之网（现实，全部潜在知识），并把它们拉成某件连贯或有用的东西——如果不是某件全新的东西——的能力。</p>
+<p>那么问题是：知道和理解有什么差别？你如何发展思考的宽度、深度和高度？若你还能走得更远呢？<strong>知道是水平的。</strong>你在一个特定领域学很多、记很多事实，直到变得胜任。知道很多的人是「专家」，但今天的世界不需要更多专家。<strong>理解是垂直的。</strong>它关于你整套认知操作系统有多复杂。一个人可以理解很多、知道很少，并用那种洞见采取一个导向更值得结果的行动。</p>
+<p>「聪明却笨」现象，源于水平先进、垂直卡住。一个拥有世界上所有钱却发现自己不快乐的商人。一个作品美丽却无法谋生的创作者。一个无法维持稳定关系的肌肉脑袋。他们在各自领域知道很多，却看不见知识气泡外面，而那个气泡没有提供足够的表面积，去识别并解决导向受苦的问题。这就是学习如何思考如此重要的原因。因为头脑是你与现实互动的方式。你处理信息 → 理解它（思考）→ 做一个选择 → 收到作为反馈的信息 → 回应那个反馈，并重复这个循环。于是，思考决定生活的结果。每一个你从事愚蠢思考的流逝时刻，都贡献于一种复利效应，把你挖进一个深到你甚至无法触及那个能带你出去的想法的坑里。</p>
+<p class="one">知道是水平的，理解是垂直的；天才思考是继续思考的能力，而不是过早停在一个绝对答案上。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>思考的高度、层次和线索</h2>
+<p class="lead">你无法在创造问题的同一意识层次上解决问题。—— 阿尔伯特·爱因斯坦</p>
+<p>让我们从地面往上走。<strong>思考的线索</strong>是你可以知道很多的领域。线索代表水平发展（宽度）。可以是任何东西：营销、天体物理、政治、社会动态、宗教，等等。当你试图学习领域特定的知识，就是在增加那条思考线索的宽度。像在电子游戏里获得经验。（顺便说，若你学过肯·威尔伯，可以看出他在指向什么，只是应用到思考上。）</p>
+<p><strong>思考的层次</strong>是你如何思考每一条线索。层次代表垂直发展（深度）。当我们观察认知发展如何随时间在集体和个体中演化，可以注意到 5 个核心模式：</p>
+<ol class="steps">
+<li><strong>本能（第 0 层）</strong>——你出生时出于纯粹生存的需要行动。你对刺激反应，中间几乎没有思考。</li>
+<li><strong>从众（第 1 层）</strong>——黑白思考。你跟随规则、服从权威而不提问。你采纳别人的视角。</li>
+<li><strong>个人主义者（第 2 层）</strong>——批判思考出现，你建造自己的模型。你建立自己的视角。</li>
+<li><strong>综合者（第 3 层）</strong>——你把自己的模型看成许多中的一个。你握住矛盾，把视角当工具，而不是法律或某种不可质疑的真理。</li>
+<li><strong>生成者（第 4 层）</strong>——你创造此前不存在的原创视角，或在没有外部影响的情况下到达想法。</li>
+</ol>
+<p>第 1 层和第 2 层可被视为「第一层阶」思考，过度教条：我对你错。第 3 层和第 4 层可被视为「第二层阶」思考，拒绝教条，寻求落在中间的终极真理。在意义的领域，你常常被灌输进一套信念系统，然后质疑那套系统并得出自己的结论（常常拒绝先前的），然后开始在所有信念系统里看见真理，最终有能力创造一个更宽广的。在政治上，我们看见的许多争斗和暴力，是由于一般人群在第 1 层和第 2 层运转。我的群体对你的群体。哪一边都无法思考到气泡之外。</p>
+<p>再次，他想说得极其清楚，因为这是一个极易掉进去的陷阱：天才思考是继续思考的能力。在每一个思考层次，你航行已知和未知想法空间的能力继续扩展。出生时，你并不真正思考。作为从众者，你思考到到达「那个」答案的点，然后开始捍卫那个答案。作为个人主义者，你做同样的事，只是用你的答案。到达综合者时，你可以想得又远又宽，但创造新思考线索的能力尚未完全发育。到达你最高的思考能力，从而为这一生最高的潜能提供跑道，归结为简单的实践：注意到头脑何时感到受威胁，对自己诚实，并且至少对新能源保持开放。</p>
+<p><strong>思考的高度</strong>是你所有层次的平均。高度代表跨维度发展（高度）。为了最好地理解这一点，并几乎完成思考的拼图，把思考可视化成一棵技能树会有帮助。在电子游戏里，你可以把「点数」加进某些特质，让你能在游戏里做更多。你可以承担更高的挑战，有更多乐趣，并继续玩。头脑也一样。问题是，更高层次的特质只有在你满足更低层次特质的特定要求后才能解锁。比如，没有到达力量的「4 级」，你就不能进入敏捷的「3 级」。</p>
+<p>在真实世界里，想象你开始了一份生意。你学了关于营销、销售和产品的一切。你可验证地聪明，赚不少钱。但当你试图走得更远，会撞上一堵看不见的路障。你无法识别哪里出了问题，然后把它归咎于你所知道的：「市场只是不够大」，或某种变体。头脑关上了，没有向前的路。再者，生意显然不是生活的全部。若生活的其余部分正在崩塌，作为生意人的你会试图把一个圆塞进方孔。你也许暂时缓解问题，却永远不理解根因。这大体是为什么政治、宗教以及营养这类领域如此敌对和极化：一群聪明却笨的人互相叫对方白痴，因为他们已经停止思考，只捍卫自己相信的那一条正确的路。回到生意，问题是你看不见真正的问题。可能是你不知道如何带领一个团队。可能是时间管理问题。甚至可能是一个精神问题，但你太生意头脑，甚至不愿考虑那种可能。至少，那个视角可能诞生导向进一步进展的洞见。这就是通才和博学者会赢的原因。换句话说，你无法到达生意的第 3 层，因为你还没有给其他必需的领域「加点」，而那些领域会解锁那一层。</p>
+<p class="one">线索是宽度，层次是深度，高度是各层次的平均；通才会赢，因为他们给解锁下一层所需的其他领域加了点。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三章</span>如何解锁四维思考</h2>
+<p class="lead">思考还有第四个维度。好吧，它并不真的像时间那样是第四维，但它确实把你思考的能力提高到四次方。你看，现实有 4 个「维度」。这些维度是视角。你可以用 4 种主要方式改变看待一个信念、想法、情境或问题的方式。</p>
+<p>有内在世界和外在世界，两者又都有集体和个体的分段。内在世界是心智的，也就是心理的和文化的。你个体的内在心理包含念头、情绪、信念和意识。集体的内在世界，或文化，包含群体信念、价值系统和意识形态。外在世界是物理的，这听起来不那么玄，但你无法否认你可以思考心智——而这正是我们在这里要谈的。你个体的外在世界是可见的外表、行为，以及物理的脑状态或测量。集体的外在世界由系统、结构和社会制度组成。</p>
+<p>为了说明理解这一点的力量，让我们走一遍一段思考进展：我学了很多关于营销的知识，并使用那些知识（思考的线索）；我练习、失败、经历得足够多，理解并不存在「一个被证明的框架」，但我有如此的理解，可以创造自己表现更好的营销活动（思考的层次）；我追求像心理学、健身和个人发展这样的兴趣，这给我更深的模式识别，进一步让我离开教条框架（思考的高度）。从那里，事情开始变得有趣，而且可以朝许多不同的方向走。</p>
+<p>有一件我们忘了提的事：思考通常是为了解决问题。那是人类做的事。那是我们成长的方式。那是我们从中找到满足的东西。而你停止成长（因而停止思考）的那一刻，问题会倍增，生活会变得更加混乱。所以，若我们识别出一个问题，比如「世界正在变得腐败而无意义」，就可以继续朝那个方向思考：社会如何控制注意力，并把想法营销给大众？（集体内在世界）你的行为可以如何改变——比这个过程中已经发生的更多——以便对社会有正向影响？到达那种能留下印记的影响力，步骤会是什么？（个体外在世界）当前就业市场看起来怎样？一份工作是达成这种事的真正路径吗？AI 呢？我能否利用可用的技术来产生那种影响？（集体外在世界）我是在用正确的方式思考这件事吗？还是还有更多？我错过了什么，这让我感觉如何？被激励？被启发？仇恨？（个体内在世界）我们可以一直走下去，但想你明白了要点。天才思考是把注意力导向有用方向的能力。你逐渐鼓励头脑拉得越来越远，从那里你有一个更开明的位置，再拉近到你最初寻求解决的那个问题。</p>
+<p class="one">四个视角是个体与集体、内在与外在；拉远再拉近，才能看见原来那个问题真正该从哪里解。</p>
+</section>
+<section id="c4">
+<h2><span class="no">第四章</span>如何进入第五维</h2>
+<p class="lead">适应一个深度病态的社会，并不是健康的尺度。—— 克里希那穆提</p>
+<p>是的，他知道，这其实不是第五维。它是第四维（时间），但他是在练习思考，所以编了这个说法；当你把时间应用到我们刚刚谈过的现实四个维度上，思考能力会继续火箭式上升。在此前所有例子里，我们从未进入历史的力量。若你理解历史——具体是演化模式，而不是记住事件——就可以把思考瞄准更准确的方向。这说明了知道和理解的差别。你可以知道历史特定时刻的许多事实，那是好事；但若你无法拉远，看见那个时刻代表的本质，也许就无法在不同领域里认出那个模式。</p>
+<p>要开始有效地思考历史，你需要知道 5 件事。它们并不穷尽，还有更多，但作为起点足够好。</p>
+<ol class="steps">
+<li><strong>主模式是超越并包含。</strong>唯物主义者会说现实由原子组成，他们是对的。心灵主义者会说现实由感受质（qualia）组成，他们也是对的。但若我们为了理解而拉远，模式是清楚的：现实由「整部分」（既是整体、也是更大整体之一部分的东西）组成。物质 → 生命 → 心智；词 → 句 → 段；机器 → 计算机 → 人工智能；人 → 房屋 → 城市 → 州 → 国家 → 大陆 → 行星 → 太阳系 → 星系。每一个都是一个整体，超越并包含它前面的那个。意思是，若你去掉让另一物存在的那个东西，整条链会自我毁灭（这也是为什么环保主义者如此担心气候变化：若生物圈崩塌，人类会一起下去）。下面的例子会让这更清楚。</li>
+<li><strong>个体如何在身体上演化。</strong>这一条简单，因为大多数人能看见、触摸、闻到它，等等。原子 → 细胞 → 分子 → 器官 → 有机体。你可以通过个体事物如何发展来思考物理世界，不只是人类。</li>
+<li><strong>个体如何在心智上演化。</strong>人类通过一个不断扩大的关怀圈发展。首先，我们关心自己和自己的生存（自我中心）。然后，我们关心部落、群体或文化（族群中心）。接下来，我们关心所有群体，无论差异（世界中心）；但既然主模式是超越并包含，我们仍然关心自己和自己的部落，这必须被算进思考里。我们不会仅仅因为「关心别人听起来高尚」就牺牲自己或自己的价值。大多数群体之间的争论通常发生在这里，因为有些人把「关心每个人的平等」当作道德高地，而这常常可能自我毁灭，对关心每个人是适得其反的。在最发达的层次，我们关心作为终极整体的现实。这显然要求一个人能穿过大量复杂性去思考，才能带出任何实际的东西。</li>
+<li><strong>社会如何在身体上演化。</strong>社会结构跟随技术。有了使小规模农业成为可能的锄头，我们从部落走到村庄。有了马拉犁（食物剩余让人能更少聚焦于农耕，更多聚焦于探索、发现和征服），我们从村庄走到帝国。有了机械农业，我们从帝国走到民族国家。现在，口袋里有了计算机，门口有了 AI，他让你自己想事情可能走向哪里。</li>
+<li><strong>社会如何在心智上演化。</strong>既然个体组成集体，社会也通过类似的自我中心、族群中心和世界中心的模式演化。集体也有身份。部落只能关心自己和自己的生存。然后，它可以扩展成一个更大的帝国或民族国家，在其中握住多个子群体。在这种情况下，我们称这些世界观为前理性、理性和后理性。首先我们服从权威，然后我们通过科学寻求进步（启蒙），然后我们开始意识到两者的盲点，同时整合好的部分。</li>
+</ol>
+<p>但你究竟怎样用这些知识去「思考」？这里只是许多办法中的几个：当你遇到一个想法、运动或冲突时，识别个体处在哪里。进入 AI 时代，你想要怎样的政治家？在辩论（政治的、商业的、个人的）中，注意人们从哪个层次运转。处在更高发展层次的个体，常常需要在人们所在的地方与他们会合。看看社会和组织的技术。一份仍按工业时代方法运转（并且太教条以至于无法适应）的生意，大概会失败。最有用的应用，是定位你自己的重心在哪里。他鼓励你在另一个时间重读这封信，同时思考自己的发展。</p>
+<h3>我们漏掉了某件重要的事</h3>
+<p>愚蠢思考是当你停止思考。我们知道这一点。但什么让一个人停止思考？什么让他们从开放转向防御，把自己关在进一步的学习和成长之外？答案是身份。具体而言，是抓住想法、信念或建构，并把它们变成你是谁的一部分。因为若你是死硬的共和党或民主党，你将永远无法思考到那个气泡之外，因而永远无法找到情境的真理。那并不意味着你不能从任何一边采纳某些价值，只是意味着当别人不同意你时，你不必感到受威胁。这同样适用于认同一个特定的宗教、群体、职业，或我们此前谈过的任何其他东西。</p>
+<p>你还必须考虑自己是如何到达那些信念的。在今天的世界里，大多数人一生中从未有一天为自己思考过。他们出生在世界的一个特定部分。那一部分处在一个特定的发展层次。他们被大概从未质疑过自己信念的父母告知该相信什么。那些信念塑造了你能思考多远，而这大概并不很远。记住，头脑是你与现实互动的方式。你处理信息 → 理解它（思考）→ 做一个选择 → 收到作为反馈的信息 → 回应那个反馈，并重复这个循环。你能在其中思考的空间，决定生活的结果。若你只在父母、老师、雇主和社交媒体上的同伴设定的边界里思考，生活的结果也许并不好看。只需观察一般人落到哪里，就不难看见。所以，下一次你感到受威胁时，不要向内塌缩。和它坐在一起。质疑它。意识到头脑想感到安全，因为那是它被接线的方式。我们的大脑仍像狩猎采集祖先一样被接线，但我们不再生活在那个世界，而且世界只会变得更快。练习思考的人会赢。</p>
+<p>— Dan</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2016200242690195509">How to think like a strategic genius (5d thinking)</a>，2026-01-28 01:22（Asia/Shanghai）。文中的 Fuller、爱因斯坦、克里希那穆提引语，以及肯·威尔伯式的线索 / 层次框架，均出自该篇正文。</p>
+<p class="one">把时间与演化模式加进四个视角；感到受威胁时不要塌缩，因为让人停止思考的，是身份。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>知道 / 理解</td><td>知道是水平的，在一个领域里堆积事实；理解是垂直的，关于整套认知操作系统有多复杂。</td></tr>
+<tr><td>线索、层次、高度</td><td>宽度（领域知识）、深度（你如何思考每一条线索）、高度（各层次的平均）。</td></tr>
+<tr><td>四个视角</td><td>个体 / 集体 × 内在 / 外在：心理与文化，对行为与制度。</td></tr>
+<tr><td>超越并包含</td><td>每一个整体超越并包含它前面的那个；去掉让下一物存在的基底，整条链会崩。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-01-28 01:22，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2016200242690195509">https://x.com/thedankoe/status/2016200242690195509</a> —— 全文</li>
+<li>文中的 Buckminster Fuller、爱因斯坦、克里希那穆提，以及肯·威尔伯的应用，均出自该篇正文。</li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。作者承认「第五维」其实是把时间加到四个现实视角上，译文按他的说法保留。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>
