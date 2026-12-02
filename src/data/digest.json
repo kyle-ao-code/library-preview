@@ -1,0 +1,28 @@
+{
+  "_note": "文摘：Kyle 想留下的文章，和首页馆藏、晨报、官方消息无关。新增一篇：1) 把文章 html 放到 src/data/digest/（整页文件，正文不要改）；封面放到 public/digest/<slug>/cover.png，文章里用 <img class=\"hero-cover\" src=\"cover.png\">，相对这篇文章的地址。2) 在 items 末尾加一条，slug 用小写连字符，tags 用下面 tags 里已有的名字。顺序就是列表顺序。dateLabel 是卡片上的日期行，照卡片文案写。",
+  "tags": ["Grok Bot", "方法论", "智能体", "土豆姐 (poteto)", "Naval Ravikant", "纳瓦尔", "财富"],
+  "items": [
+    {
+      "slug": "naval-rich",
+      "file": "naval-rich.html",
+      "title": "如何致富（不靠运气）",
+      "kicker": "凯尔的图书馆 · 文摘",
+      "excerpt": "把 Naval Ravikant 的推特长线，以及他和 Nivi 就此展开的全部访谈，整理成一篇按原则来读的中文文摘。",
+      "date": "2026-12-01",
+      "dateLabel": "12月1日 · 整理",
+      "coverAlt": "封面：如何致富（不靠运气）——Naval Ravikant 推特长线与访谈整理",
+      "tags": ["Naval Ravikant", "纳瓦尔", "财富", "方法论"]
+    },
+    {
+      "slug": "poteto-grok-bot",
+      "file": "poteto-grok-bot.html",
+      "title": "土豆姐的 Grok Bot 方法论",
+      "kicker": "LAUREN TAN · @POTETO",
+      "excerpt": "把她的演讲、访谈、直播、长文和三百多条推文合在一起，整理成一套能直接照着用的方法。",
+      "date": "2026-11-02",
+      "dateLabel": "11月2日 · 整理",
+      "coverAlt": "封面：土豆姐 (poteto) 的 Grok Bot 方法论",
+      "tags": ["Grok Bot", "方法论", "智能体", "土豆姐 (poteto)"]
+    }
+  ]
+}

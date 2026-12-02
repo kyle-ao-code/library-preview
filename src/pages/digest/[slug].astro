@@ -1,0 +1,44 @@
+---
+// 文摘正文：/digest/<slug>/。馆只包顶栏和页脚，文章原文（目录、提示词、图、深浅色脚本）原样嵌进来。
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+import SiteNav from '../../components/sections/SiteNav.astro';
+import SiteFooter from '../../components/sections/SiteFooter.astro';
+import digest from '../../data/digest.json';
+import { navLinks } from '../../data';
+import { embedDigestArticle } from '../../lib/digest';
+import site from '../../site.json';
+
+// 构建后页面跑在 dist 里，import.meta.url 不再指向源码。用 Vite 把 html 原文打进包，封面按项目根目录找。
+const htmlFiles = import.meta.glob('../../data/digest/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const articleHtml = (file: string) => {
+  const hit = Object.entries(htmlFiles).find(([key]) => key.endsWith(`/${file}`));
+  if (!hit) throw new Error(`找不到文摘文件 src/data/digest/${file}`);
+  return hit[1];
+};
+
+export function getStaticPaths() {
+  return (digest.items as { slug: string; file: string; title: string }[]).map((item) => {
+    if (!/^[a-z0-9-]+$/.test(item.slug) || !/^[a-z0-9-]+\.html$/.test(item.file)) {
+      throw new Error(`文摘条目不合法：${item.slug}`);
+    }
+    const cover = path.join(process.cwd(), 'public', 'digest', item.slug, 'cover.png');
+    if (!fs.existsSync(cover)) throw new Error(`缺少封面 public/digest/${item.slug}/cover.png`);
+    return { params: { slug: item.slug }, props: { item } };
+  });
+}
+
+const { item } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const embedded = embedDigestArticle(articleHtml(item.file));
+---
+<Base title={`${item.title} · ${site.name}`}>
+  <Fragment set:html={`<style>${embedded.css}</style>`} />
+  <SiteNav links={navLinks(base)} active="digest" />
+  <div class="essay">
+    <Fragment set:html={embedded.body} />
+  </div>
+  <SiteFooter />
+  {embedded.script && <Fragment set:html={`<script>${embedded.script}</script>`} />}
+</Base>
