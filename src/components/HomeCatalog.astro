@@ -1,0 +1,409 @@
+---
+// 只给首页用的内容目录。从视口左缘唤出，盖在页面上，不挤开正文。
+// 桌面：移到左缘滑出；离开这块（左缘和抽屉是同一块悬停区）、点遮罩、或按 Esc 关上。
+// 触屏：从左缘滑入或点左缘提示打开；反向滑、点遮罩或 Esc 关闭。没有顶栏按钮。
+import { homeCatalog } from '../lib/homeCatalog';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const sections = homeCatalog(base);
+---
+<div class="home-catalog" id="home-catalog">
+  <div class="home-catalog-mask" id="home-catalog-mask"></div>
+  <button class="home-catalog-hint" id="home-catalog-hint" type="button" aria-expanded="false" aria-controls="home-catalog-panel" aria-label="打开内容目录">
+    <span class="home-catalog-grip" aria-hidden="true"></span>
+  </button>
+  <aside class="home-catalog-panel" id="home-catalog-panel" role="dialog" aria-modal="true" aria-labelledby="home-catalog-title" aria-hidden="true" inert>
+    <div class="home-catalog-hd">
+      <h2 id="home-catalog-title">目录</h2>
+    </div>
+    <form class="home-catalog-search" id="home-catalog-form" role="search">
+      <input id="home-catalog-q" type="search" placeholder="搜索标题" aria-label="搜索标题" autocomplete="off" spellcheck="false" enterkeyhint="go" />
+    </form>
+    <div class="home-catalog-scroll" id="home-catalog-scroll">
+      {sections.map((sec) => (
+        <section class="home-catalog-sec" data-sec={sec.id}>
+          <h3>{sec.label}</h3>
+          {sec.groups.map((g) => (
+            <div class="home-catalog-group" data-group>
+              {g.label && <h4>{g.label}<span class="n">{g.links.length}</span></h4>}
+              {g.links.map((l) => (
+                <a href={l.href} data-title={l.title} title={l.title} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.title}{l.external && <span class="ext"> ↗</span>}</a>
+              ))}
+            </div>
+          ))}
+        </section>
+      ))}
+      <p class="home-catalog-empty" id="home-catalog-empty" hidden>没有匹配的标题</p>
+    </div>
+  </aside>
+</div>
+
+<style>
+  .home-catalog {
+    --home-catalog-top: 0px;
+    --home-catalog-w: min(360px, calc(100% - 48px));
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .home-catalog-mask {
+    position: absolute;
+    top: var(--home-catalog-top);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(10, 10, 10, .36);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--t-card);
+  }
+  .home-catalog.is-open .home-catalog-mask {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .home-catalog-hint {
+    position: absolute;
+    top: var(--home-catalog-top);
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    width: 18px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .home-catalog-hint::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 0;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: rgba(10, 10, 10, .28);
+  }
+  .home-catalog-grip {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 14px;
+    height: 46px;
+    transform: translateY(-50%);
+    border-radius: 0 9px 9px 0;
+    background: #fff;
+    border: 1px solid rgba(10, 10, 10, .12);
+    border-left: 0;
+    box-shadow: 2px 1px 8px rgba(0, 0, 0, .08);
+  }
+  .home-catalog-grip::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    width: 6px;
+    height: 6px;
+    border-top: 1.5px solid rgba(10, 10, 10, .55);
+    border-right: 1.5px solid rgba(10, 10, 10, .55);
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .home-catalog-hint:hover::before,
+  .home-catalog-hint:focus-visible::before { background: rgba(10, 10, 10, .5); }
+  .home-catalog-hint:focus-visible { outline: 2px solid var(--c-text); outline-offset: -2px; }
+  .home-catalog.is-open .home-catalog-hint { opacity: 0; pointer-events: none; }
+  .home-catalog-panel {
+    position: absolute;
+    top: var(--home-catalog-top);
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    width: var(--home-catalog-w);
+    background: var(--c-bg);
+    color: var(--c-text);
+    pointer-events: none;
+    transform: translateX(-100%);
+    transition: transform var(--t-card);
+  }
+  .home-catalog.is-open .home-catalog-panel {
+    pointer-events: auto;
+    transform: translateX(0);
+    border-right: 1px solid rgba(10, 10, 10, .08);
+    box-shadow: 8px 0 28px rgba(0, 0, 0, .12);
+  }
+  .home-catalog-hd { padding: 16px 16px 0; }
+  .home-catalog-hd h2 { font-size: 18px; font-weight: 800; letter-spacing: -.3px; }
+  .home-catalog-search { padding: 12px 16px 0; }
+  .home-catalog-search input {
+    width: 100%;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: var(--r-pill);
+    border: 1px solid rgba(10, 10, 10, .12);
+    background: #fff;
+    color: var(--c-text);
+    font: inherit;
+    font-size: 14px;
+  }
+  .home-catalog-search input:focus-visible,
+  .home-catalog-scroll a:focus-visible {
+    outline: 2px solid var(--c-text);
+    outline-offset: 2px;
+  }
+  .home-catalog-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 0 28px;
+  }
+  .home-catalog-sec > h3 {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 14px 18px 8px;
+    background: var(--c-bg);
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: .08em;
+  }
+  .home-catalog-group h4 {
+    margin: 10px 18px 4px;
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--c-text-2);
+  }
+  .home-catalog-group h4 .n { margin-left: 6px; color: var(--c-text-3); font-weight: 650; }
+  .home-catalog-scroll a {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 1px 10px;
+    padding: 7px 8px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--c-text);
+    overflow-wrap: anywhere;
+  }
+  .home-catalog-scroll a:hover { background: #fff; }
+  .home-catalog-scroll .ext { color: var(--c-text-3); }
+  .home-catalog-empty { margin: 12px 8px; font-size: 14px; color: var(--c-text-2); }
+  .home-catalog-sec.is-out,
+  .home-catalog-group.is-out,
+  .home-catalog-scroll a.is-out { display: none; }
+  @media (pointer: coarse) {
+    .home-catalog-hint { width: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-catalog-mask,
+    .home-catalog-panel { transition: none; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('home-catalog');
+  const hint = document.getElementById('home-catalog-hint');
+  const panel = document.getElementById('home-catalog-panel');
+  const mask = document.getElementById('home-catalog-mask');
+  const form = document.getElementById('home-catalog-form') as HTMLFormElement | null;
+  const search = document.getElementById('home-catalog-q') as HTMLInputElement | null;
+  const empty = document.getElementById('home-catalog-empty');
+  const scrollBox = document.getElementById('home-catalog-scroll');
+  if (root && hint && panel && mask && form && search && empty && scrollBox) {
+    const secs = [...root.querySelectorAll<HTMLElement>('[data-sec]')];
+    let closeTimer = 0;
+    let openTimer = 0;
+    let inertTimer = 0;
+    let hovering = false;
+    const hoverFine = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const isOpen = () => root.classList.contains('is-open');
+
+    const syncTop = () => {
+      const bar = document.querySelector<HTMLElement>('.preview-bar');
+      const top = bar ? Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) : 0;
+      root.style.setProperty('--home-catalog-top', `${top}px`);
+    };
+
+    // 左缘（整条，含预览条旁边那一窄条）和抽屉算同一块。打开后按抽屉布局宽度算，不按正在滑入的位置，避免中间露出缝。
+    const inZone = (x: number, y: number) => {
+      if (x < 0 || y < 0) return false;
+      if (x <= hint.offsetWidth + 1) return true;
+      if (!isOpen()) return false;
+      const top = parseFloat(getComputedStyle(root).getPropertyValue('--home-catalog-top')) || 0;
+      if (y < top) return false;
+      return x <= panel.offsetWidth + 1;
+    };
+
+    const cancelClose = () => {
+      if (!closeTimer) return;
+      window.clearTimeout(closeTimer);
+      closeTimer = 0;
+    };
+    const scheduleClose = () => {
+      if (closeTimer || !isOpen()) return;
+      closeTimer = window.setTimeout(() => {
+        closeTimer = 0;
+        close();
+      }, 80);
+    };
+
+    const applyFilter = () => {
+      const q = search.value.trim().toLowerCase();
+      let any = false;
+      secs.forEach((sec) => {
+        let secAny = false;
+        sec.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => {
+          let gAny = false;
+          g.querySelectorAll<HTMLAnchorElement>('a[data-title]').forEach((a) => {
+            const show = !q || (a.dataset.title || '').toLowerCase().includes(q);
+            a.classList.toggle('is-out', !show);
+            if (show) gAny = true;
+          });
+          g.classList.toggle('is-out', !gAny);
+          if (gAny) secAny = true;
+        });
+        sec.classList.toggle('is-out', !secAny);
+        if (secAny) any = true;
+      });
+      empty.hidden = any;
+    };
+
+    const open = (focus: boolean) => {
+      cancelClose();
+      window.clearTimeout(inertTimer);
+      syncTop();
+      panel.removeAttribute('inert');
+      panel.removeAttribute('aria-hidden');
+      root.classList.add('is-open');
+      hint.setAttribute('aria-expanded', 'true');
+      if (focus) search.focus({ preventScroll: true });
+    };
+
+    const close = () => {
+      cancelClose();
+      if (openTimer) { window.clearTimeout(openTimer); openTimer = 0; }
+      if (!isOpen()) return;
+      root.classList.remove('is-open');
+      hint.setAttribute('aria-expanded', 'false');
+      if (panel.contains(document.activeElement) && document.activeElement !== hint) hint.focus({ preventScroll: true });
+      if (search.value) {
+        search.value = '';
+        applyFilter();
+      }
+      window.clearTimeout(inertTimer);
+      inertTimer = window.setTimeout(() => {
+        if (!isOpen()) {
+          panel.setAttribute('aria-hidden', 'true');
+          panel.setAttribute('inert', '');
+        }
+      }, 220);
+    };
+
+    hint.addEventListener('click', (e) => {
+      if (isOpen()) {
+        if (!hoverFine()) close();
+        return;
+      }
+      open(e.detail === 0);
+    });
+    mask.addEventListener('click', () => close());
+    mask.addEventListener('wheel', (e) => { if (isOpen()) e.preventDefault(); }, { passive: false });
+    mask.addEventListener('touchmove', (e) => { if (isOpen()) e.preventDefault(); }, { passive: false });
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || !hoverFine()) return;
+      hovering = inZone(e.clientX, e.clientY);
+      if (hovering) {
+        cancelClose();
+        if (!isOpen() && !openTimer) {
+          openTimer = window.setTimeout(() => {
+            openTimer = 0;
+            if (hovering) open(false);
+          }, 30);
+        }
+      } else {
+        if (openTimer) { window.clearTimeout(openTimer); openTimer = 0; }
+        if (isOpen()) scheduleClose();
+      }
+    });
+    document.documentElement.addEventListener('pointerout', (e) => {
+      if (e.pointerType !== 'mouse' || e.relatedTarget) return;
+      hovering = false;
+      if (openTimer) { window.clearTimeout(openTimer); openTimer = 0; }
+      if (isOpen()) scheduleClose();
+    });
+
+    let gesture: { x: number; y: number; edge: boolean } | null = null;
+    const onTouchMove = (e: TouchEvent) => {
+      if (!gesture || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - gesture.x;
+      const dy = t.clientY - gesture.y;
+      if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) && (gesture.edge || isOpen())) e.preventDefault();
+    };
+    const endTouch = () => {
+      document.removeEventListener('touchmove', onTouchMove);
+    };
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) { gesture = null; return; }
+      const t = e.touches[0];
+      const edge = t.clientX <= 28;
+      if (!isOpen() && !edge) { gesture = null; return; }
+      gesture = { x: t.clientX, y: t.clientY, edge };
+      document.addEventListener('touchmove', onTouchMove, { passive: false });
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      endTouch();
+      if (!gesture) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - gesture.x;
+      const dy = t.clientY - gesture.y;
+      const horizontal = Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.15;
+      const startedAtEdge = gesture.edge;
+      gesture = null;
+      if (!horizontal) return;
+      if (!isOpen() && startedAtEdge && dx > 0) open(false);
+      else if (isOpen() && dx < 0) close();
+    }, { passive: true });
+    document.addEventListener('touchcancel', () => { gesture = null; endTouch(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        e.preventDefault();
+        close();
+      }
+    });
+    search.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    });
+    search.addEventListener('input', applyFilter);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = search.value.trim();
+      const hits = [...panel.querySelectorAll<HTMLAnchorElement>('a[data-title]')].filter((a) => !a.classList.contains('is-out'));
+      if (q && hits.length === 1) hits[0].click();
+    });
+    panel.addEventListener('click', (e) => {
+      const a = (e.target as Element | null)?.closest?.('a');
+      if (a && panel.contains(a)) close();
+    });
+
+    window.addEventListener('scroll', syncTop, { passive: true });
+    window.addEventListener('resize', syncTop);
+    syncTop();
+  }
+</script>
