@@ -550,7 +550,6 @@ header.hero.has-cover {
     <li><a href="#c6">六 · 「可是模型很快就会比我更擅长这个」</a></li>
     <li><a href="#c7">七 · 日常可以怎么做</a></li>
     <li><a href="#c8">八 · 你该带走的</a></li>
-    <li><a href="#glossary">附录 · 术语表与出处</a></li>
   </ol>
 </nav>
 
@@ -769,45 +768,6 @@ Did I miss anything?
 <figcaption>原文文末配图：Pangram 对该文的检测结果为人工撰写 90%、AI 生成 10%、AI 辅助 0%。因交付文件只能包含 HTML 与封面，此图按原意重绘为使用色板变量的示意图，便于深浅色切换。</figcaption>
 </figure>
 <p class="one">独立思考，提出更好的问题，对结果负责。</p>
-</section>
-
-<section id="glossary">
-<h2><span class="no">附录</span>术语表与出处</h2>
-<h3>术语表</h3>
-<div class="tw"><table>
-  <tr><th style="width:28%">术语</th><th>在本文中的意思</th></tr>
-  <tr><td>智能体 / 智能体工作流</td><td>原文 agent、agentic workflows。指并行跑多个会话、把工作交给模型完成的那套用法。</td></tr>
-  <tr><td>认知卸载</td><td>cognitive offloading。把任务委托给 AI，但仍对结果负责。谱系的上端，作者主张这样做。</td></tr>
-  <tr><td>判断移交</td><td>deferral。工具的输出成了你的新输入，结果不再被当作假说。</td></tr>
-  <tr><td>认知让渡</td><td>cognitive surrender。由 Steven Shaw 与 Gideon Nave 提出。AI 的输出悄然变成你自己的判断，你觉得不必再核对。</td></tr>
-  <tr><td>认知债</td><td>cognitive debt。理解在不知不觉中被掏空；作者把它与认知让渡的累积联系起来。</td></tr>
-  <tr><td>理解债</td><td>comprehension debt。由 Jeremy Twei 提出，作者用来指代码侧的对应物：系统看起来干净、测试也通过，却已没有人真正理解。</td></tr>
-  <tr><td>意图债</td><td>intent debt。存在于并非由你写成的产物里的、未言明的目标、约束和理由。作者认为这一笔债没有别人能替你还。</td></tr>
-  <tr><td>编排税</td><td>orchestration tax。智能体生成的东西，与你愿意署上自己名字的东西之间的缺口。</td></tr>
-  <tr><td>监督悖论</td><td>paradox of supervision。Anthropic 研究中的提法：监督 Claude 需要的，恰恰是可能因过度使用 AI 而萎缩的编码技能。</td></tr>
-  <tr><td>盲点排查</td><td>blind spot pass。Thariq Shihipar 的说法：把已知交给模型，让它找出你未知的未知。</td></tr>
-  <tr><td>校准练习</td><td>calibration exercise。作者给「每周不用智能体做一件实事」起的名字；他特别说明，这不是一项道德功课。</td></tr>
-</table></div>
-
-<h3>出处（按重要程度）</h3>
-<ul class="src-list">
-  <li>Addy Osmani，<cite>Critical thinking when agents do the work</cite>（2026-11-03 15:01，Asia/Shanghai）：<a href="https://x.com/addyosmani/status/2117512471930167377">X 长文原文</a> —— 全篇依据</li>
-  <li>Steven Shaw、Gideon Nave，<cite>Thinking—Fast, Slow, and Artificial: How AI is Reshaping Human Reasoning and the Rise of Cognitive Surrender</cite>：<a href="https://ssrn.com/abstract_id=6097646">SSRN</a> —— 第一章，「认知让渡」用语来源</li>
-  <li>Addy Osmani，<cite>Cognitive Surrender</cite>：<a href="https://addyosmani.com/blog/cognitive-surrender/">addyosmani.com</a> —— 第一章</li>
-  <li>Margaret-Anne Storey，关于共享系统理论被掏空的文章（2026-02-09）：<a href="https://margaretstorey.com/blog/2026/02/09/cognitive-debt/">Cognitive Debt</a> —— 第一章</li>
-  <li>Addy Osmani，<cite>Comprehension Debt</cite>（理解债，用语由 Jeremy Twei 提出）：<a href="https://addyosmani.com/blog/comprehension-debt/">addyosmani.com</a> —— 第一章</li>
-  <li>Boris Cherny，「给 Claude 一条验证自己工作的路径」（原帖）：<a href="https://x.com/bcherny/status/2007179861115511237">X 帖</a> —— 第三章</li>
-  <li>Addy Osmani，<cite>Agentic Verification</cite>：<a href="https://addyo.substack.com/p/agentic-verification">Substack</a> —— 第三章</li>
-  <li>Anthropic，Claude Code 团队的代码审查实践，含「如果你说不出这些检查会漏掉什么……」这条经验法则：<a href="https://claude.dev/blog/solving-code-review-at-anthropic/">Solving Code Review at Anthropic</a> —— 第三章</li>
-  <li>Thariq Shihipar 所说的盲点排查：<a href="https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns">A field guide to Claude</a> —— 第二章</li>
-  <li>Addy Osmani，<cite>The Orchestration Tax</cite>：<a href="https://addyosmani.com/blog/orchestration-tax/">addyosmani.com</a> —— 第四章</li>
-  <li>Addy Osmani，<cite>Intent Debt</cite>：<a href="https://addyosmani.com/blog/intent-debt/">addyosmani.com</a>；另见 <a href="https://oreillyradar.substack.com/p/the-intent-debt">O’Reilly Radar 同题文</a> —— 第五章</li>
-  <li>Andy Clark，<cite>Extending Minds with Generative AI</cite>，<cite>Nat Commun</cite> 2025：<a href="https://pubmed.ncbi.nlm.nih.gov/40389440/">PubMed 40389440</a> —— 第五章，委托与协作的区分</li>
-  <li>Anthropic，<cite>How AI is transforming work at Anthropic</cite>（文中「监督悖论」）：<a href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic">anthropic.com</a> —— 第六章</li>
-  <li>Addy Osmani，<cite>Avoiding Skill Atrophy in the Age of AI</cite>：<a href="https://addyo.substack.com/p/avoiding-skill-atrophy-in-the-age">Substack</a> —— 第七章，与「如果 AI 不存在，你会茫然到什么程度？」这句旧问相近</li>
-  <li>原文同时给出、可核对的相关文章：<a href="https://addyo.substack.com/p/critical-thinking-during-the-age">Critical Thinking during the age of AI</a>、<a href="https://addyo.substack.com/p/the-80-problem-in-agentic-coding">The 80% Problem in Agentic Coding</a>、<a href="https://addyo.substack.com/p/code-review-in-the-age-of-ai">Code Review in the Age of AI</a>。X 接口列出了这些链接，但 plain_text 未标出它们各自对应的句子，故不在正文里强行挂接。</li>
-</ul>
-<p class="small">说明：正文据 X 长文的 article.plain_text 译出，专名、数字、条件和否定与原文一致。封面为文章自带的 3000×1200 正式封面。文内配图（Pangram 检测条）按公开转述置于文末；因压缩包只能包含 HTML 与封面，已按原意重绘为使用色板变量的 SVG，未改动 90% / 10% / 0% 的数字。第七章将「一篇旧博文里的问题」与作者较早的技能萎缩一文对照，是整理者的出处说明，不是原文点名的篇名。未收入图书馆仓库，也未上线。</p>
 </section>
 
 </main>
