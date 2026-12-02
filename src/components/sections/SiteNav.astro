@@ -4,7 +4,7 @@ import site from '../../site.json';
 const { links = [], active = null } = Astro.props; // links: [{label, href, id}]，由 data.ts navLinks() 生成；active: 非首页时固定高亮的锚点 id（如晨报页传 'morning'）
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // 文摘是独立栏目，不在首页占一块。链到 /digest/，插在馆藏和关于本馆之间。page 表示整页链接，不参与首页滚动高亮。
-const digestLink = { label: '文摘', id: 'digest', href: `${base}digest/`, page: true };
+const digestLink = { label: '知识库', id: 'digest', href: `${base}digest/`, page: true };
 const aboutAt = links.findIndex((l: any) => l.id === 'about');
 const featuredAt = links.findIndex((l: any) => l.id === 'featured');
 const insertAt = aboutAt >= 0 ? aboutAt : featuredAt >= 0 ? featuredAt + 1 : links.length;

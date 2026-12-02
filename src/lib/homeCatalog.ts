@@ -69,7 +69,7 @@ export function homeCatalog(base: string): CatalogSection[] {
   if (people.length) {
     sections.push({
       id: 'digest',
-      label: '文摘',
+      label: '知识库',
       groups: people.map(([label, rows]) => ({
         label,
         links: [...rows].sort(byNewest).map((r) => ({ title: r.title, href: `${b}digest/${r.slug}/` })),
