@@ -1,7 +1,9 @@
 ---
-// 所有页面共用的 <head>、预览横幅；noindex 在预览构建或 noindex=true 时加
+// 所有页面共用的 <head>、预览横幅、左边缘目录。目录盖在页面上，不挤开正文。
+// noindex 在预览构建或 noindex=true 时加
 import '../styles/tokens.css';
 import '../styles/site.css';
+import HomeCatalog from '../components/HomeCatalog.astro';
 import site from '../site.json';
 const { title = site.name, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -29,5 +31,6 @@ const ogImage = new URL(`${base}icon-512.png`, Astro.site).href;
 <body>
   {__PREVIEW__ && <div class="preview-bar">预览版，待 Kyle 审核</div>}
   <slot />
+  <HomeCatalog />
 </body>
 </html>

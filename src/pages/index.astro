@@ -1,10 +1,9 @@
 ---
 // 首页：整页由 src/data/home.json 的 sections 拼成。加新版块 = 在 components/sections/ 写组件 + 在 SECTIONS 注册 + 在 home.json 加一项
-// 左边缘内容目录只挂在这一页，不放进 Base，其他页面不会出现。
+// 左边缘目录挂在 Base 上，首页不用再放一次。
 import Base from '../layouts/Base.astro';
 import featured from '../data/featured.json';
 import { sections, navLinks } from '../data';
-import HomeCatalog from '../components/HomeCatalog.astro';
 import SiteNav from '../components/sections/SiteNav.astro';
 import Hero from '../components/sections/Hero.astro';
 import Duo from '../components/sections/Duo.astro';
@@ -28,5 +27,4 @@ const propsFor = (s: any) => ({ section: s, items, topics, slugOf, stats, links 
     const C = SECTIONS[s.type];
     return C ? <C {...propsFor(s)} /> : null;
   })}
-  <HomeCatalog />
 </Base>
