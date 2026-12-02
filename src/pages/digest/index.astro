@@ -11,12 +11,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const items = digest.items as { slug: string; title: string; kicker: string; excerpt: string; dateLabel: string; coverAlt: string; tags: string[] }[];
 const tags = (digest.tags as string[]).filter((t) => items.some((item) => item.tags.includes(t)));
 ---
-<Base title={`文摘 · ${site.name}`}>
+<Base title={`知识库 · ${site.name}`}>
   <SiteNav links={navLinks(base)} active="digest" />
   <main class="digest-page">
     <div class="wrap">
       <div class="sec-hd">
-        <h2>文摘</h2>
+        <h2>知识库</h2>
         <span class="sub">共 <span id="digest-count">{items.length}</span> 条</span>
       </div>
       <div class="chips" data-filter="tag" aria-label="按标签筛选">
@@ -41,7 +41,7 @@ const tags = (digest.tags as string[]).filter((t) => items.some((item) => item.t
           </a>
         ))}
       </div>
-      <p class="digest-empty" hidden>这个标签下还没有文摘。</p>
+      <p class="digest-empty" hidden>这个标签下还没有知识库。</p>
     </div>
   </main>
   <SiteFooter />
