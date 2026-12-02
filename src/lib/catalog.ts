@@ -2,10 +2,10 @@
 // 文摘按人名分组：Naval Ravikant 和「纳瓦尔」合成一组，组名用「纳瓦尔」。
 // 人名按该名下最新一篇排（同一天则看 digest.json 里更靠前的那篇）；组内新的在前，同一天保持文件顺序。
 // 馆藏沿用 featured.json 的分类顺序，组内按发布时间新的在前。条目链到原帖，站内没有馆藏详情页。
-// 晨报、官方消息的页面只在预览构建生成，正式构建不放这两栏，避免链到 404。
+// 晨报、官方消息、关于本馆在首页是 previewOnly，正式构建不渲染。这三栏跟着首页走，避免链到没有的锚点或 404。
 import digest from '../data/digest.json';
 import featured from '../data/featured.json';
-import { announcements, md, morning, morningIssues, morningMeta } from '../data';
+import { announcements, md, morning, morningIssues, morningMeta, sections as homeSections } from '../data';
 
 export type DrawerLink = { title: string; href: string; external?: boolean };
 export type DrawerGroup = { label: string; links: DrawerLink[] };
@@ -113,12 +113,15 @@ export function drawerSections(base: string): DrawerSection[] {
     });
   }
 
-  // 关于本馆在首页 #about，没有 /about/ 页。
-  sections.push({
-    id: 'about',
-    label: '关于本馆',
-    groups: [{ label: '', links: [{ title: '关于本馆', href: `${b}#about` }] }],
-  });
+  // 关于本馆在首页 #about，没有 /about/ 页。首页没渲染这块时，目录里也不放。
+  const about = homeSections.find((s) => s.id === 'about');
+  if (about) {
+    sections.push({
+      id: 'about',
+      label: about.nav || '关于本馆',
+      groups: [{ label: '', links: [{ title: about.nav || '关于本馆', href: `${b}#about` }] }],
+    });
+  }
 
   return sections.filter((s) => s.groups.some((g) => g.links.length > 0));
 }
