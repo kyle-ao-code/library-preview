@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何记住读过的一切（别再死记了） / How to remember everything you read (stop trying) · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 如何真正快速学会任何事</a></li>
+    <li><a href="#c2">二 · 第二潜意识</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：如何记住读过的一切（别再死记了） / How to remember everything you read (stop trying)" width="1920" height="768">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>如何记住读过的一切（别再死记了） / How to remember everything you read (stop trying)</h1>
+  <p class="sub">记住的关键不是记忆术，而是先有目标和项目；学习是输出，常备手册是创造的燃料。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-07-27 00:25（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2081415714636996844">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">若你需要记住它，它就不重要；若它重要，你会记住它。</p>
+<p>不知为何，记住读过的一切成了一种执着。网上有数百条关于它的视频，播放量以百万计。人们觉得若没有留住所读的知识，自己就是失败者，或浪费了时间——而这根本不是阅读的意义。你为什么一开始就想把一本书的每个词都背下来？作者知道为什么：你想听起来聪明。对你来说，这是一种无意识的地位象征。你想用表达和智力打动别人，却没有意识到：听起来聪明来自理解，而不是记忆；而理解要求一种完全不同的学习方式。学校用记忆能力来考你，也没有帮忙。你学了好几小时，只为把正确的答案填进格子。生活不是这样运转的。</p>
+<p>他理解。你想获得知识，好做出更好的决定，把自己工作进一个更有优势的生活处境，有更多钱和权力，而不必为日常生存担心。人人都想要那个，但记住事实是到达那里最无效的办法。这封信先谈如何以真正能粘住的方式获得知识，好为自己创造更好的未来。然后谈为什么你的笔记系统、收藏，甚至那珍贵的「第二大脑」（心智自慰者的充气娃娃）大体上没有用。</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一章</strong>如何真正快速学会任何事：学习是输出过程，目标制造误差信号。</li>
+<li><strong>第二章</strong>第二潜意识：不要让笔记系统变成想法死去的地方；如何建造一本数字常备手册。</li>
+</ul></div>
+<p>谈到第二大脑：他们刚刚为 Eden 加入了 Library、Reader 和 Highlights。现在你不仅可以研究创作者的顶级内容、找到下一个可能传播开的主题（并安排帖子发布），还可以建造一个相互连接的帖子、链接和想法图书馆，由 Eden 为你组织，并允许按意义而不仅按关键词搜索。你也可以保存任何 Substack 文章、X Article 或 YouTube 视频，阅读逐字稿，并做高亮，以免丢失想法。他们当时还没有在公共场合全力推广 Eden，但用户已经在大声说，这对创作者和创造性工作者是多大的改变。当时可从这里领取 4 个月，外加通常 499 美元的 Creator Bootcamp：<a href="https://eden.so/">https://eden.so/</a>。</p>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>如何真正快速学会任何事</h2>
+<p class="lead">大多数人不知道如何学习，因为大多数人不知道学习过程是什么。大多数学习失败的原因，是没有负反馈回路。</p>
+<p>可以这样想。若你没有「让自己练成形」这个目标（指一种深深的、内在生成的目标，而不是为了融入而追求的表层目标，比如新年决心），那么一晚的大量饮酒和派对就不会被登记为一个问题（负反馈），因为它并不影响一个并不存在的目标：第二天早上跑步或去健身房时的表现。你可以带着宿醉好好上班，因为你根本不在乎自己在工作上做得有多好。</p>
+<p>学习是一个控制论（cybernetic）过程。控制论听起来像和赛博格有关，但它源于希腊词 kybernētēs，意思是舵手。那个掌舵的人。选这个词，是因为舵手是反馈系统的完美图像。舵手不是把船一次指向一个方向就完了，他持续读取当前状态（风、浪、航向），对照预定航线，再调整。换句话说，这是试错的过程；而很少有人拥有那种让他们能注意到生活里误差的方向。控制论说明了智能系统的属性：</p>
+<div class="tw"><table>
+<thead><tr><th>元件</th><th>做什么</th></tr></thead>
+<tbody>
+<tr><td>参考信号（目标）</td><td>系统持有一个目标状态。</td></tr>
+<tr><td>传感器（知觉）</td><td>系统读取当前状态。</td></tr>
+<tr><td>比较器（缝隙）</td><td>系统计算目标与当前状态的差。这个差就是误差信号。</td></tr>
+<tr><td>执行器（行为）</td><td>系统行动以减小误差。</td></tr>
+</tbody>
+</table></div>
+<p>就像恒温器在太冷时打开暖气，或胰腺在血糖升高时释放胰岛素。这把问题暴露得很干净。当大多数人试图学新东西时，他们聚焦于内容。他们囤积材料，试图用间隔重复、闪卡、课程和学习基础来吸收。他们假定学习是一个输入过程。实际上，学习是一个输出过程，因为输出要求输入。</p>
+<p>目标制造误差信号。误差信号制造过滤器。过滤器制造相关性（大多数人把头脑填满噪音和他们永远不会用的东西）。相关性制造留存。一个被终生条件化、几乎无意识地以「上学、找工作」为目标的人，会自然朝那个方向学习和行动。被指派给他们的命运几乎不可避免地会实现。一个被深深条件化、走默认道路的人，甚至不会注意到工作之外的赚钱机会，因为头脑把它们过滤掉了。出生时被指派的大人生目标决定他们的行为和学习。他们是别人理想的傀儡。他们并不控制自己的生活。</p>
+<p>但若你有意识地创造自己的框架——确切知道自己不想从生活里要什么，并把它对照一份演化中的、关于自己想要什么的愿景——你才能感觉到何时偏离轨道，注意到误差，纠正正在前进的方向，并把学习作为副产品。</p>
+<p>有道理，但你实际要做什么？</p>
+<ol class="steps">
+<li><strong>对一个有意义的目标变得执着。</strong>变得执着的方式，是看着自己当前的行动，并意识到若你不改变，生活会落到哪里。对大多数人，那个结果并不好看。和那个图像坐在一起，让它用强烈的情绪填满你，再把那份情绪能量导向更好的人生方向。只有那时，你才能把追求的目标与未来的瞄准对齐。只有那时，一个有用的学习过程才会开始——与学校教育相反，后者的学习由社会为你设定的方向和目标决定。走极端会改变你的头脑，并增强神经可塑性。在作者看来，做一个极端的改变，好过做许多小改变。烧掉船。改变你的生活。</li>
+<li><strong>不要开始学习。</strong>你想要的生活，在一连串有意义的项目的尽头。你的头脑应被当成一个项目来对待。身体、关系和财务处境也一样。一个项目只是一套有结构的目标和里程碑。项目为学习创造框架（通过过滤不重要的噪音）。任何不直接推动项目向前的东西，都不值得现在去学，因为你反正留不住。换句话说，当你想学新东西时，不要开始学习，而是朝目标迈出第一步。</li>
+<li><strong>寻求特定知识。</strong>Naval 说过：他最终认为，每个人都应当弄清自己独特地最擅长的是什么——它与他们根本上是谁对齐，给他们真实性，带来特定知识，给他们竞争优势，让他们不可替换。他们应当靠进那个。有时你要做了才知道那是什么。学校教的是一般知识，或做一份工作所需的知识。它们不教你如何航行自己的路。它们把你收窄到一个学习领域，从本质上并不能让你准备好通过创业的路径——或只是做自己想做的事——来指导自己的工作。自我教育是学习达成自己生成的目标所必需的东西。同样，不要囤积一般知识，好让自己觉得在学习。</li>
+</ol>
+<p>举个例子：假设他想学 After Effects——那个动画软件。去看一堆一般的 After Effects 教程、把软件的每一个小地方都学会，会是愚蠢的。相反，你需要对想建造的项目有一个愿景。你用已有的知识开始项目；若没有知识，就找一个与你想创造的项目尽可能相似的特定教程。现在，既然你有了过滤器（你想创造什么），教程的大部分会没有用，但你会找到一个小小的技术，至少让你能开始这个项目。你应用它，再重复，直到堆叠了那么多技术，当下一个项目、再下一个到来时，会越来越容易。</p>
+<p>学吉他或一种乐器也一样。你不去研究乐理。你选一首想弹的歌。然后学这首歌的第一个和弦，再第二个，再第三个。最终你学会用一种特定方式调音，并捡起一些让你弹得更好的小窍门。学了几首歌之后，你会觉得自己可以创造一首简单的歌。那就是你学习的方式。</p>
+<p class="one">学习是输出过程：目标制造误差，误差制造过滤器，过滤器制造相关性，相关性制造留存。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>第二潜意识（删掉你的笔记系统）</h2>
+<p class="lead">作者试过所有那些系统，也曾热爱它们。他从 Roam Research 开始，它彻底改变了他的写作方式。他建起一个有力想法的知识库，每次坐下把词放到屏幕上，都会从那里抽取。几年前，他甚至做了 Kortex，它本来不是要成为第二大脑软件，但在不可避免地失败之前，却变成了那样。好吧，它并没有真正失败，而是痛苦地演化成了 Eden：市场上最好的工具，用来发现社交媒体上什么在趋势中（给创作者），并从任何地方捕捉想法（给创造性工作者）。所以，他不是来宣布第二大脑没有用。他只是认为它们被用错了。</p>
+<p>你收藏、做笔记，只为它们再也不会被看见。你简直是在浪费时间，以为自己在学习，而本来可以像前面谈过的那样真正在学习。过去，人们没有一个市场包装很好的流行「第二大脑」。他们有常备手册（commonplace book）。马可·奥勒留的《沉思录》，本质上是一本私人常备手册，是写给自己的笔记和消化过的哲学，本来从未打算出版。达·芬奇在数千页笔记本上填满素描、观察、问题和借来的想法。马克·吐温、H.P. Lovecraft、托马斯·杰斐逊、罗纳德·里根、蒙田、Rick Rubin，以及更多人，都有某种变体。但日常的第二大脑拥趸和他们之间有一个重大差别：他们的想法收藏是创造的燃料。他们的发明、写作和音乐不会是今天这个样子；作者甚至愿意说，若没有某种常备手册的变体，你甚至不会知道那些名人是谁。</p>
+<p>当你创造某物，潜意识会吐出有助于作品质量的相关想法，但它的处理能力仍有限，有时它决定完全不帮你，把你留在创造的低谷里。塞内卡用过一个隐喻：从许多花上采集花粉，再把它消化成你自己的蜜。用现代的话说：像艺术家一样去偷。这是对写作障碍的解药。你没有写作、内容或视频的想法，是因为你没有一个可以抽取的想法仓库。这封信里写的每一件事，都来自他此前保存过的文章、视频、社交帖、随机念头和高亮。</p>
+<p>他想你明白了，但我们究竟怎样建造这个？怎样创造一本可以终生建造的数字常备手册，或第二潜意识，而不让它变成一个杂乱的笔记应用、一个想法死去的地方？</p>
+<h3>步骤 1：选择合适的软件，或创造你自己的 AI 系统</h3>
+<p>Devon Eriksen 说过：不要对 AI 有多「聪明」喘不过气。它比一袋湿锤子还笨。相反，要杠杆它在大型数据集上为简单任务做快速输入和输出的能力。</p>
+<p>大多数笔记和「第二大脑」软件仍需要手工维护。其中一些贴上了 AI 对话，这当然有用，但它们错过了最有用的应用：让你的想法不消失在虚空里——因为创造性工作取决于你把它们重新浮出水面的能力。你有两个选项。我们的目标是有一个地方放下想法，并能轻易为项目重新浮出正确的那些。</p>
+<ul>
+<li><strong>选项 1</strong>——用 Claude Code + Obsidian 这样的组合，把知识存在一个地方，并用 AI 取回想法。</li>
+<li><strong>选项 2</strong>——用 MyMind 或 Eden 这样的软件，它会自动打标签、分类，并把知识嵌入「意义空间」，以便连接看似无关的想法，诞生新的洞见。</li>
+</ul>
+<p>互联网上有许多选项 1 的教程。它眼下很流行，因为人们把自己珍爱的 Notion 模板收藏，换成了一套 Claude skills 收藏（一种会像所有潮流一样褪去的时尚）。但自己做的 80/20 是这样：下载 Obsidian 和 Claude；打开 Claude Code 或 Claude Cowork，把电脑上的 Obsidian 仓库文件夹选为工作文件夹；创造一个「保存一个想法」的 skill——让 Claude 创造一个 skill，在收件箱文件夹里用清晰的标题创建一条笔记；创造一个「处理我的收件箱」的 skill——让 Claude 创造一个 skill，走完收件箱文件夹，加上标签，移到正确的文件夹，并在仓库里给其他相关笔记加上反向链接；请 Claude 帮你定义分类法，好让它知道该用哪些标签和类别。这让你能把想法、笔记和知识捕捉进一个经过时间检验的笔记工具。然后，你可以随时请 Claude：「在我的仓库里搜索与［我正在写的想法］相关的一切。」这对找到大多数想法有效，但好的写作和创造性工作来自新奇的连接，而不是关键词搜索，或 AI 用同义词头脑风暴来找相关匹配。</p>
+<p>若你不想全部手工做，可以用像 MyMind 这样的软件，把任何链接或想法存进一个大的、可搜索的图书馆。Eden 做同样的事（你可以迅速把任何东西捕捉进图书馆），但更进一步：当你保存一个链接，比如一篇 Substack 文章或 YouTube 视频，它会转写，并允许你高亮。此外，你可以与 Kindle 集成，拉入此前所有高亮——那是有力的创造燃料。MyMind 和 Eden 与 Obsidian 和 Claude 的不同在于：你加入图书馆的一切会被自动打标签、分类和嵌入。所以你可以做 Claude 允许你做的同一种搜索，而不浪费珍贵的 AI 用量（若你确实想用 Claude 建造并访问知识库，Eden 也有 MCP）。而且，若你是写作者或创作者，Eden 有一条异常值搜索信息流，可以找到你的定位里表现好的社交帖，并直接存进图书馆。</p>
+<p>作者并不完全确定 MyMind 是否也这样做，但 Eden 的另一个不同是它可以按意义搜索。Obsidian 可以展示「什么相关」，Eden 可以展示「什么在附近」，因为每个想法被嵌入大约 1500 个数字，像想法的 GPS 坐标。即便它们没有共享任何一个相同的词，也能被找到。这让你可以只是把一个想法放进去然后忘掉，因为你知道会在恰好需要它的时候找到它。它可以拉出新奇的连接，而不必每次都重新搜索整个知识库，耗费数十万 AI token。你大概不想自己维护一个向量数据库、一个嵌入 API、索引脚本、笔记改变时的重新嵌入、文件被重命名或删除时保持索引同步，以及缓存以免为未改变的内容再次付费。这些工具都免费为你做这些；但若你想要一个真正的「第二潜意识」，可以在写作、创造或建造项目时研究——Eden 也许值得一试。</p>
+<h3>步骤 2：捕捉最能代表你理想头脑的那些想法</h3>
+<p>现在你有了一个放下想法、而不必担心组织的地方（因为你只有在以后想找到它们时才组织，而我们刚刚解决了这件事），你并不是把一切都倒进去。当 AI 可以创造任何东西，策展比以往任何时候都更重要。你需要一个为点燃灵感的想法而策展的空间。与我们称为社交媒体信息流的、那根无尽的噪音消防水管相反。</p>
+<p>作为写作者、创作者，或试图做独立工作的人（意味着你需要通过把想法放出去来吸引受众），人们不再因为你的内容而追随你。有 Google，有 AI，有大量只需点一下就能找到的信息。他们追随你是因为你的视角、意见、解释、个性、故事。而这些都在构成你世界观的那些想法的下游：你用来理解世界的想法。</p>
+<p>举个例子：当作者进入一场关于现实本性的对话，头脑会跳到关于历史、整合理论、螺旋动力学以及更多的想法——因为他认为这些是看待那场对话最有用的透镜。在他听过的其他往往站不住的想法里，它们最能理出意义。那些才是你要捕捉的想法。你策展一套最能代表理想头脑的知识。因为那不就是你那套花哨笔记系统本来该成为的东西吗？你只是从未抽出时间，把那些想法巩固成自己的一部分，通常是通过思考、写作，并在公开场合分享，好从市场得到反馈，让最好的想法胜出。</p>
+<p>你怎样做？读更多书。让好奇心引导你。拒绝沉迷滚动，拥抱那些致力于产出好想法的作者和思想者的策展名单。为「研究」腾出时间，因为作为写作者或创作者，那是你工作的 80%。工作的其余部分，只是把那些「研究」综合成对别人有益的东西。</p>
+<h3>步骤 3：通过创造的行动建造你的理想头脑</h3>
+<p>让我们把回路合上。我们有了捕捉和取回知识的系统。但现在需要一个把知识应用到其上的项目，以免浪费。而且，我们仍没有在捕捉特定知识，因为还没有学习的理由。我们没有给头脑那个框架，让它能有效发出信号：这些想法重要到值得被捕捉——正如前面谈过的。那不就是我们追求的整个目标吗？我们想更聪明。我们想留住并记住所学。我们想听起来表达清晰。也许是出于表层的理由，但也因为生活的结果取决于我们做的决定，而我们的聪明程度和把自身价值说清楚的能力，绝对对那件事有正向贡献。</p>
+<p>他无法告诉你该创造什么。但若你对写作感兴趣，他可以给出最近帮过别人的一部分过程。对于写一篇 Substack 文章、YouTube 脚本或 X Article，他会这样做：</p>
+<ol class="steps">
+<li><strong>选择一个主题。</strong>显然。最好的主题，活在表现和兴奋的交叉处。表现等于已经被证明表现好的主题。你通过保存已经传播开的社交帖来找到它们，或用研究工具找到异常值内容，并研究创作者的顶级帖。（他正在写的这篇文章，基于「如何记住读过的一切」这个他数不过来多少次传播开的主题，但他把自己的逆势视角应用到了上面。）兴奋等于你出于好奇想进一步探索的主题和想法。你的工作是：把你想写的主题（那种在社交媒体上大概不会表现好的）和一个已经被证明表现好的主题配对，好让你可以写自己想写的，并增加它真正获得牵引力的潜力。大多数初学者失败的地方就在这里。</li>
+<li><strong>头脑倾倒 → 大纲 → 草稿。</strong>先不要开始写。写作者不会只打开一页，然后期望所有想法线性地各就各位。从头脑倾倒开始。写下所有可能适合这个主题的潜在想法。翻看你的笔记、想法和链接，也把它们加进去。然后，用大纲加上一些结构。把头脑倾倒里的全部想法，试着放进一个一般的叙事框架：问题 → 洞见 → 方案。在大纲的每一节下组织想法。然后，把大纲、想法和知识图书馆打开，准备好在把想法串成真正草稿时从中抽取。</li>
+<li><strong>用 AI 去掉摩擦，而不是替你写。</strong>他会在未来的信里写对 AI 写作的看法；但当他说「不要用 AI 来写作」时，实际是在说「不要用 AI 来表达你自己的信念和意见」。现在 Substack 有了 AI 写作估算器，人们会开始指出某些账号在写作里使用了 AI。已经有人指出他的一些文章里有 AI 写作。不要迟钝。是的，当提供纯粹信息时——比如对 Greuter 自我发展 9 个阶段的解释，也就是你在 Google 搜索里会得到的同样信息——他会直接从 AI 复制粘贴。他不会浪费力气用自己的话重写，因为那不需要发生。那是对自己和读者的不服务。他认为，挣扎着把自己的念头和信念说清楚是有价值的——这是反 AI 的人似乎做不太好的事，因为他们被自己的新宗教保持在心智收窄的状态。当他说「用 AI 去掉摩擦」，他指的是像使用一门课程、一位导师或一位编辑那样，在你学习这项技能时使用它。若不知道如何结构文章，就请它给出一份你的想法可以放进去的结构清单。若不知道下一步写什么，就请它给出文章可以走的几个方向。若有什么不理解，就研究它，像过去任何写作者会用效率更低的方法在互联网上搜寻正确信息那样。总而言之，他相信你有一个头脑。最终决定发布什么的是你。若它并不代表你希望它代表的价值、想法和信念，就打磨它，直到它代表。</li>
+</ol>
+<p>他就说到这里，因为还有更多要说的，会留给另一封信。</p>
+<p>— Dan</p>
+<p>若你想写作，却不知道从哪开始、写什么，或对如何在社交媒体上增长一无所知，可考虑从<a href="https://eden.so/bootcamp">这里加入 bootcamp</a>。</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2081415714636996844">How to remember everything you read (stop trying)</a>，2026-07-27 00:25（Asia/Shanghai）。文中的控制论模型、Naval 关于特定知识的话、塞内卡的花粉隐喻，以及 Devon Eriksen 对 AI 的评价，均出自该篇正文。</p>
+<p class="one">先有项目和目标，再学立刻用得上的特定知识；常备手册是创造的燃料，而不是收藏的坟墓。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>控制论式的学习</td><td>像舵手一样对照目标持续调整；目标制造误差，误差制造过滤器，过滤器制造留存。</td></tr>
+<tr><td>特定知识</td><td>达成自己生成的目标、并与你独特擅长之事对齐的知识；与学校教的一般知识相对。</td></tr>
+<tr><td>常备手册 / 第二潜意识</td><td>为创造而采集并消化想法的仓库，而不是一个想法进去就死去的笔记应用。</td></tr>
+<tr><td>按意义搜索</td><td>把想法嵌入「意义空间」，即便没有共享同一个词，也能找到附近的连接。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-07-27 00:25，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2081415714636996844">https://x.com/thedankoe/status/2081415714636996844</a> —— 全文</li>
+<li>文中的 Naval、塞内卡、Devon Eriksen，以及马可·奥勒留、达·芬奇等人的常备手册，均出自该篇正文。</li>
+<li>Eden：<a href="https://eden.so/">https://eden.so/</a>；Creator Bootcamp：<a href="https://eden.so/bootcamp">https://eden.so/bootcamp</a></li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。开篇对 Eden 的推广（4 个月加通常 499 美元的 Bootcamp）按原文保留，链接按作者一贯地址补上。文中「second brain」的激烈比喻按原意译出。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

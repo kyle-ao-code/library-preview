@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>改变我人生的深度工作习惯（每天早上 1 小时） / The deep work routine that changed my life (1 hour every morning) · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 忙碌曾是低身份的标记</a></li>
+    <li><a href="#c2">二 · 受雇上班只是一段短暂的偏差</a></li>
+    <li><a href="#c3">三 · 请把一生的工作孤注一掷</a></li>
+    <li><a href="#c4">四 · 每天一小时，一件事，一个愿景</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：改变我人生的深度工作习惯（每天早上 1 小时） / The deep work routine that changed my life (1 hour every morning)" width="2912" height="1165">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>改变我人生的深度工作习惯（每天早上 1 小时） / The deep work routine that changed my life (1 hour every morning)</h1>
+  <p class="sub">如果你能花 8 小时为别人的梦想干活，就能每天抽出 1 小时，为自己真正想过的生活做事。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-11-26 01:32（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2125643815122002300">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">如果你能花 8 小时为别人的梦想干活，就能花 1 小时为自己的梦想干活。但这一小时怎么用，决定了一切。</p>
+<p>假如你每天把这一小时，用在最能把你推向理想生活的那一件事上——清早头脑最清楚、干扰最少的时候——坚持 6 到 12 个月，那就是大约 365 个小时，投进你真正想要的生活。你能做成的，会远比自己以为的多。</p>
+<p>Dan Koe 说，自己大半辈子每天只正式工作 2 到 4 小时。他知道网红炫耀收入会让人反感，但为了把结果说清楚，他还是报了几个数字：正是这每天 2 到 4 小时，让他在各平台的受众接近 500 万，个人品牌大约赚到 1000 万美元（不含他的其他公司）。帖子、文章、newsletter、YouTube 视频和播客，都是在这段时间里做出来的；两本书也是这样写成的，还有两本在写，写作过程没有用 AI。</p>
+<p>他以前上 9 点到 5 点的班时，同样没有每天 12 小时去做副业。他只有每天 1 到 2 小时，周末再多一点点。</p>
+<p>如果你只想要那套「笨办法」式的深度工作流程，可以直接跳到最后一章。但作者也说：你那么渴望的「可执行建议」，离开上下文就没有意义。时间紧就先收藏，设个提醒再回来读完全文。</p>
+<p>下文会讨论：为什么最忙的人往往停在底层；为什么在工作岗位慢慢、然后突然消失的时代，把时间投进「一生的工作」以外的事是浪费；以及如何安排一天，不只为了效率，更为了杠杆。</p>
+<div class="box idea">
+  <div class="lab">这篇长文怎么读</div>
+  <ul>
+    <li><strong>第一章</strong>先改掉「忙就是荣耀」的偏见：历史上，最忙的人往往地位最低。</li>
+    <li><strong>第二章</strong>说明 9 点到 5 点的工作只是近一两百年的实验，作者认为历史正在摆回工匠与创作者。</li>
+    <li><strong>第三章</strong>劝你发现并投入自己的「一生的工作」（life’s work），而不是什么都想造一遍。</li>
+    <li><strong>第四章</strong>收成可执行的安排：每天 1 小时、一件有意义的事、一个对未来的愿景。</li>
+  </ul>
+  <p class="small" style="margin-bottom:0">文中的金句已译成中文写进正文，出处在句中或段后小字标明。作者提到的产品与链接，按原文保留，便于核对。</p>
+</div>
+</section>
+
+<section id="c1">
+<h2><span class="no">第一章</span>忙碌曾是低身份的标记</h2>
+<p class="lead">在人类历史的大部分时间里，最忙的人，地位往往最低。</p>
+<p>亚里士多德说过：我们工作，是为了能有闲暇；没有闲暇，人成不了智者。塞涅卡也说过：最忙的人常常最无所成，因为他们把日子花在了一切事情上，唯独没有花在自己的生活上。</p>
+<p>闲暇曾经是身份的标记，忙碌则是义务的标记。忙碌属于奴隶、农奴和劳工，他们从日出干到日落。</p>
+<p>上个世纪的某个时候，这件事翻了过来。「我太忙了」成了荣誉勋章。哪怕许多人自己也清楚，他们并没有在做有意义的事，能展示的只是把时间投进了别人的愿景。</p>
+<p>作者相信，这件事情还会再翻回来。很快（其实已经开始了），整天黏在电脑前、跟 Claude 来回发消息，会被看成低身份。人人都有大梦想，但若你的主要策略只是每天 12 小时的「苦干」，要把梦想做成，还需要相当程度的创造力。</p>
+<p>用来思考、做策略和创造的时间，会成为高身份的标记。很多时候，它会变成有钱人才能享有的东西。</p>
+<p>他说自己每天工作 2 到 4 小时，其实也有一点不老实。作为写作者，如果把走路、阅读、学习、思考，甚至睡觉的时间都算进去，他等于一天「工作」24 小时。这些活动都在给写作的质量供能。每天一小时写作，可以触达数百万人；其中一小部分向他或他的生意付费，他就可能赚到数百万美元。有些人很难理解这一点，因为他们的收入和花在劳动上的时间绑在一起。他们并不是靠心智的创造能力赚钱——而在作者看来，这一点在未来只会越来越成为硬性要求。</p>
+<p>这也是他们在做 <a href="https://eden.so/">Eden</a> 的主要原因：在那里扩大受众、做数字生意，售卖产品，保存想法和收藏，再把独特想法做成内容；内容若有反应，就推广自己的作品并获得报酬。他们有一个为期 30 天、售价仅 5 美元的 <a href="https://eden.so/sprint">sprint</a>，会把这些步骤走一遍。</p>
+<p class="one">忙不再该被当成荣耀；能思考、能创造的时间，才会重新变成高身份的标记。</p>
+</section>
+
+<section id="c2">
+<h2><span class="no">第二章</span>受雇上班只是一段短暂的偏差</h2>
+<p class="lead">历史上的常态是为自己做事；拿一份工作上班，只是一段暂时的偏差。</p>
+<p>巴克敏斯特·富勒（Buckminster Fuller）说过：专业化其实只是奴隶制的精致形式——「专家」被哄着接受自己的奴役，条件是让他觉得，作为交换，他得到了一个社会和文化上都更受偏爱、因此也高度安全的终身位置。</p>
+<p>工业化时期，一切都变成了工厂，学校也包括在内。学校系统的唯一目的，是让孩子为那个时代的工作做好准备；当时的工作是工厂里的工作。作者忍不住想：当我们这个时代的工作剧烈变化，甚至变得毫无意义时，教育会变成什么样子。他相信我们正走向第二次文艺复兴，但那要留到以后再写。</p>
+<p>铃声标记一天的开始和结束。孩子按年龄分批，像生产批次。科目被切开，像流水线。分数和考试是质检。学生因为按别人的时间表、朝向别人的目标、做别人吩咐的事而得到奖励。</p>
+<p>读到这里的人，多半都走过这套系统。心智是被条件作用塑造的，身份又会抓住那些给我们安全和舒适的东西——于是我们都在某种程度上，无意识地绑在一种其实只是实验的工作方式上。</p>
+<p>现代意义上的「工作岗位」（job）只有 100 到 200 年历史。智人有大约 30 万年。朝九晚五、拿一份薪水、把价值跟头衔绑在一起，既不是常态，也并不符合大脑的构造。生活很快会变成机械的。</p>
+<p>工作曾经意味着：你拥有自己的工作。1800 年，大多数美国人是农民、农场工人，或经营家庭生意。「job」这个词直到 18 世纪末，还只表示「一件活」，并不表示你人生中 40 多年。</p>
+<p>文艺复兴的理想是「全才」（universal man），许多事都能做好。工匠在行会里从学徒做到伙计，再成为师傅。「杰作」（masterpiece）最初的意思，就是你为了证明自己已是师傅而做出的那件作品。</p>
+<p>作者相信历史总会重复，我们正在进入工匠的时代。工匠的价值，取决于他如何使用工具。今天，笔记本电脑、互联网和 AI 是谁都能拥有的便宜工具。拉开差距的，是他们追求的手艺、对作品的愿景，以及对细节的执着。谁都能造出任何东西，但注意力是有限的，所以只有把工作当作一生的事业、把心血浇进去的人，才会走出来。</p>
+<p>阿尔文·托夫勒（Alvin Toffler）在《第三次浪潮》里有过类似的理论。他称之为「电子农舍」（Electronic Cottage），视为工作的第三波。第一波是农耕，人们大体上自产自用；第二波是工厂，把人分成生产者和消费者；第三波是信息和计算机，工作重新回到家里，我们再次成为创造者。</p>
+<p>他的论点是：许多工作本来就是「家庭手工业」，一家人在家里纺线、织布、做货物。工厂把工作从家里抽走，集中到一座大建筑里。他预言计算机会把这个过程反过来，再把工作带回家——作者顺便写到，他写这篇文章时是上午 10 点 09 分，正穿着内衣坐在自己的办公室里。</p>
+<p>托夫勒还说：在第一波里，大多数人消费的是自己生产的东西。他们既不是通常意义上的生产者，也不是通常意义上的消费者，而是他所说的「产消者」（prosumers）。</p>
+<p>作者认为，这就是创作者。不一定是「内容创作者」——尽管在今天，社交媒体是创作者找到受众的地方，直到它被另一种媒介取代。</p>
+<p>他在网上有个朋友因为反对涤纶服装而卖棉质衣物，他可以从那里买衣服；另一个朋友教哲学，他可以从那里受教育；还有人卖软件，有人烘焙并寄出点心。他可以追求自己的兴趣，在一个数字部落里找到自己最能贡献的切口——我们把这叫做「定位」（niche）。创作者经济有起有落，但归根结底，他把它看成一个数字社会：我们可以学习、赚钱、创造，并贡献于彼此的生活。这就是现代的文艺复兴式生活方式。</p>
+<p>马歇尔·麦克卢汉（Marshall McLuhan，原文写作 Marshal McLuhan）把这称为「地球村」：我们这种专门化、碎片化的文明，开始重新部落化。</p>
+<p>如果你渴望追求自己的兴趣、按自己的意愿生活，并让自己足够能适应、不必担心丢工作——请继续读第三章。</p>
+<p class="one">9 点到 5 点不是人类的默认设置；正在回来的，是拥有自己的工作、并把手艺做到师傅那一级。</p>
+</section>
+
+<section id="c3">
+<h2><span class="no">第三章</span>请把一生的工作孤注一掷</h2>
+<p class="lead">当你觉得「什么都死了、开始也没有意义」的时候，更应该去发现自己一生的工作，并把它做成。</p>
+<p>Naval Ravikant 说过：这个星球上将近有 70 亿人。他希望有一天，也差不多会有 70 亿家公司。</p>
+<p>如果你一直在跟技术和 AI，大概听过这类话：软件死了，信息死了，公司死了，什么都死了。人人都会用 AI 给自己做软件、给自己找信息。</p>
+<p>那当开始都显得没价值的时候，你该怎么办？</p>
+<p>第一，并非一切都死了。社交媒体很擅长让你安于现状。就连 Jake Paul 都转到了信息产品领域——看看他做生意的 YouTube 频道。对创作者来说，这至今仍是最好的变现方式之一，即便 AI 似乎掌握了全部信息。作者给了一个提示：如果一个人不知道该问 AI 什么，也不知道好的建议长什么样，他就拿不到自己需要的信息。对那些认同某一种视角的人来说，人类会继续充当教育和信息的代理人。</p>
+<p>第二，考虑到许多人连饭都不自己做，还为 Uber Eats 付过高的价钱，他非常怀疑他们会去给自己做软件。放下那个每小时能撬动 1000 美元的杠杆动作，却去造一个工具来替代 10 到 20 美元的订阅，是愚蠢的。</p>
+<p>而且，他宁愿付钱给把某件事当成一生事业的人——比如说，去做最好用的内容排期应用——而不是自己再造一个（尽管那正是他自己造过的东西）。未来不会出现 1000 个内容排期工具。他宁愿付钱给会死磕细节的工匠，因为如果连细节也要自己死磕，只会让他偏离自己真正该推进的优先事项。</p>
+<div class="box warn">
+  <div class="lab">最大的干扰</div>
+  <p>「谁都能造出任何东西」，是这个时代最大的干扰。我们其实都清楚：对一个有高潜在回报的有意义目标，长期专注，才会带来最大的结果和满足。未来不是人人都去造一切，而是人人造好自己的那一件，再彼此交换。一个地球村。</p>
+</div>
+<p>这样一来，最好的做法就是：发现你一生的工作，用你手头的工具把它做出来，并传播给认同你使命的一群人。</p>
+<p>所谓「一生的工作」，是那种能让<strong>你这个人</strong>把心智的创造能力完全释放出来的工作。它是你潜力的容器，也让你以自己最充分的方式贡献给人类。</p>
+<p>它很难被准确贴上一个标签，你也不必非给它起个名字。人们常卡在「必须精确知道自己一生在做什么」上。这不是一份岗位，也不是一套固定任务。它是一条通向未知的路：学习、思考和行动在其中和谐一致，你以只有你能做到的方式，贡献给自己和这个世界。</p>
+<p>这意味着，你选的工作必须是你有深厚兴趣的，并且几乎有无限的上升空间。换句话说，你大概得在某种形式上成为创业者。</p>
+<p>因为按我们今天对「工作岗位」的定义，它往往技能天花板很低。你会走到一个点：已经学够了，可以摸鱼，工作变得重复而乏味；你感到无聊，又没有自由长到下一层壳里，直到连那层壳也太窄，于是你用各种消耗性的活动去过度补偿。</p>
+<p>于是问题变成：你要如何找到那件<strong>只有你</strong>该去做的事？又如何把它变成自己的工作，好让你能安稳活下去，并收获那种影响他人而来的意义？</p>
+<p class="one">一生的工作不是一个职位名称，而是一条让学习、思考和行动对齐、又只属于你的路。</p>
+</section>
+
+<section id="c4">
+<h2><span class="no">第四章</span>每天一小时，一件事，一个愿景</h2>
+<p class="lead">把前面的议论收束成一件事：杠杆。每天 1 小时的深度工作，就是通向杠杆的入口。</p>
+<p>Naval Ravikant 还说过：代码和媒介是无需许可的杠杆，是新富人群背后的那种杠杆。你可以做出在你睡觉时仍为你工作的软件和媒介。</p>
+<p>把全文串起来，是这三句话：</p>
+<ul>
+  <li>不再忙碌，才是新的身份标记，也是真正创造性思考所必需的；</li>
+  <li>钟摆正在摆回自我雇用和创业成为常态，趁早借力；</li>
+  <li>若要竞争，你必须追求一生的工作——把自己献给一件事，避开干扰，不要什么都造，专注于质量和手艺——否则你会和所有生产「垃圾内容」（slop）的人被放进同一个桶里。</li>
+</ul>
+<p>这些都在论证同一件事：杠杆。杠杆就是每一小时的努力换来更多结果，因为在你停手之后，还有别的东西继续替你干活。</p>
+<p>创造性思考、创业（工作上的自由）和经验，是杠杆的必要前提。在一个「谁都能做任何事」的世界里，这是唯一的竞争方式。把承诺交给一生的工作以外的任何事，都是死路。</p>
+<p>在一份岗位上，你养成的雇员心态会把头脑训练成「反杠杆」。大多数人把这种想法嵌得很深：他们需要别人告诉自己该做什么；他们很难接受，许多事情是靠试错搞明白的——我们所知的世界就是这样来的，而且在还没有说明书之前，人们已经做成过了不起的事。</p>
+<p>大多数人也无法把时间和金钱分开。他们觉得一项任务的价值是扁平的，因为只要一周出现 40 小时，就会拿到薪水。他们无法想象：如果只聚焦杠杆最高的那些任务，有可能在一小时里赚到相当于自己一个月的收入。</p>
+<p>举例来说：他可以发一篇 X Article，这篇东西有可能不可思议地获得 2.6 亿次浏览；其中 1% 的人进入产品页，再有 1% 的人花 150 美元购买，那就是 390 万美元。当然，这是疯狂的数字。</p>
+<p>但如果你持续发布，到每个月能有几十万次曝光——作者认为这并不难，只要你学习、真的去试、并且不要两周就放弃，因为两周还不够把一件即便看起来可笑的事做好——并且你明白可以调整帖子、落地页和offer，把转化做到一个「还行」的 2.5%，那已经是多到你不一定知道该怎么花的钱。这就是杠杆。</p>
+<p>你有能带来流量的帖子，也有能在你睡觉时出售的产品，两者都和你一生的工作对齐。</p>
+<p>这就像约会。如果你（产品）本身有价值，却不出现在男人或女人（流量）面前，你就不会有约会，这很明显。如果你（产品）没有价值，却把自己推到大量的人面前，你大概也得不到约会，至少得不到你想要的那种。</p>
+<p>除了找出你一生的工作，真正要紧的就这两件事：不断改进你提供的东西——产品或服务；以及迭代你的帖子、广告、赞助，或任何你用来获取流量的方式。对还没有可投入资本、也还没有被验证过的offer的人来说，最好的选择是社交媒体上的自然流量内容。</p>
+<p>作者做了一个 <a href="https://app.eden.so/ai/13e35ea2-85fa-4db2-85b6-1d23c7eb2857?via=eden-f136db14df6d">Life’s Work Finder</a> 的 AI：它会采访你，帮你找到一生的工作，告诉你可能的内容主题和可以卖的第一款产品，再帮你在 Eden 里把发布和销售搭起来。</p>
+<p>把这些翻译成你实际要做的事：</p>
+<div class="box do">
+  <div class="lab">你可以这样做</div>
+  <ol class="steps">
+    <li><strong>每天空出 1 小时。</strong>在早晨头脑清楚、干扰最少的时候做。</li>
+    <li><strong>只做 1 件有意义的项目。</strong>还没有产品，就用这一小时把产品做出来；有了产品，就开始写内容。作者认为，现在的生意就是这样做成的。</li>
+    <li><strong>对准 1 个对未来的愿景。</strong>看 Jordan Peterson、Andrew Huberman 等人：他们未必把自己登记成「内容创作者」或「个人品牌」。他们对兴趣有很深的执着，把所学和世界观公开分享，希望能帮到人。他们用内容去抓住注意力，因为注意力现在就在那里。你即使不喜欢社交媒体也一样——想靠报纸或广播做分发，祝你好运。</li>
+    <li><strong>一天一天来，先走 1 年。</strong>1 小时的深度工作好过 0 小时；365 个小时，可以大幅改变你的生活。然后再加到 2 小时，也许 3 小时。你当然还有别的工作要做，但作者更担心的是：先把优先级最高、杠杆最高的那件事在清早做完，确保它一定发生。</li>
+  </ol>
+</div>
+<p>你上一次在开始工作之前问过自己吗：如果今天只做一件事，哪一件能让我离目标最远？大概从来没有。</p>
+<p>他以后还会再写这个题目。眼下，你可以在<a href="https://letters.thedankoe.com/">这里</a>读到他更多的写作，用 <a href="https://eden.so/">Eden</a> 扩大受众并开始一份在线生意，并用 <a href="https://app.eden.so/ai/13e35ea2-85fa-4db2-85b6-1d23c7eb2857?via=eden-f136db14df6d">Life’s Work Finder</a> 把上面谈到的事落到实处。</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2125643815122002300">The deep work routine that changed my life (1 hour every morning)</a>，2026-11-26 01:32（Asia/Shanghai）。文末署名 “– Dan”。</p>
+<p class="one">1 小时深度工作好过 0 小时；先做杠杆最高的那一件，再谈别的。</p>
+</section>
+
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table>
+  <thead><tr><th>用语</th><th>文中的意思</th></tr></thead>
+  <tbody>
+    <tr><td>一生的工作（life’s work）</td><td>能让你把心智的创造能力充分释放出来的那条路，不是一个职位名称，也不必起一个精确的名字。</td></tr>
+    <tr><td>杠杆（leverage）</td><td>每一小时努力换来更多结果，因为你停手之后仍有别的东西继续替你工作，例如代码、媒介、产品和内容。</td></tr>
+    <tr><td>产消者（prosumer）</td><td>托夫勒的用语：既生产又消费、主要自产自用的人；作者用来理解今天的创作者。</td></tr>
+    <tr><td>地球村 / 电子农舍</td><td>麦克卢汉和托夫勒的概念，用来说明工作从工厂回到家庭、文明重新部落化的趋势。</td></tr>
+    <tr><td>Eden</td><td>作者参与构建的工具，用于扩大受众、保存想法、发布内容和售卖产品。</td></tr>
+  </tbody>
+</table></div>
+
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+  <li>Dan Koe，X Article《The deep work routine that changed my life (1 hour every morning)》（发布于 2026-11-26 01:32，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2125643815122002300">https://x.com/thedankoe/status/2125643815122002300</a> —— 全文</li>
+  <li>作者写作站点：<a href="https://letters.thedankoe.com/">https://letters.thedankoe.com/</a> —— 第四章</li>
+  <li>Eden 与 30 天 sprint：<a href="https://eden.so/">https://eden.so/</a>、<a href="https://eden.so/sprint">https://eden.so/sprint</a> —— 第一、四章</li>
+  <li>Life’s Work Finder：<a href="https://app.eden.so/ai/13e35ea2-85fa-4db2-85b6-1d23c7eb2857?via=eden-f136db14df6d">https://app.eden.so/ai/13e35ea2-85fa-4db2-85b6-1d23c7eb2857?via=eden-f136db14df6d</a> —— 第四章</li>
+  <li>文中提到的亚里士多德、塞涅卡、Buckminster Fuller、Alvin Toffler《第三次浪潮》、Marshall McLuhan、Naval Ravikant 等，均出自该篇 X Article 正文，并非另查原书核对。</li>
+</ul>
+<p class="small">说明：正文依据 X 接口返回的 <code>article.plain_text</code> 译成中文，数字、条件与否定与原文一致。原文有两段鼓励读者读完全文的话，意思重复，译文在导读里合并为一次。专名 McLuhan 在原文写作 Marshal，译文按通行拼写写出，并在文中注明。整理者没有改动作者的论点，也没有补进原文没有的步骤。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

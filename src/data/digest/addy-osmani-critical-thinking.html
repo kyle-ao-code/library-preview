@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>当智能体替你干活时的批判性思维 / Critical thinking when agents do the work · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读：先说明立场，再进入谱系</a></li>
+    <li><a href="#c1">一 · 卸载、判断移交与让渡</a></li>
+    <li><a href="#c2">二 · 我问自己的问题</a></li>
+    <li><a href="#c3">三 · 把验证做成习惯</a></li>
+    <li><a href="#c4">四 · 真正去看生成出来的东西</a></li>
+    <li><a href="#c5">五 · 输入怎样，输出就怎样</a></li>
+    <li><a href="#c6">六 · 「可是模型很快就会比我更擅长这个」</a></li>
+    <li><a href="#c7">七 · 日常可以怎么做</a></li>
+    <li><a href="#c8">八 · 你该带走的</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="浅色底封面：左侧是英文标题 Critical thinking，副题 when agents do the work；右侧是从 offloading 经 deferral 下滑到 surrender 的曲线示意。" width="3000" height="1200">
+  <div class="kicker">Addy Osmani · @addyosmani</div>
+  <h1>当智能体替你干活时的批判性思维 / Critical thinking when agents do the work</h1>
+  <p class="sub">整理 Addy Osmani 这篇 X 长文。他并不主张少用智能体工作流，而是提醒：模型越好，越要把批判性思考自己嵌进日常。</p>
+  <div class="meta">整理：2026-12-02 · 原文发布：2026-11-03 15:01（Asia/Shanghai）· 资料范围：X 长文全文 · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">从前，批判性思维被教成：带着谦逊的好奇心和适度的怀疑去面对新信息——先听不同看法，再形成自己的判断。这一点到现在也没变。但在我的日常里，工作越来越多地经过智能体（agent）之后，已经越来越没有什么会逼着我去做这种思考了。</p>
+<p>写给那些已经完全接受智能体工作流的工程师和产品人（同时跑多个会话，并预期模型会持续变好）：我非常喜欢这些工具。我写这篇文章，不是为了劝你们少用智能体工作流。</p>
+<p>我的目的，是帮你在一个很容易把任何事都卸载给智能体的世界里，把批判性思维保住。</p>
+<p>过去，我们大部分的认知处理和审美判断，发生在提问和得到答案之间的那段空隙里。如今这段空隙是以秒来计的。你越是使用智能体工作流，这件事就越难（不过跟很多人预想的那种难不太一样）：模型越好，一眼能看出的错误占比就越低。许多（大多数？）输出写得很像样，也大体正确，但并不逼你再看一眼。</p>
+<p>哪怕你一次跑很多个智能体，盯着输出的眼睛仍然只有一双。</p>
+<p>你必须把批判性思维嵌进自己的一天里，因为默认情况下，没有谁会替你做这件事。</p>
+<p>之所以很难自己纠正这一点，部分原因在于智能体工作流很舒服。在忙碌的一天里，迅速、舒服、常常还正确的答案让人轻松，可也正因如此，警惕才容易松下来。</p>
+<div class="box idea">
+  <div class="lab">这篇长文怎么读</div>
+  <p>作者 Addy Osmani（@addyosmani），当时简介为 Claude Code @anthropicai。他先表明自己是这些工具的拥趸，再把信任写成一条会往下滑的谱系，并给出他问自己的问题、把验证做成习惯的做法，以及日常可以接进工作流的练习。</p>
+  <p>金句和引语已译成中文写进正文。文中提到的论文、博客和帖子保留原始链接，便于核对。</p>
+</div>
+</section>
+
+<section id="c1">
+<h2><span class="no">第一章</span>卸载、判断移交与让渡</h2>
+<p class="lead">跟别人谈起这件事时，我会把它说成一条谱系。</p>
+<p>最上端是认知卸载（cognitive offloading）：把任务委托给 AI，但仍对结果负责。我整天都在这样做。你也应该这样做。中间是判断移交（deferral）：工具的输出成了你的新输入，结果不再被当作一个假说。最下端是认知让渡（cognitive surrender）——AI 的输出悄然变成了你自己的判断，你觉得没有必要再去核对。</p>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-spectrum-title fig-spectrum-desc">
+  <title id="fig-spectrum-title">认知卸载、判断移交与认知让渡三条谱系</title>
+  <desc id="fig-spectrum-desc">上端是认知卸载，中间是判断移交，下端是认知让渡。</desc>
+  <rect class="f-green" x="16" y="12" width="688" height="80" rx="12"></rect>
+  <text class="s-green" x="36" y="42" font-size="13" font-weight="700">上端</text>
+  <text class="s-ink" x="80" y="42" font-size="16" font-weight="700">认知卸载</text>
+  <text class="s-ink2" x="36" y="70" font-size="14">把任务委托给 AI，但仍对结果负责。作者整天都在这样做，也建议你这样做。</text>
+  <rect class="f-acc" x="16" y="110" width="688" height="80" rx="12"></rect>
+  <text class="s-acc" x="36" y="140" font-size="13" font-weight="700">中间</text>
+  <text class="s-ink" x="80" y="140" font-size="16" font-weight="700">判断移交</text>
+  <text class="s-ink2" x="36" y="168" font-size="14">工具的输出成了你的新输入；结果不再被当作一个假说。</text>
+  <rect class="f-red" x="16" y="208" width="688" height="80" rx="12"></rect>
+  <text class="s-red" x="36" y="238" font-size="13" font-weight="700">下端</text>
+  <text class="s-ink" x="80" y="238" font-size="16" font-weight="700">认知让渡</text>
+  <text class="s-ink2" x="36" y="266" font-size="14">AI 的输出悄然变成你自己的判断，你觉得没有必要再去核对。</text>
+</svg>
+<figcaption>作者用来描述信任下滑的谱系：上端仍保有结果所有权，下端则不再觉得需要核对。</figcaption>
+</figure>
+<p>「认知让渡」这一用语，由沃顿商学院的 Steven Shaw 和 Gideon Nave 提出。它很贴合我一直看到的情形：随着信任（或懒惰）增加，人会沿这条谱系往下滑。这种转变很少被当场察觉，因为每一步都是渐进的，而且看起来都合情合理。上一份回答你读得很认真，于是下一份只扫一眼。再下一份，你只看了个骨架。然后有人问到其中一行，你解释不出来，哪怕有智能体帮忙也不行。</p>
+<p class="small">出处：Shaw 与 Nave 的论文 <a href="https://ssrn.com/abstract_id=6097646">Thinking—Fast, Slow, and Artificial: How AI is Reshaping Human Reasoning and the Rise of Cognitive Surrender</a>；作者就同一概念另有专文 <a href="https://addyosmani.com/blog/cognitive-surrender/">Cognitive Surrender</a>。</p>
+<p>这就是认知让渡。认知债（cognitive debt）也是这样累积起来的。它通常要等到你想调用一套关于系统的心智模型、却发现模型并不存在时，才会被发现。<a href="https://margaretstorey.com/blog/2026/02/09/cognitive-debt/">Margaret-Anne Storey 写过</a>，这种情形在团队里会表现为：对共享的系统理论，理解在慢慢被掏空。我写过它在代码里的对应物——理解债（comprehension debt，这一用语由 Jeremy Twei 提出）。就在当时，它完全看不见。代码库看起来干干净净，测试也都通过。直到你必须改动系统，才意识到已经没有人真正理解它了。你只读了一份战略文档或规格说明书的目录就签字放行，也是同一回事。</p>
+<p class="small">理解债参见作者文章 <a href="https://addyosmani.com/blog/comprehension-debt/">Comprehension Debt</a>。</p>
+<p>需要说清楚：我并不是在主张一件做不到的事。要维持对大型现代代码库的完整心智模型，本来就不可能。Claude Code 团队曾公开说过，他们是按需重建理解的：需要理解某一部分时，就请 Claude 解释那一块，而不是把完整模型始终装在脑子里。我以前也写过，这种债的可恢复程度，比多数工程师以为的要高。只要能在需要时就地重建，你不必维持完整模型。你只需要知道，自己手里缺的是什么。</p>
+<p>利害很小的地方，完全可以整段委托出去。但若你回答不了一个问题——哪怕借助自己的智能体也解释不清——那你就已经把所有权交出去了。</p>
+<p>这件事也不总是问题。就在前不久，我录一门课时，要在三家评分相近的酒店里选一处作为录制地点。我没时间自己把评论全部过一遍，就把决定交给了 AI。效果不错，换作下次我还会这样做。可是，在决定如何投资我们的钱、如何给孩子的职业选择提建议，以及在工作上——该做什么、哪些改动会影响哪些用户、是否安全到可以发布——我就不会这样做。交出去的，应是出错代价很低的部分；推理要留在那些必须承受后果的人还在场的地方。</p>
+<div class="box warn">
+  <div class="lab">所有权何时已经交出去</div>
+  <p>利害很小、出错便宜，可以整段委托。但若一个问题你自己讲不清，连智能体帮忙也讲不清，所有权就已经不在你手里了。投资、给孩子的建议、该做什么产品、改动影响谁、能不能安全发布，作者明确说自己不会用选酒店那种方式处理。</p>
+</div>
+<p class="one">出错便宜的地方可以整段交出；别人要承受后果的地方，推理仍要留在自己手里。</p>
+</section>
+
+<section id="c2">
+<h2><span class="no">第二章</span>我问自己的问题</h2>
+<p class="lead">过去我还不知道自己怎么想的时候，常常会回到一组很基本的问题，比如：我怎么知道自己在解决的是对的问题？我怎么知道解决的方法是对的？有没有证据支持我的结论？我怎么知道已经做完了？多数时候，这不过就是谁、什么、何处、为何、何时、怎样。写下来显得幼稚得可笑，可它会逼你按那些否则会被忽略的类别去想。</p>
+<p>现如今，太容易把这一切通通跳过，直接问智能体：你觉得我该怎么做。下面这些，是我现在问自己的新版本。</p>
+<h3>2.1 发问之前，我有没有先形成一个假说？</h3>
+<p>在把智能体用于任何非琐碎的任务之前，我会先写下——哪怕只是在脑子里——自己觉得答案可能是什么。猜测很糟也没关系。有了新信息，你随时可以改主意。可一旦你读过一份写得很像样的回答，就很难再想象还有别的可能。如果完全没有方向，可以请模型做一次 Thariq Shihipar 所说的盲点排查（blind spot pass）：把你已经知道的交给它，让它找出你那些未知的未知。</p>
+<p class="small">「盲点排查」见 <a href="https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns">A field guide to Claude：Finding your unknowns</a>。</p>
+<h3>2.2 我是在请它帮我思考，还是在把思考从我身上卸走？</h3>
+<p>两种做法都可以，只要你清楚自己正在做的是哪一种。</p>
+<h3>2.3 要让这个结论为错，必须先成立什么？</h3>
+<p>然后去查清楚。模型对自己有多确信的自我评估，远不如一次你真正能做的检验有价值，所以就给它一次检验。</p>
+<h3>2.4 我有没有从另一个角度听过反方论点？</h3>
+<p>当我对一件尚有开放空间的事采取了强硬立场，我会请不止一个模型去论证相反的一面，再阅读输出，形成自己的看法。这会更花时间，但最后我对这件事的了解会多得多。</p>
+<h3>2.5 在必须维护它的人面前，我敢为这个结论下注吗？</h3>
+<p>这既适用于代码，也适用于你交付的任何东西。我认为，这就是可被问责的那条标准。</p>
+<h3>2.6 有哪些本事，我已经不再练习了？</h3>
+<p>也许是一些例行的调试。其中一部分我可以放手，但我想让这种放手是有意为之的。</p>
+<p class="one">这些问题写下来显得幼稚，却逼你去看那些否则会被跳过的类别；现在的版本，只是把同一组问题对准了智能体。</p>
+</section>
+
+<section id="c3">
+<h2><span class="no">第三章</span>把验证做成习惯</h2>
+<p class="lead">我最近写了很多关于验证的内容，因为我相信瓶颈已经从「把代码写出来」转到「确定自己是对的」。当你给智能体提供验证自己工作的手段——无论是端到端测试、属性测试，还是对应用的实际操作——它可以在你还什么都没看之前，就先改一版、跑验证、读输出、再试一次。这就是 Boris Cherny 所说的「给 Claude 一条验证自己工作的路径」。我相信，这是做出出色结果最关键的环节之一。你将不再是逐行去读，而是去搭建这些回路，并审查证据。</p>
+<p class="small">作者关于验证的专文见 <a href="https://addyo.substack.com/p/agentic-verification">Agentic Verification</a>；Boris Cherny 的原话见 <a href="https://x.com/bcherny/status/2007179861115511237">这条帖子</a>。</p>
+<p>你也可以把验证本身让渡出去。「有没有证据支持我的结论？」会变成「检查是不是变绿了？」智能体让测试便宜到可以大量生成，于是你会看到很多绿灯；而一项通过的测试，完全可能抓不住一个已经坏掉的功能。若测试和功能犯了同一个错，它照样会通过。而且绿灯只传达一种性质。太容易把它想象成已经覆盖了一切。</p>
+<p>检查变绿时，先问它证明了什么。然后再问，它没证明什么。</p>
+<p>要事先定义何谓「已验证」，因为事后你会把任何结果都合理化。</p>
+<p>智能体工作的终点，应当是某种可摸到的东西：一次测试通过、一张截图、一条日志或追踪。这样才能保证「做完」的标准是事实性的，而不是可以根据「看起来好像做完了」这类说法再解释（并让渡）一遍。智能体发来完成通知时，先别看摘要，先看它实际执行的命令片段和输出。</p>
+<p>Claude Code 也可以自我检视（在全新上下文里启用子智能体），当作一次健全性检查。值得把这一步嵌进回路，让它每次都跑，而不是等你想起来才跑。收尾时我仍会问：「我有没有漏掉什么？」听起来有点傻，但很多次，我用前沿模型做完一项复杂功能，看过、审查过，再问一句「我有没有漏掉什么？」，它还会再补上两三件。所以我总会问。</p>
+<div class="prompt">
+  <div class="tag">提示词 · 收尾再问一句</div>
+  <button type="button">复制</button>
+Did I miss anything?
+</div>
+<p class="small">这是作者收尾时问模型的原句。中文即：「我有没有漏掉什么？」</p>
+<p>当然，这些不必成为常态；知道何时该深入，本身就是一项技能。我最喜欢的一条经验法则，来自我们关于 Claude Code 团队如何做代码审查的那篇梳理：「如果你说不出这些检查会漏掉什么，就去要一次真正的审查，而不是一次快速通过。」</p>
+<p class="small">出处：<a href="https://claude.dev/blog/solving-code-review-at-anthropic/">Solving Code Review at Anthropic</a>。</p>
+<p>这一点同样适用于代码之外。如果智能体替你归纳了五十通客户通话，或一份竞品分析，就抽几份原始材料核对摘要是否准确。如果你的建议依赖某个数字，就去核对这个数字的计算是否正确。</p>
+<p>智能体已经让验证变得容易搭起来。对你来说真正难的，是知道什么样的验证才算好。</p>
+<div class="box warn">
+  <div class="lab">绿灯只证明了一件事</div>
+  <p>也可以把验证本身让渡出去。测试和功能若犯了同一个错，照样会通过；一项通过的测试，完全可能抓不住已经坏掉的功能。检查变绿时，先问它证明了什么，再问它没证明什么。要事先定义何谓「已验证」，因为事后你会把任何结果都合理化。</p>
+</div>
+<p class="one">智能体让验证变得容易搭起来；真正难的，是你知道什么样的验证才算好。</p>
+</section>
+
+<section id="c4">
+<h2><span class="no">第四章</span>真正去看生成出来的东西</h2>
+<p class="lead">假设一个智能体交给你一份 600 行的拉取请求（PR）。你大致看了看结构，并没有逐行去读。变量名看起来像样，测试也通过了，于是你批准了。可是在中间某处，事务边界里有一次细微的顺序改动，或是某个你从未想过的边界情况上，默认值被翻转了。算起来你是审查过了，但审的只是你本来就知道自己会找到的那些东西。</p>
+<p>写代码和审查代码是不同的技能，而审查也会走到变成盖章放行的那一步。所以，读 diff 时要当作不是 AI 写的；然后再越过 diff，去看智能体替你做了哪些决定。在一次很长的会话里，它会为你做许多细小决定：默认值、什么被划到范围之外、两条需求冲突时它重新解释了哪一条。</p>
+<p>这些你都不会在一份「一切顺利」的摘要里看到，所以请它列出自己做过的决定和假设。然后考考自己。随机挑几行，问：这一行是怎么回事？那一行呢？若是一份文档，合上它，试着凭记忆写出主要论点。有些人在长会话里有一个我很喜欢的习惯：让 Claude 就这次改动写一份报告，并在末尾给你一份测验，规则是「我只有在测验全部通过之后才合并」。</p>
+<p>你要理解自己正在交付的东西，理解到足以替它辩护。因为总有一天，会有人来问。</p>
+<p>智能体也可以替你看守注意力。比方说，我有一个开源项目，会收到大量拉取请求。我会用智能体帮忙判断：进来的是什么、哪些与我们的指南相悖、哪些地方多半需要我亲自看。我很少让智能体自行做完这些判断，但它们可以把范围收窄到我该把注意力放在何处，然后我才能真正去想：这些改动是不是在用对的方法解决对的问题。</p>
+<p>然后还有体量的问题，你必须对自己诚实。我把这称为编排税（orchestration tax）：它是智能体生成的东西，与你愿意署上自己名字的东西之间的那段缺口。如果完成的工作堆积的速度，已经快过你审得过来的速度，再加一个会话也无济于事，除非你先把这个问题修好：把检查收得更紧，让更少的部分需要你亲自看；或者把速度放慢。</p>
+<p class="small">编排税参见作者文章 <a href="https://addyosmani.com/blog/orchestration-tax/">The Orchestration Tax</a>。</p>
+<p>当你的产出已经多过你能够背书的分量，你就不再是在审查。你只是在盼着别出错。</p>
+<p class="one">产出已经快过你能背书的速度时，你就不再是在审查，只是在盼着别出错。</p>
+</section>
+
+<section id="c5">
+<h2><span class="no">第五章</span>输入怎样，输出就怎样</h2>
+<p class="lead">人的心智模型仍然在场，只是不再待在中间，而是在一头一尾。你把精力放在任务描述和上下文这一端，以及审查输出那一端。正因为如此，好的输入对输出质量才如此重要。在我看来，写好提示词本身就是一项批判性思维的技能。</p>
+<p>过去，如果你提出的要求不够具体，会有人反问你，你也许会意识到：「哦，原来我其实还没想清楚。」智能体往往不会在那里拦住你。它会把你没说的补上，交回一份看起来已经做完的东西，尽管后面的想法仍是模糊的。我曾把这写成意图债（intent debt）：那些可能存在于并非由你写成的产物里的、未言明的目标、约束和理由。和其他类型的债不同，这一笔没有别人能替你还。意图必须来自你。</p>
+<p class="small">意图债参见作者文章 <a href="https://addyosmani.com/blog/intent-debt/">Intent Debt</a>，以及 <a href="https://oreillyradar.substack.com/p/the-intent-debt">O’Reilly Radar 上的同题文章</a>。</p>
+<p>你的提示词是你对问题理解程度的一面镜子。若你无法把它说清楚，它在你自己心里也可能并不清楚。</p>
+<p>向它求助之前，先用自己的话写一份需求简报。写明受众、不做的范围，以及完成的标准。若第二轮修正仍没把你带到想去的地方，就停止微调，重写提示词。</p>
+<p>你也可以让智能体帮你做这件事。我很喜欢 Andy Clark 对「把工作委托给 AI 系统」和「与它协作」所作的区分。在后一种情形里，你会进入一种相互放大的良性循环：你的提示词磨锐输出，又磨锐下一条提示词，也磨锐你对问题的心智模型。若还不清楚，就请智能体就它不理解的地方采访你。如果结束这次会话时，你把自己的心智模型也打磨得更清楚了，这就是成功的迹象。</p>
+<p class="small">Andy Clark 的区分见论文 <a href="https://pubmed.ncbi.nlm.nih.gov/40389440/">Extending Minds with Generative AI</a>（<cite>Nature Communications</cite>，PMID 40389440）。</p>
+<p>输入也要小心。每个智能体都很容易只把上一个智能体的摘要送进自己的上下文，时间一长，第三个智能体已经没读过原始材料。</p>
+<div class="box warn">
+  <div class="lab">不要只传递摘要</div>
+  <p>每个智能体都很容易只把上一个智能体的摘要送进自己的上下文。时间一长，第三个智能体可能已经没读过原始材料。</p>
+</div>
+<p>输出也要有你自己的标准。我在许多不同的创作媒介里都试用过 AI，其中大部分从未拿出来示人，因为达不到我的标准。东西都出得格式整齐、口气自信，于是光鲜本身不再是有用的信号。</p>
+<p>AI 也许让生产变快了，但如果我不愿把这份输出归到自己名下，我就不会把它发出去。</p>
+<p>当某样东西达不到你的标准，就把原因记进共享配置、hook（钩子）或测试里，避免同样的事再发生。品味是这样累积起来的；记下某样东西为何没能过关，这件事本身也是好的练习。</p>
+<div class="box do">
+  <div class="lab">你可以这样做</div>
+  <ul>
+    <li>求助之前，用自己的话写需求简报：受众、不做的范围、完成的标准。</li>
+    <li>第二轮修正仍不到位，就停止微调，重写提示词。</li>
+    <li>若想法还不清楚，可以请智能体就它不理解的地方采访你。</li>
+    <li>某次输出没达到你的标准，就把原因记进共享配置、hook 或测试里，避免同样的事再发生。</li>
+  </ul>
+</div>
+<p class="one">提示词反映的是你对问题的理解；你不愿署上自己名字的东西，就不该发出去。</p>
+</section>
+
+<section id="c6">
+<h2><span class="no">第六章</span>「可是模型很快就会比我更擅长这个」</h2>
+<p class="lead">如果你对这个领域的未来，像我周围许多人一样乐观，大概读到前面几节时就已经冒出这个念头。再过一两年，模型就能发现我能发现的那些问题，那我何必再维持这项技能？</p>
+<p>在很多「发现问题」这件事上，你可能是对的；我自己也一直主张，把越来越多的发现工作推给智能体。可我仍然认为这件事重要，理由是：到头来，总得有人为发布出去的东西负责。无论 AI 帮了多少忙，都得由一个人把责任承担下来。</p>
+<p>在任何一项具体任务上，该给智能体多少信任，本身就是一种判断。要保持校准，一部分办法就是去审查那些工作，因为模型会错在何处，一直在变。Anthropic 针对自家工程师和研究者的研究，把这种陷阱称为监督悖论（paradox of supervision）：「监督 Claude，需要的恰恰是那些可能因过度使用 AI 而萎缩的编码技能。」</p>
+<p class="small">出处：<a href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic">How AI is transforming work at Anthropic</a>。</p>
+<p>下面这些，是对我而言最要紧、而更好的模型也解决不了的问题：你在做的是什么，为什么值得做，它会影响谁，以及你愿意牺牲什么？这些问题都需要你来回答。智能体可以在推敲它们时帮上忙，我也希望它帮上忙，但它们终究还是你的问题。</p>
+<p class="one">你可以卸载工作和很大一部分审计，但不能卸载责任。</p>
+</section>
+
+<section id="c7">
+<h2><span class="no">第七章</span>日常可以怎么做</h2>
+<p class="lead">你不必把这一切都做得很严苛。只要把适合自己工作流的部分接进去就好。</p>
+<p>作者提到的做法并不复杂：每周留一次不用智能体的练习，每月回头看自己放下了什么，并把「把机器检查到位」当成一项要排进日程的真正工作。下面把这些收成一份可执行的清单。</p>
+<div class="box do">
+  <div class="lab">你可以这样做</div>
+  <ul>
+    <li>每周一次，不用智能体写一点代码，或做一件若是忘了就会很麻烦的实事。（作者把它称为校准练习，但并不是把它当作道德功课。）</li>
+    <li>每月一次，写下你已经不再做的事，并决定其中哪些可以接受不再做。</li>
+    <li>作者旧文里有一个问题，现在仍然成立：如果 AI 不存在，你会茫然到什么程度？</li>
+    <li>若有什么超出了你的理解，就去把它学会。作者写东西时若碰到没见过的说法，本可以搜一行解释就写进去；他更愿意稍作研究，真正理解它，好看出它处在什么位置。</li>
+    <li>把机器检查到位是一项真正的工作，假装不是，团队最后往往就不做了。它不是免费的，所以把它单独排进日程，你才会真的做完。</li>
+    <li>停止练习的技能会消失，而且可能比你以为的更快。继续做那些你不愿放手的。</li>
+  </ul>
+</div>
+<p class="small">「如果 AI 不存在，你会茫然到什么程度？」与作者较早一篇 <a href="https://addyo.substack.com/p/avoiding-skill-atrophy-in-the-age">Avoiding Skill Atrophy in the Age of AI</a> 中的提问相近；原文称为「我一篇旧博文里的问题」。</p>
+<p class="one">停止练习的技能会消失，而且可能比你以为的更快；不愿放手的那些，就要自己接着做。</p>
+</section>
+
+<section id="c8">
+<h2><span class="no">第八章</span>你该带走的</h2>
+<p class="lead">要有意识。智能体可以考你、采访你、拿出它的证据，但前提是你把这些安排好。所以，把它们安排好。</p>
+<p>对自己在谱系上的位置要诚实。如果一个答案你讲不清，连智能体帮忙也讲不清，你就已经把它让出去了。</p>
+<p>要有假说。发问之前先形成一个，哪怕它很糟。</p>
+<p>绿灯只表示一件事。它检查了什么？它没检查什么？</p>
+<p>去找证据。先读它跑了什么、返回了什么，再读摘要。</p>
+<p>读的时候，要弄清它做了哪些决定。它替你决定了什么？</p>
+<p>打磨你的提示词。你怎么写提示，显出你对问题理解了多少。</p>
+<p>立下一道标准，并守住它。如果你不愿把名字写上去，它就不该发出去。</p>
+<p>用手动去运用那些要紧的技能，好让自己还留在局里。你可以试一件事：发问之前，先写下你觉得会发生什么；等智能体做完，再写下一件它没检查到的事。若这改变了你阅读输出的方式，可以告诉作者。独立思考。提出更好的问题。对结果负责。</p>
+<figure>
+<svg viewBox="0 0 846 278" role="img" aria-labelledby="fig-pangram-title fig-pangram-desc">
+  <title id="fig-pangram-title">Pangram 检测结果：Human-Written</title>
+  <desc id="fig-pangram-desc">AI 10%，AI-assisted 0%，Human 90%。分析认为本文大部分由人撰写。</desc>
+  <text class="s-ink" x="28" y="58" font-size="28" font-weight="700">Human-Written</text>
+  <defs>
+    <clipPath id="pangram-bar">
+      <rect x="28" y="80" width="790" height="22" rx="11"></rect>
+    </clipPath>
+  </defs>
+  <rect class="f-bg" x="28" y="80" width="790" height="22" rx="11"></rect>
+  <g clip-path="url(#pangram-bar)">
+    <rect class="s-ink2" x="28" y="80" width="79" height="22"></rect>
+    <rect class="s-green" x="107" y="80" width="711" height="22"></rect>
+  </g>
+  <circle class="s-ink2" cx="40" cy="132" r="7"></circle>
+  <text class="s-ink2" x="54" y="137" font-size="16">AI <tspan font-weight="700">10%</tspan></text>
+  <circle class="s-ink3" cx="200" cy="132" r="7"></circle>
+  <text class="s-ink2" x="214" y="137" font-size="16">AI-assisted <tspan font-weight="700">0%</tspan></text>
+  <circle class="s-green" cx="430" cy="132" r="7"></circle>
+  <text class="s-ink2" x="444" y="137" font-size="16">Human <tspan font-weight="700">90%</tspan></text>
+  <text class="s-ink3" x="28" y="200" font-size="17">Analysis by Pangram suggests that most of this text was written by a human.</text>
+</svg>
+<figcaption>原文文末配图：Pangram 对该文的检测结果为人工撰写 90%、AI 生成 10%、AI 辅助 0%。因交付文件只能包含 HTML 与封面，此图按原意重绘为使用色板变量的示意图，便于深浅色切换。</figcaption>
+</figure>
+<p class="one">独立思考，提出更好的问题，对结果负责。</p>
+</section>
+
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table>
+  <tr><th style="width:28%">术语</th><th>在本文中的意思</th></tr>
+  <tr><td>智能体 / 智能体工作流</td><td>原文 agent、agentic workflows。指并行跑多个会话、把工作交给模型完成的那套用法。</td></tr>
+  <tr><td>认知卸载</td><td>cognitive offloading。把任务委托给 AI，但仍对结果负责。谱系的上端，作者主张这样做。</td></tr>
+  <tr><td>判断移交</td><td>deferral。工具的输出成了你的新输入，结果不再被当作假说。</td></tr>
+  <tr><td>认知让渡</td><td>cognitive surrender。由 Steven Shaw 与 Gideon Nave 提出。AI 的输出悄然变成你自己的判断，你觉得不必再核对。</td></tr>
+  <tr><td>认知债</td><td>cognitive debt。理解在不知不觉中被掏空；作者把它与认知让渡的累积联系起来。</td></tr>
+  <tr><td>理解债</td><td>comprehension debt。由 Jeremy Twei 提出，作者用来指代码侧的对应物：系统看起来干净、测试也通过，却已没有人真正理解。</td></tr>
+  <tr><td>意图债</td><td>intent debt。存在于并非由你写成的产物里的、未言明的目标、约束和理由。作者认为这一笔债没有别人能替你还。</td></tr>
+  <tr><td>编排税</td><td>orchestration tax。智能体生成的东西，与你愿意署上自己名字的东西之间的缺口。</td></tr>
+  <tr><td>监督悖论</td><td>paradox of supervision。Anthropic 研究中的提法：监督 Claude 需要的，恰恰是可能因过度使用 AI 而萎缩的编码技能。</td></tr>
+  <tr><td>盲点排查</td><td>blind spot pass。Thariq Shihipar 的说法：把已知交给模型，让它找出你未知的未知。</td></tr>
+  <tr><td>校准练习</td><td>calibration exercise。作者给「每周不用智能体做一件实事」起的名字；他特别说明，这不是一项道德功课。</td></tr>
+</table></div>
+
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+  <li>Addy Osmani，<cite>Critical thinking when agents do the work</cite>（2026-11-03 15:01，Asia/Shanghai）：<a href="https://x.com/addyosmani/status/2117512471930167377">X 长文原文</a> —— 全篇依据</li>
+  <li>Steven Shaw、Gideon Nave，<cite>Thinking—Fast, Slow, and Artificial: How AI is Reshaping Human Reasoning and the Rise of Cognitive Surrender</cite>：<a href="https://ssrn.com/abstract_id=6097646">SSRN</a> —— 第一章，「认知让渡」用语来源</li>
+  <li>Addy Osmani，<cite>Cognitive Surrender</cite>：<a href="https://addyosmani.com/blog/cognitive-surrender/">addyosmani.com</a> —— 第一章</li>
+  <li>Margaret-Anne Storey，关于共享系统理论被掏空的文章（2026-02-09）：<a href="https://margaretstorey.com/blog/2026/02/09/cognitive-debt/">Cognitive Debt</a> —— 第一章</li>
+  <li>Addy Osmani，<cite>Comprehension Debt</cite>（理解债，用语由 Jeremy Twei 提出）：<a href="https://addyosmani.com/blog/comprehension-debt/">addyosmani.com</a> —— 第一章</li>
+  <li>Boris Cherny，「给 Claude 一条验证自己工作的路径」（原帖）：<a href="https://x.com/bcherny/status/2007179861115511237">X 帖</a> —— 第三章</li>
+  <li>Addy Osmani，<cite>Agentic Verification</cite>：<a href="https://addyo.substack.com/p/agentic-verification">Substack</a> —— 第三章</li>
+  <li>Anthropic，Claude Code 团队的代码审查实践，含「如果你说不出这些检查会漏掉什么……」这条经验法则：<a href="https://claude.dev/blog/solving-code-review-at-anthropic/">Solving Code Review at Anthropic</a> —— 第三章</li>
+  <li>Thariq Shihipar 所说的盲点排查：<a href="https://claude.com/blog/a-field-guide-to-claude-fable-finding-your-unknowns">A field guide to Claude</a> —— 第二章</li>
+  <li>Addy Osmani，<cite>The Orchestration Tax</cite>：<a href="https://addyosmani.com/blog/orchestration-tax/">addyosmani.com</a> —— 第四章</li>
+  <li>Addy Osmani，<cite>Intent Debt</cite>：<a href="https://addyosmani.com/blog/intent-debt/">addyosmani.com</a>；另见 <a href="https://oreillyradar.substack.com/p/the-intent-debt">O’Reilly Radar 同题文</a> —— 第五章</li>
+  <li>Andy Clark，<cite>Extending Minds with Generative AI</cite>，<cite>Nat Commun</cite> 2025：<a href="https://pubmed.ncbi.nlm.nih.gov/40389440/">PubMed 40389440</a> —— 第五章，委托与协作的区分</li>
+  <li>Anthropic，<cite>How AI is transforming work at Anthropic</cite>（文中「监督悖论」）：<a href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic">anthropic.com</a> —— 第六章</li>
+  <li>Addy Osmani，<cite>Avoiding Skill Atrophy in the Age of AI</cite>：<a href="https://addyo.substack.com/p/avoiding-skill-atrophy-in-the-age">Substack</a> —— 第七章，与「如果 AI 不存在，你会茫然到什么程度？」这句旧问相近</li>
+  <li>原文同时给出、可核对的相关文章：<a href="https://addyo.substack.com/p/critical-thinking-during-the-age">Critical Thinking during the age of AI</a>、<a href="https://addyo.substack.com/p/the-80-problem-in-agentic-coding">The 80% Problem in Agentic Coding</a>、<a href="https://addyo.substack.com/p/code-review-in-the-age-of-ai">Code Review in the Age of AI</a>。X 接口列出了这些链接，但 plain_text 未标出它们各自对应的句子，故不在正文里强行挂接。</li>
+</ul>
+<p class="small">说明：正文据 X 长文的 article.plain_text 译出，专名、数字、条件和否定与原文一致。封面为文章自带的 3000×1200 正式封面。文内配图（Pangram 检测条）按公开转述置于文末；因压缩包只能包含 HTML 与封面，已按原意重绘为使用色板变量的 SVG，未改动 90% / 10% / 0% 的数字。第七章将「一篇旧博文里的问题」与作者较早的技能萎缩一文对照，是整理者的出处说明，不是原文点名的篇名。未收入图书馆仓库，也未上线。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

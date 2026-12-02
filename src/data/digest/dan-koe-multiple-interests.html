@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如果你兴趣很多，别再把未来两三年浪费掉 / If you have multiple interests, do not waste the next 2-3 years · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 三种成分</a></li>
+    <li><a href="#c2">二 · 第二次文艺复兴</a></li>
+    <li><a href="#c3">三 · 把兴趣做成生活方式</a></li>
+    <li><a href="#c4">四 · 把自己变成生意</a></li>
+    <li><a href="#c5">五 · 品牌是环境</a></li>
+    <li><a href="#c6">六 · 内容是视角</a></li>
+    <li><a href="#c7">七 · 系统是新产品</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：如果你兴趣很多，别再把未来两三年浪费掉 / If you have multiple interests, do not waste the next 2-3 years" width="1920" height="768">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>如果你兴趣很多，别再把未来两三年浪费掉 / If you have multiple interests, do not waste the next 2-3 years</h1>
+  <p class="sub">多种兴趣不是缺陷；错过的是把它们做成事业的那几年——用一个容器把兴趣导入有意义的工作。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-01-11 01:32（Asia/Shanghai） · 原文：<a href="https://x.com/i/status/2010042119121957316">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">社会让你以为，拥有多种兴趣是一种弱点。上学。拿一个学位。得到一份工作。在某个时刻退休。但这一串事件里有太多不对的地方。我们不再活在工业时代。专精于一项技能几乎是确定的死亡。到了这个时候，他觉得我们都已经知道，机械的生活和隔绝的学习对心理和灵魂有多危险。人们能感觉到，我们正在走过第二次文艺复兴。你的好奇心和对学习的爱，是你在今天世界里的优势，但缺了一块东西。</p>
+<p>很长一段时间，他学了又学、学了又学。他卡在教程地狱里。有人会把它叫做闪亮物件综合症，来指出你缺乏聚焦。他从「觉得自己很聪明」里拿到多巴胺，但生活并没有改变多少。老实说，他觉得自己只是在落后。大学里他试过太多不同的事。他梦想做自己的事……从某种创造性的东西里赚一份收入……但在花了 5 年「学习」之后，他面对的现实是：必须找到自己能找到的最好工作，只为了活下去。</p>
+<p>缺的那一块是一个容器。一个允许他把全部兴趣导入有意义的工作、并从中赚到体面收入的容器。若你曾经因为无法只选一件事而感到内疚，若你被要求收窄定位、而头脑却想扩展，若你想过是否有一条路不会通向你在其他所有人眼里看见的那种悲惨——这是活着最好的时代。</p>
+<p>这里是他能想到的 7 个最有说服力的想法。我们先理解为什么在今天的世界里拥有多种兴趣是一种超能力，然后他会给你把那变成毕生工作的实用步骤。我们有很多要谈，希望你愿意跟上。</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一章</strong>个体成功的三种成分与专家的死亡：自我教育、自我利益、自给自足。</li>
+<li><strong>第二章</strong>你正活在第二次文艺复兴里，请好好抓住：优势在交叉，而不只在专长。</li>
+<li><strong>第三章</strong>如何把多种兴趣变成能赚钱的生活方式：你需要注意力，并成为创造者。</li>
+<li><strong>第四至七章</strong>把自己变成一份生意：品牌是环境，内容是新奇视角，系统是新产品。</li>
+</ul></div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>个体成功的三种成分，以及专家的死亡</h2>
+<p class="lead">那个一生都花在执行几项简单操作上的人……通常会变得像一个人类生物可能变得的那样愚蠢和无知。——亚当·斯密。有趣，斯密先生，因为是你创造了那些人，而我们仍在处理反弹。</p>
+<p>专业化在工业化期间接管，因为，以一家别针工厂为例，一个工人做完每一步，一天可以做 20 枚别针。然后工人们各自只做一步，可以做 48000 枚。于是我们围绕这个模型建造了整个世界。人成了朝九晚五运转的装配线，因为坦白说，政府并不服务国家利益，他们服务自己的利益。公司并不服务员工利益，他们服务自己的。学校被设计来服务那种利益。它们唯一的目的，是创造守时而服从的工厂工人。</p>
+<p>但这不是活法。若你想拥有专门化的知识，好让自己永远无法经营一项事业——尤其是自己的事业——那就依赖学校来获得教育、依赖工作来获得工资。被骗去相信那个承诺：专业化才让一个人有价值——而系统显然并不需要「具体的你」来执行那项任务。区别就在这里。（原文 In lies the distinction，按明显笔误理解为 Herein lies。）</p>
+<p>若纯粹的专业化让人变得愚蠢和依赖，什么让一个个体变得聪明和主权？三种成分：自我教育、自我利益、自给自足。自我教育是清楚的，因为若你想达成与传统教育不同的结果，就必须自己指导自己的学习。自我利益会升起一些红旗。它听起来自私而短视，许多人未经思考就把它看成坏事；但它只是意味着「关心自己的利益」，因为另一个选项是服务构成当下社会的那些组织的利益——我们已经讨论过。换句话说，跟随你的兴趣，因为你的兴趣完全可以以一种无私的方式惠及他人——取决于你的认知和道德发展层次。哦，顺便说，沉溺于短暂的快乐（廉价多巴胺）通常不是你的利益，而是那些从你的无意识里受益的公司的利益。</p>
+<p>在安·兰德看来，真正自私的人，是一个尊重自己、养活自己的人：既不把他人牺牲给自己，也不把自己牺牲给他人。这同时拒绝掠食者和门垫。自给自足是拒绝把判断、学习和行动力外包。若自我教育是引擎，自我利益是罗盘，自给自足就是防止人生方向被另一股力量劫持的地基。它们协作，但并不完全依赖。</p>
+<p>通才从这三者里自然出现。自我利益驱动自我教育。你学习，是因为它真正服务于你的兴旺，而不是因为有人指派。自我教育使自给自足成为可能。你只能对自己理解的领域拥有主权。自给自足澄清自我利益。当你不依赖别人的解释，你才能真正知觉什么服务于你。大多数人追求多种兴趣，是为了逃避自己的工作。当兴趣成为你的工作，或你的毕生工作，其中大多数会开始被过滤掉。</p>
+<p>当我们看每一个真正钦佩的 CEO、创始人或创造者，他们都是通才。他们对外营销理解得足够多，可以指导它；对产品理解得足够多，可以建造它；对人理解得足够多，可以带领他们。但他们也需要掌舵。当环境改变，他们需要学习和适应。更重要的是，他们理解跨领域的想法会彼此补足，并创造一种看待世界的独特方式，允许他们从以太里捕获新奇想法，并把它们翻译成市场价值。当我们看今天的世界所在之处，若你理解对单个个体——而不只是对领导者——开放的机会，你会发现，作为一个天生的博学家，你拥有的选项是广泛的。这应当在你心里点燃巨大的兴奋。</p>
+<p class="one">自我教育、自我利益、自给自足：通才从这三者里自然出现；跨领域的想法彼此补足，才翻译得出市场价值。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>你正活在第二次文艺复兴里，请好好抓住</h2>
+<p class="lead">研究艺术的科学。研究科学的艺术。发展你的感官——尤其是学会如何看。意识到一切都与其他一切相连。——达·芬奇</p>
+<p>在他看来，终极护城河，或最后一道值得为之付钱的竞争优势，是一种看法。一种只有你能看见的视角，因为你人生经验的独特性创造了它。那也许正是任何其他人无法复制的最后一件事。而既然这一直如此，为什么不现在就优先它？尤其当自动化已经站在门口？但你如何优先它？如何发展它？通过追求多种兴趣，并用它们建造某种东西。</p>
+<p>你看，你曾经追求过的每一种兴趣都会留下一层残渣。每一种兴趣都会增加可以作出的连接数量。每一种兴趣都会扩展并增加你如何建模和解释现实的复杂性。你对现实的模型越复杂，你能解决的问题、能看见的机会、能创造的价值就越多。专精完全叫停了这个过程，而你的闪亮物件综合症一直在试图告诉你这一点。从出生到现在，你在培养一种别人看不见的观看方式。一种只有在你告诉 AI 该想什么时，它才能去想的观看方式。</p>
+<p>一个学过心理学和设计的人，看见的用户行为，与纯粹的设计师不同。一个学过销售和哲学的人，成交的方式，与纯粹的销售员不同。一个理解健身和商业的人，建造的健康公司，是 MBA 无法理解的。你的优势更多在交叉，而不是在专长。这正是我们在文艺复兴里看见、而现在正以更强的力量回来的那个模式。</p>
+<p>想想是什么让它成为可能……在印刷机之前，知识是稀缺的。书靠手抄。一篇文本可能要花抄写员几个月来复制。图书馆很少。识字更少。若你想学本行之外的东西，要么能进入一座修道院，要么学不到。然后古腾堡改变了一切。50 年内，2000 万本书涌进欧洲。曾经需要几代人才能传播的想法，现在几个月就移动。识字爆炸。知识的成本崩溃。历史上第一次，一个人可以现实地在单一人生里追求多个精通领域。文艺复兴就是结果。达·芬奇没有只选一件事。他绘画、雕塑、工程、研究解剖、设计战争机器，并绘制人体。米开朗琪罗是画家、雕塑家、建筑师和诗人。独特的头脑终于可以按它们本该运转的方式运转。他们本该跨越学科、综合连接，并跟随好奇心去它通向的任何地方，但我们大多数人从未意识到这一点。印刷机是一种新人出现的催化剂。一个可以学任何东西、组合一切、并创造出没有任何专家能创造的东西的人。</p>
+<p>若你喜欢这些信，他每周发出 1 到 2 封。若你想在它们发出时被通知（因为算法大概不会把它们推给你），可以在他惯用的站点加入：<a href="https://thedankoe.com/">thedankoe.com</a>。（源文本里的 Join here 没有附链接，这里按作者惯用站点补上。）</p>
+<p class="one">每一种兴趣都留下残渣、增加连接；优势在交叉，而不只在专长——这正是第二次文艺复兴的逻辑。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三章</span>如何把多种兴趣变成能赚钱的生活方式</h2>
+<p class="lead">到目前为止我们知道几件事：你有多种兴趣，却觉得不能永远学下去；你热爱基于兴趣的自我教育，却必须在职业之外挤出时间来做；你理解需要变得自给自足，却觉得自己还没有值得为之付钱的价值；你需要能快速适应，因为我们不知道工作的未来看起来像什么。问题于是变成：我们如何把这些全部组合成一种生活方式？我们如何把学习和赚钱组合成你可以当作工作来做的东西？他会尽量把这说得有逻辑。</p>
+<p>要从兴趣里赚钱，你需要其他人也对它们感兴趣。那一部分是琐碎的。若你对某件事感兴趣了，其他人也能够；你只是必须学会说服。再进一步，你需要一种让他们付给你钱的方式。在这个语境里，那通常意味着你需要卖一个产品，因为你大概找不到一份允许你表达兴趣的工作，而投资股票或房地产（到任何有效的程度）需要相当多的资本。换句话说，你需要注意力。注意力是最后的护城河之一。因为当任何人都可以写任何东西或建造任何软件，哪些会赢？那些人们知道的。你可以拥有世界上最伟大的产品，但若没有人知道它，那个能捕捉并握住注意力的人会把你甩出好几圈。</p>
+<p>作为旁白，若你一直在跟技术圈：不，他并不认为人人都会只是「建造自己的软件」。大多数人甚至不会花 20 分钟做自己的饭。他们宁愿花几块钱叫外卖。而且人们有自己想把时间花上去的事。回到要点：你需要成为创造者。现在，在你皱眉离开之前，他并不精确指成为内容创作者（好吧……这有点复杂）。他的意思是：停止为别人创造、因为你需要他们给你薪水——解决方案是为自己创造。人在本性上是创造者，却被说服：成为一台机器会通向美国梦。我们在核心上是工具建造者。我们在任何生态位里都能兴旺，因为我们为问题创造解决方案。若一头狮子被放到阿拉斯加，它不会建造庇护所和衣服。它会死去。狮子属于自己的生态位。</p>
+<p>问题是，现在每一份生意都是媒体生意。记住，你需要注意力。注意力在哪里？大多在社交媒体上，直到下一个注意力偏好平台出现——到那时你需要适应。所以是的，若你有多种兴趣，成为「内容创作者」是明智的，但把社交媒体想成一种把兴趣放到其他人面前的机制，也许更容易。它是做独立工作的拼图里的一块。而且，这覆盖了我们全部的底盘。你热爱学习？很好，把它重新框成「研究」，现在那字面上就是你的主业。他写的大多数东西，只是来自他学习自己的兴趣，并把社交媒体当成「公开做笔记」。（你已经在花时间学习，现在只是把那段时间花在公开学习上，砰，你就有了一份生意的地基。）你需要变得自给自足？好，你需要一份生意来做到这一点，而每一份生意都需要吸引顾客，你大概对付费广告、SEO 或任何其他形式的营销毫不在乎。这正是绊倒许多人的地方，因为他们只习惯作为雇员在生意里做一项专门任务。你需要能适应？太好了，你可以按自己能建造的速度，向受众建造并推出新产品。他有一个扎实的受众，若下一个产品失败，仍有人愿意投资、成为团队的一部分，或支持下一个产品。你可以建造自己的小 SaaS 公司，但若没有分发，你就要为获得资本、找到人才、把事情启动起来，付出马拉松般的额外腿功。没有其他工作或商业模式允许你以如此多的自由做恰好这件事。但你如何真正开始建造它？你如何把这一切绑在一起？</p>
+<p class="one">要从兴趣里赚钱，你需要注意力，并成为为自己创造的人；社交媒体是把兴趣放到其他人面前的机制。</p>
+</section>
+<section id="c4">
+<h2><span class="no">第四章</span>如何把自己变成一份生意</h2>
+<p class="lead">不幸的是，「创业」和「生意」已经成了脏词，让人觉得自己没有资格走那条路——以至于机会出现时，他们甚至注意不到它。若你曾经用自己的兴趣帮过某人，你就有资格开始一份生意。它们不再需要前期资本。它们并不留给不道德的精英。它们不只属于想赚很多钱的人。它们也不只属于有天赋或特别的人。</p>
+<p>现实是，创业在我们的本性里。它是现代生存。我们被接线去向一个志同道合的部落创造并分发价值。我们被接线去狩猎、探索未知、寻求新奇，并永不停滞。在心理上，这是最愉悦的活法，即便有低谷期，因为正是那些低谷允许（非人造的）高峰存在。再进一步，进入的门槛已经崩溃。你真正需要的只是一台笔记本和网络连接。多亏社交媒体，分发现在是免费的（好吧，不是免费的，而是基于技能的，这在时间上可能很贵）。任何人都可以发一条触及数百万人的想法；若他们有产品，那数百万双眼睛可以变成数百万美元——若你知道自己在做什么，而这是一个很大的「若」。大多数人只是热爱在一项并不直接影响成功的兴趣或技能上变得非常好，也许是因为他们害怕成功。工具和技术现在处理曾经需要一队人的事。你能用到 AI 和大量有用的软件。</p>
+<p>现在，有两条可以起步的路。</p>
+<ol class="steps">
+<li><strong>基于技能的路。</strong>这是最长一段时间里主导互联网的东西。你「学一项可市场化的技能」。你通过内容教那项技能。然后你卖一个与那项技能相关的产品或服务。这里的限制，就是作为专家的限制。它是一维的。你把自己放进一个盒子。你「收窄定位」，因为有人告诉你那样更有利润；而由于你追逐利润多于兴趣，你往往把自己建成第二个朝九晚五：为你不在乎的人，做你不在乎的工作。</li>
+<li><strong>基于发展的路。</strong>眼下赢的创造者，是那些无法被钉在一个定位上的人。通常，他们聚焦于 4 个永恒市场之一：健康、财富、关系、幸福。甚至是全部。严格来说，每个人的定位都是自我实现，他们只是走着无限独特的路到达那里。他们追求自己的目标（品牌）。他们教自己学到的东西（内容）。他们帮助别人更快达成那个目标（产品）。（原文 They pursue your own goals，按明显笔误译为「他们追求自己的目标」。）对有多种兴趣的人，他显然推荐这条路，因为它更深一点。第一，当你走这条路，你也在走第一条路。因为建造品牌、内容和产品，要求你在全部相关的可市场化技能上变得好；所以即便你失败，你也有值得为之付钱的东西。你在建造自己的生意，若你擅长其中某一块，也可以在别人的生意里帮那一块。第二，它把传统模型翻转过来。你不是创造一个顾客画像，好收窄并只聚焦于那一点。你把自己变成那个顾客画像。这让事情可口得多。你追求生活里的目标并发展自己 → 你已经验证了将要提供的东西的用处 → 你帮助过去的自己到达同一个目标。</li>
+</ol>
+<p>不要做 YouTube 创作者。不要做个人品牌。不要做网红。做你自己。但要在一个你的工作可以被发现、被跟随、被支持的地方。眼下以及可预见的未来，那就是在互联网上。乔丹·彼得森（或像他那样的人）不是「内容创作者」，即便表面上像是那样。他去巡演，写书，把社交媒体当作基地来杠杆，并用自己能用到的全部工具传播毕生工作。他并不担心最新的内容想法趋势。他的头脑胜过那些短视的增长策略里的任何一种。他想法的质量让他与众不同，并改变人们的生活（无论你对彼得森的看法如何）。说到这里，他想对品牌、内容和产品提供一个不同的视角。这样你就可以把这当作毕生工作的容器。</p>
+<p class="one">基于发展的路：追求自己的目标，教自己学到的，帮助过去的自己到达同一个目标——你把自己变成顾客画像。</p>
+</section>
+<section id="c5">
+<h2><span class="no">第五章</span>品牌是一种环境</h2>
+<p class="lead">停止把品牌想成头像和社交媒体简介。品牌是人们前来转变的一种环境。品牌是你邀请别人走进的那个小世界。品牌不是读者第一次访问你的主页时被说明的。品牌是跟随你 3 到 6 个月后，想法在读者头脑里的累积。你在每一个接触点上说明自己的世界观、故事和人生哲学。你的横幅、头像、简介、简介里的链接、着陆页设计、置顶内容、帖、串文、newsletter、视频，以及其他一切。</p>
+<p>换句话说，你的品牌是这样的：你的品牌是你的故事。花一天写下自己从哪里来、生活里的「低」点、你有过的经验和获得的技能，以及那些东西如何最大程度地帮助了你，会有帮助。当你在想想法、内容或产品时，应当把它们过滤过自己的故事。这并不意味着你必须一直谈自己。这意味着你必须对齐自己在说的东西，好让品牌是连贯的。困难的部分是意识到：你的故事值得被讲述，即便你觉得它无聊，或还没有反思过自己的成长。</p>
+<p>要点是：你的简介和头像并不要紧。字面上就有人简介里只有一个词、头像只是一种颜色。他的建议：列出 5 到 10 个你在网上尊敬的人；看他们的头像、简介和内容；在心里记下他们之间的模式；开始构想自己的品牌该做什么，并带上自己的一点点旋转。老实说，他不会把这件事过度复杂化，甚至不会为它担心。你一开始写内容，品牌就会成形。我们甚至可以说品牌就是内容，所以我们需要把内容做对。那篇关于内容生态系统、用来建造自己的世界的文章也许会有帮助。（源文本没有附链接，译文不另补。）</p>
+<p class="one">品牌不是头像和简介，而是人们前来转变的环境——是跟随几个月后，想法在读者头脑里的累积。</p>
+</section>
+<section id="c6">
+<h2><span class="no">第六章</span>内容是新奇的视角</h2>
+<p class="lead">互联网是一根信息消防水管。AI 只是在增加更多噪声。这意味着信任和信号比以往更重要。在他看来，内容的指引之光，应当是在一个地方策展尽可能好的想法。你的品牌是你在乎的全部想法的集合，用你自己的话，放在互联网上的一个账号下。</p>
+<p>若你有任何做播客或公开演讲的计划，注意最好的演讲者头脑里总是顶着 5 到 10 个自己最好的论证或想法。他们一遍又一遍重复这些，那就是他们建立影响的方式。若你没有那样一套 5 到 10 个想法，你就不会有本来可以有的分量。写大量内容，就是你发现那些想法的方式。一旦内容的「想法密度」随时间和努力增加，那就会创造出一个值得跟随、值得为之付钱的品牌。在品牌下策展想法的目标，应当落在这个交叉点上：<strong>表现</strong>——这些想法有「表现得好」的潜能。这是其他人会有多在乎的度量。<strong>兴奋</strong>——这些想法给你一种想写它们的兴奋感。这是你有多在乎的度量。艺术与商业。指标和表现不应当决定一切，但它们确实意味着什么。</p>
+<ol class="steps">
+<li><strong>建造一座想法博物馆。</strong>你热爱的大多数创造者的秘密，是他们保持一份无情的笔记、想法和灵感来源的策展。换句话说，他们有一个营销人所谓的「滑动档案」。你可以用 <a href="https://eden.so/">Eden</a>（若你有权限）、Apple Notes、Notion，或任何你想用的东西，但他想把这一点说得很清楚：你需要一个地方，想法一出现就记下来。这是一个关键习惯。每当你发现一个现在或不久的将来有用的想法，就写下来。你不需要内容支柱或 2 到 3 个要谈的主题。你策展的想法应当只是对你重要。仅此就意味着它们与一个特定定位的人相关：你。不过，若你愿意，可以创造一张内容地图。他不在乎你如何结构这个。它可以是一套整洁有组织的文档，也可以是一条没有结构的凌乱流水笔记。习惯比格式更要紧。你通过扫一眼一条帖的喜欢、浏览或总体互动，来衡量表现，看它是否有共鸣的潜能。若那个想法平掉了，或比他们的其他内容更差，它对你大概也不会表现得好。你通过注意到：若不写下来，会觉得自己在浪费某种有价值的东西——来衡量兴奋。</li>
+<li><strong>按想法密度策展。</strong>你如何开始填满想法博物馆？你需要 3 到 5 个想法密度高的信息来源。当他说「想法密度」，他指的是高信号的想法。如何找到高信号的东西很难解释，因为那是主观的。它取决于你的发展层次（对你有用的是什么）、受众的发展层次（对他们有用的是什么），以及你从一方翻译到另一方。最基本的一条建议，对另一个人可能是世界上最有价值的东西，对你却可能像常识。随着时间，你会通过看见哪些想法与受众共鸣、哪些不共鸣，来调校自己的信噪比。想法密度最高的信息来源：旧的或鲜为人知的书——他有 5 本书一遍又一遍重读，因为想法太好。永恒原则住在那里，未被趋势触及。被策展的博客、账号或书——像 Farnam Street 这样的博客，策展当代知识分子最好的想法。像 Navalism 这样的账号，策展 Naval 最好的想法。像《The Maxwell Daily Reader》这样的书，一年里每天一篇 Maxwell 最好的想法。这些为你做了大量重活，允许你挑选最好中的最好。重量级的社交账号——他有一份大约 5 个总是发出色想法的社交账号名单。若他没有东西可写，就会翻他们的主页，找到某个自己有看法的东西，并写它。找到这些来源需要几个月的发现。但维持一座密度很高的想法博物馆的结果，是你创造出想法密度高的内容。你的想法博物馆成为你正在试图创造的那个头脑的表征。那就是终极目标。拥有一座内容图书馆，好到人们忍不住打开你的邮件、打开帖的通知、把你的想法分享给朋友，并经常想它们。你成为那些人们甚至不会想到去问 AI、也永远不会有机遇到的想法的策展人。那就是你如何对算法减少依赖，好获得成功。</li>
+<li><strong>用 1000 种不同的方式写 1 个想法。</strong>成为好的写作者或演讲者，不只关乎想法，也关乎想法如何被表达。想法做了大量重活，但结构才让它引人、独特、有分量。让他说明是什么意思。看这种帖的结构：「我在快乐的人身上注意到一个模式：他们痴迷于维持自己的心智清晰。」这里的想法是：快乐的人维持自己的心智清晰。结构被格式成两部分：一个以观察形式出现的钩子，以及那个观察是什么的交付。它看起来简单，但一个想法在结构上的差别，可以造成全部差别。现在，若他用同一种想法，但用「清单」结构：「快乐的人是头脑清晰的人：——他们为休息留出时间；——他们聚焦于一个单一目标；——他们无情地消除分心。换句话说，快乐的人痴迷于维持自己的心智清晰。」同一个想法。不同的结构。不同的分量。若你愿意，可以用自己遇到的每一种帖结构，练习写同一个想法。练习的方式是这样的：第一，把 3 个想法拆成它们的结构。从想法博物馆里选 3 条与你共鸣的帖。然后试着拆解想法的每一部分，并写下它为什么奏效。若你没有内容心理学的经验，没关系。你在练习时学会它。这是动用 AI 来帮忙的完美时机。对每一条帖试这条提示词：「对这条社交帖做一次全面分析。整体想法、句子如何被结构，以及用词选择。分析人们为什么与它互动、它为什么如此奏效、用了哪些心理战术，以及我如何可以一步步用自己的想法复制这种风格。」然后把帖粘在提示词下面。他建议为此使用 Claude，而不是 ChatGPT 或 Gemini。继续对旅途中任何你想纳入自己写作风格的想法做这件事。你也可以把这用于视频，而不只是帖。第二，用不同的结构重写 3 个想法。回到想法博物馆，选一个你在第一步没有用过的想法。然后试着用你刚拆解的 3 种帖结构重写那个想法。这就是你如何发展范围。这就是你如何停止盯着空白屏幕。这就是你如何把一个想法变成一周分量的内容。我们为什么做这些？好，你现在拥有创造脱颖而出的内容、并想出好想法的全部秘密。认真的，那些就是秘密。从它们里出来的任何结果，都是练习的问题。</li>
+</ol>
+<p class="one">内容的指引之光是策展高密度的想法；一座想法博物馆，加上用许多结构写同一个想法，就是秘密。</p>
+</section>
+<section id="c7">
+<h2><span class="no">第七章</span>系统是新产品</h2>
+<p class="lead">好了，这封信越来越长，他会加快速度。而且他有一整份关于创造第一个产品的指南（源文本写 here，但没有附链接，译文不另补）……所以不想重复。在这个时间点，我们处在一套系统经济里。人们不想要一个对他们问题的解决方案。他们想要你对他们问题的解决方案。</p>
+<p>外面有大量写作产品，那么，以他的 2 Hour Writer 产品为例，有什么不同？甚至是他正在建造的软件 Eden——按那些「绝对建造过成功产品」的 YouTube 评论里的超级聪明人的说法，它「很容易被 Google Drive 或 Dropbox 取代」？它们是他通过为自己拿到结果而创造的系统。2HW 并不教一堆帮不上你达成那个共享愿景——过一种创造而有意义的生活——的学术写作废话。</p>
+<p>他有几个问题：他难以拥有一个无尽的内容想法来源。他不想把大量时间浪费在为所有不同平台创造内容上。于是，他开始实验自己的系统。他对这个系统的目标是清晰的：在每天不到 2 小时里写出自己需要的全部内容。这样受众增长就被处理了，他可以聚焦于建造更好的产品，并享受生活。他开始测试能拥有更多内容想法的解决方案。他创造了滑动档案、生成想法的步骤，以及若仍然想不出任何东西时的模板。他精确画出每周打算尝试写的东西：每天 3 条帖，每周 1 条串文，每周 1 封 newsletter。在那个过程中，他意识到可以把写作交叉发布到全部社交平台（这是公开的，你可以看到）。他也意识到串文可以变成轮播图，newsletter 可以变成 YouTube 视频。若系统不流动，他下周就会试新的东西。从那里，他意识到可以把 newsletter 复制粘贴到博客，把 YouTube 视频嵌进那篇博客，在那篇博客里推广产品，并把那篇博客变成更多内容想法。然后，他可以每天在内容下面链接那篇博客。这带来了更多 newsletter 订阅者、YouTube 订阅者和产品销售。他意识到，若自己做的一切都以 newsletter 为中心，那就是他为增长受众和推广产品所需担心的全部。那就是你如何在一个复制粘贴产品的世界里脱颖而出。是的，这需要时间和经验。但最终的结果如此值得。</p>
+<p>这封信就到这里。感谢阅读。</p>
+<p>— Dan</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/i/status/2010042119121957316">If you have multiple interests, do not waste the next 2-3 years</a>，2026-01-11 01:32（Asia/Shanghai）。文中的亚当·斯密、达·芬奇、安·兰德，以及品牌、内容、系统三件套，均出自该篇正文。</p>
+<p class="one">系统经济里，人们要的不是「一个」解决方案，而是你的解决方案——那来自你为自己拿到结果而建造的系统。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>三种成分</td><td>自我教育（引擎）、自我利益（罗盘）、自给自足（地基）；通才从这三者里自然出现。</td></tr>
+<tr><td>基于发展的路</td><td>追求自己的目标（品牌），教自己学到的（内容），帮助过去的自己到达同一个目标（产品）。</td></tr>
+<tr><td>品牌是环境</td><td>不是头像和简介，而是人们前来转变的小世界；是跟随几个月后想法在读者头脑里的累积。</td></tr>
+<tr><td>想法博物馆</td><td>无情策展的笔记、想法和灵感来源；用高密度来源填满它，再用多种结构写同一个想法。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-01-11 01:32，Asia/Shanghai）：<a href="https://x.com/i/status/2010042119121957316">https://x.com/i/status/2010042119121957316</a> —— 全文</li>
+<li>文中的亚当·斯密、达·芬奇、安·兰德，以及品牌、内容、系统三件套，均出自该篇正文。</li>
+<li>加入通讯：<a href="https://thedankoe.com/">https://thedankoe.com/</a>（源文本 Join here 未附链接，按作者惯用站点补上）</li>
+<li>Eden：<a href="https://eden.so/">https://eden.so/</a></li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。原文 In lies the distinction、They pursue your own goals 按明显笔误译出。文中提到的内容生态系统文章、以及「创造第一个产品」的指南，纯文本没有附链接，译文不另补。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拯救了我大脑（也拯救了我未来）的写作习惯 / The writing habit that saved my brain (and my future) · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 旧杠杆与新杠杆</a></li>
+    <li><a href="#c2">二 · 写作如何改变头脑</a></li>
+    <li><a href="#c3">三 · 生成让人忍不住要读的想法的系统</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：拯救了我大脑（也拯救了我未来）的写作习惯 / The writing habit that saved my brain (and my future)" width="1920" height="768">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>拯救了我大脑（也拯救了我未来）的写作习惯 / The writing habit that saved my brain (and my future)</h1>
+  <p class="sub">写作同时训练思考、学习和分发，是最容易获得的数字杠杆；作者把它收成一套每周一个主题的系统。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-07-16 05:58（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2077513202527773093">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">如果你不知道该学什么，就开始写作。即使你并不想成为一个「写作者」。</p>
+<p>写作教你如何思考，如何快速学会任何技能，以及如何吸引一群支持你作品的受众——若你想建立自己的生意，或只是做任何独立的、有创造性或有意义的工作，这都绝对需要。在 AI 时代，思考、学习和分发（把你的价值放到别人眼前，好真正有机会得到报酬）是不会过时的技能。写作让你同时练习这三者，并作为副产品建立起数字杠杆。</p>
+<p>作者从未想过自己会成为写作者。他看起来也不像：一个爱上深刻想法的、又大又笨的肌肉脑袋。无论从哪项指标看，写作作为一项简单的早晨习惯，彻底改变了他头脑和人生的方向。它帮他把想法说清楚，让头脑平静，在传统就业市场之外找到机会，并且是驱动他的工作和生意成功的那一件事。</p>
+<p>这封信要展示他捕捉想法、写出值得一读的内容的系统，也要说明这条路为何比以往任何时候都更可行——以及它将如何改变你的大脑与现实互动的方式。是的，有那么深。开始吧。</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一章</strong>对比旧杠杆与新杠杆：写作是最容易获得的数字杠杆，也能解锁其他杠杆。</li>
+<li><strong>第二章</strong>写作如何改写头脑：强制线性、模式识别、表达，以及学得更快。</li>
+<li><strong>第三章</strong>他实际使用的系统：每周一个主题、一个看板、大纲、写作、再用途。</li>
+</ul></div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>旧杠杆与新杠杆：现代成功的秘密</h2>
+<p class="lead">丹尼尔·普里斯特利（Daniel Priestley）说过：最大的杠杆不再是资本。最大的杠杆是企业——运转一家出色生意的能力。而其中最大的杠杆，是个人品牌，是拥有一大群受众。一旦有人在注意你，你就有了这种巨大的杠杆。</p>
+<p>创造财富的规则已经从根本上改变。工业时代驱动收入的资产（地产、工厂、机器、实物商品），正在被数字资产（受众、个人品牌、知识产权、内容、数据、软件）替换。这些东西建造起来极其便宜，更可扩展，更难征税，并且在你睡觉时复利。在今天的世界里，为自己建造杠杆的唯一要求，是一个好想法，以及把它发到互联网上的信心。</p>
+<p>问题和机会在于：大多数人仍被工业时代的价值观条件化。他们不知为何仍相信「上学 → 工作 → 退休」是最确定、最安全的，而这距离真相不能更远。建造杠杆、因而为未来创造财富，也是一样。</p>
+<p><strong>旧杠杆</strong>来自物理的、可触摸的资产：房子、工厂、劳力士、一队卡车、一仓库存货、黄金。你买下它们，然后让它们升值或产生收入。旧杠杆是线性的、本地的。一座工厂每天只能生产那么多单位，一栋房子一次只能租给一个租客。不要误会，杠杆就是杠杆，旧杠杆仍是好事。然而，若工资崩溃——今天比昨天更可能，因为 AI 能迅速做到这一点，从而导致政府扩大社会安全网——实物资产会是政府首先找到、征税和没收的东西。政府远不太可能没收一份认识你的人的邮件列表、一座内容图书馆，或一本畅销书。</p>
+<p><strong>新杠杆</strong>来自无形的数字资产：受众、个人品牌、知识产权、数据、系统、软件。这些是新富人群的杠杆：媒介、数据和代码。内容可以写一次，被数百万人看见；软件可以造一次，服务数百万用户。对大多数人，写作是最容易获得、也最实际的杠杆形式。你可以去学编程，但若你无法吸引人去在乎你造出的产品，就没有人会用或付钱。写作是解锁其他杠杆的那种杠杆。</p>
+<p>你不会在资产负债表上看到数字资产，但它们代表了标普 500 指数 90% 的价值。Kim Kardashian、Taylor Swift、Ryan Reynolds、Mr. Beast、Elon Musk——都拥有巨大的受众和个人品牌。但你大概并不想靠近他们那种名气，而这是好事，因为你不需要数百万粉丝才能让这件事成立。用 6 到 12 个月聚焦的努力，你就可以发现自己过上与现在截然不同的生活。作者本人大约在 5000 个粉丝时替换了自己的收入（大约六个月），因为他是当真对待的。他的朋友 Randy 是健身教练，大约 10000 个粉丝时一个月赚 10 万美元，因为他投资于教育，研究营销和销售，并像命悬于此一样去落实。重点是：人们大幅高估了自己需要多少才能赢，因为时间线上看到的全是脱离现实的名人。</p>
+<p>这也是他们在 bootcamp 里教如何找到想谈论的事、创造「个人垄断」，并写出高影响力内容的原因。若想参加下一次直播课，当时仍来得及从<a href="https://eden.so/bootcamp">这里加入</a>。但写作的好处远不止这些。</p>
+<p class="one">写作是最容易获得的数字杠杆，也能解锁受众、产品和软件；你并不需要百万粉丝才能开始。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>写作如何彻底改变你的头脑与生活</h2>
+<p class="lead">E.M. 福斯特问过：我要怎样才知道自己在想什么，除非看见自己说出了什么？写作很难解释，但这个行为比把笔放到纸上更深。它把你的头脑转移到以更有意义的方式看世界。对话成为灵感来源；你的念头里装满你正在摔跤着去理解的想法；你在生活里注意到更多细节，而不是活在压力的表层。</p>
+<p>在作者看来，写作有四个关键好处。</p>
+<ol class="steps">
+<li><strong>写作重接线你如何思考。</strong>核心机制是强制线性：你在脑子里可以觉得自己理解了某件事，但写作迫使你把它坍缩成一条单一的流。不写作的思考，像走在一座能看见每个方向的森林里；写作本身则像在令人迷失的混乱中开车走一条路。你必须决定去哪、转哪些弯、要不要走风景更好的路，以及迷路了如何导航回来。换句话说，写作是思考的装置，是头脑被建造起来的那座健身房。你也许觉得自己理解脑子里的感受、反驳、记忆或半成形的类比，甚至自己的价值和信念；但除非把它们写出来，作者几乎可以保证，你并不理解。</li>
+<li><strong>写作提高模式识别。</strong>第一层：定期写作，你就为自己的思考建立了一份外部记录，能迅速参照过去写过的东西，把当下的念头说得更清楚。第二层类似「摄影师的眼睛」：认真练习几年后，你会在日常生活里看见取景和构图，世界不再看起来一样，它多了一层深度。写作时，你会在一场论证里注意到结构，在一个平凡时刻里注意到隐喻，或在普通一天里注意到叙事弧。写作训练一种会渗进一切的特定注意力。第三层是：你会注意到平时不会有的想法。当他计划好本周的 newsletter，或只是知道今天需要写一条推文，头脑会自然帮他注意到有助于达成那些目标的想法。这就是「心理控制论」（psycho-cybernetics）的概念：头脑像一枚朝向目标的热追踪导弹，会帮你注意到达成目标所需的工具。问题是，人们其实没有自己在乎的、有意识的目标，他们有的是被指派的无意识目标；既然路已经被规划好，他们除了去上学和上班不必做太多，于是错过了生活的这一层。</li>
+<li><strong>写作帮你把话说清楚。</strong>大多数人走来走去，相信自己理解其实并不理解的东西。不是因为他们笨，而是因为他们从未被迫把念头外化并看着它。写作不仅是改善沟通的工具——因而改善生活的大多数其他领域——也是暴露你到底知不知道自己在说什么的工具。那正是大多数人害怕的。他们不想感受做有意义的事带来的挣扎。他们希望容易，希望所有想法立刻来到脑子里。他们把写作看成人人都会的事，因而不珍惜它像其他任何事一样是一项技能，需要力气才能改进。</li>
+<li><strong>写作帮你学得更快。</strong>未来属于学得最快的人。不幸的是，大多数人高中毕业后就停止学习，而这看得出来。你必须学习才能达成一个目标；若想达成社会在你出生时种进脑子里的那三个以外的任何目标，就必须自我教育；若想增强这个过程，就必须写作。写作既是教，也是理解。学习科学里有「门徒效应」（protégé effect）：教材料的学生，比仅仅学习的学生保留得更好。搞清楚如何向别人解释某件事所需的认知负荷，会迫使更深的处理、更好的组织，并识别知识缺口。作者在网上写作的头 6 个月里学到的，比在学校里任何时候都多。他是在夸张，意思是：他学到了更多自己在乎的东西。他能感到头脑在改变形状，并且更接近自己成长时钦佩的那些思想者。更年轻的自己曾以为脑子太笨，说不出有智力的话。原来，他只是没有练习。最后，写作要求你理解：你读了某样东西，觉得自己懂了，试着写它，却发现写不出来。大多数人以为那是因为自己「不够格」写这个主题，这是胡说。你可以像地球上任何其他人一样写一个想法。你只是出于把想法放到别人眼前的恐惧，给自己造了看不见的守门人。但现在你精确地知道理解断在哪里。那时你回去学习、做研究，然后继续写。</li>
+</ol>
+<p class="one">写作是思考的装置：它迫使你把混乱赶上一辆单向的车，并暴露你到底懂不懂自己在说的话。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三章</span>我用来生成让人忍不住要读的想法的写作系统</h2>
+<p class="lead">作者从来不是最有条理的人。他试过第二大脑应用，试过把一切放进 AI，却总发现自己回到在一份长期笔记里随手记下想法。当然，想法会经常丢失，但他不把这当成问题：若你需要记住它，它就不重要；若它重要，你会记住它。</p>
+<p>他发现，真正获得牵引力、不会消失在无人在乎的黑洞里的好写作（或内容），可以归结为几件事：你需要本周的一个主题；一个能迅速记下想法的地方；一种捕捉灵感的方法（社交帖、YouTube 视频、Substack 文章等）；理解如何包装钩子或标题，让人真正想读；以及在真正写作或创造时，有效地从想法、灵感和研究里抽取。</p>
+<h3>3.1 如何挑选写什么</h3>
+<p>他不在乎缩进窄定位。你不是一头被放到不同定位或环境就会死的动物，像一头在阿拉斯加的狮子。你是一个会学习、建造和适应、从而能在任何定位里兴旺的人。挑选主题时，他按两个原则运转：第一，它是不是他觉得重要或值得分享的？仅仅把一个想法滤过自己的视角、不过度想到死，它就会变得独特。他有特定的身份，再怎么努力大概也说不到四十多岁的足球妈妈那里去。只谈论自己觉得值得分享的事，就会吸引他能影响最多的人。第二，它是否被包装或框定成能抓住注意力的样子？因为作为写作者，你做的就是抓住注意力，否则文字不会被读到。在今天的世界，办法是研究社交媒体上什么在奏效，再把结构和原则应用到钩子、标题等上面。这就是社交媒体增长的全部。</p>
+<p>许多人想觉得自己是超级有创意的写作者，想「超级真实，兄弟」，于是不把想法包装成市场真正想要的样子，作品便永远得不到牵引力。换句话说，他们永远得不到报酬，因为这对他们来说恶心，于是继续为别人的梦想工作，好让老板拿到钱。他们那么想影响人，却拒绝做那一件能让这件事发生的事。他们把它看成牺牲身份的一部分，而不是获得一项提高自己用处的技能。</p>
+<p>最简单的做法是：写之前，先研究社交媒体上什么在奏效，因为那向你展示市场已经在注意什么。你可以只靠滚动社交媒体并保存表现好的帖，也可以用研究工具把所有表现最好的帖拉到一个地方。举例来说，这封信的标题是「The writing system that saved my brain (and my future)」。他先前在 Eden 的 Discover 信息流里看到并保存过一条帖，叫做「The Notebook System That Saved My Brain」。也就是说，他看见人们已经在用信号表明想要什么，再拿自己想写的主题，把两者并在一起。这时你可以使用像 Eden 这样的研究 / 灵感库工具，或自己滚动社交媒体，试图找到表现好的帖。</p>
+<h3>3.2 为整整一周只做一个项目</h3>
+<p>他每周在 Substack 发一封 newsletter。那篇长文会发到 X Article，变成一份软性的 YouTube 脚本，视频再上传到所有播客平台。他试过一周两次，但头脑在有时间围绕一个主题思考和收集灵感时运转得更好。他的整周都围绕这个主题转：读书时，适合这个主题的想法会跳出来；听 YouTube 时也一样；念头会为这个主题而来。那些想法成为正在写的主题的研究，newsletter 再成为各平台社交帖的来源。换句话说，他一周写一篇，它成为所有平台的内容。这大幅改善了他的思考，因为它不再一直是散的。</p>
+<p>你实际要做的是：每周创造一个保存想法的地方。他在 Eden 里建一个看板（他常提到它，因为这是唯一能在一个地方做完这些事的应用），在那里记下想法，粘贴社交链接，加入文章和视频，甚至把书作为 PDF 上传，好让 AI 把想法抽出来，而不必手工去找，也不必担心高亮。他写这封信时，就在那个看板里。想法和灵感都在一个地方，写作时把它开着就很容易，或者开一个对话，连上一条帖、一份 PDF 或一个链接，把想法抽出来。若离开电脑时要发想法，就在手机上保存到看板，比如刚看的 YouTube 视频，再与它对话，取出想要的想法。</p>
+<p>补充：他确实有多个看板，分别叫「最爱的想法」「已验证的想法」和「个人想法」。喜爱的帖进最爱，已经传播开的帖进已验证，个人笔记或念头进个人想法。把这些混合在一起，就会做成一篇好的写作（是的，你喜爱的写作者也会研究，像命悬于此一样保存灵感，再把它们捣在一起写成作品）。他可以与其中任何一个对话，获取标题变体、角度或帖子点子，再放进排期器。</p>
+<h3>3.3 大纲、写作、再用途</h3>
+<p>他不打算进入实际的写作过程，那需要整整一个 bootcamp 才能讲完。不过，有人拆过他最好的 newsletter，并把它做成一条提示词，帮你以吸引人的方式列出自己的大纲。它会先问你想写什么，再帮你收集可以放进大纲的想法。那条提示词在<a href="https://app.eden.so/w/dan-s-workspace/prompts/3a15e1ef-3026-4f55-94ed-8f134448de6f">这里</a>。</p>
+<div class="box do"><div class="lab">整套系统，收成你可以做的事</div>
+<ol class="steps">
+<li><strong>建一个看板或地方，保存帖子、想法和视频</strong>（这是写作的研究部分）。</li>
+<li><strong>建一份大纲文档，开始组织想法。</strong></li>
+<li><strong>写作时把这些都开在旁边。</strong></li>
+<li><strong>把它作为 Substack 和 X Article 发出去。</strong></li>
+<li><strong>每周留出 1 天里的 1 小时，把它录成 YouTube 视频。</strong>视频再发到所有播客平台。</li>
+<li><strong>用这篇文章在一周里生成帖子点子，并在其他内容下几次推广自己的 Substack，让它增长。</strong></li>
+</ol></div>
+<p>走路、阅读，以及每天大约 60 分钟写作，构成一些最能面向未来的技能的基础：学习、思考，以及（独立地）赚钱。他就写到这里，并乐意在未来的文章里再展开。— Dan</p>
+<p>若希望这些信直接寄到你那里，以免算法不展示给你，可从<a href="https://letters.thedankoe.com">这里加入名单</a>。另有一篇可以接着读的文章在<a href="https://letters.thedankoe.com/p/the-most-profitable-skill-of-the?r=of0ip&utm_campaign=post&utm_medium=web">这里</a>。</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2077513202527773093">The writing habit that saved my brain (and my future)</a>，2026-07-16 05:58（Asia/Shanghai）。</p>
+<p class="one">一周只做一个主题，把研究放在一个地方；写作既训练思考，也长成所有平台的内容。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>新杠杆</td><td>受众、个人品牌、知识产权、内容、数据、软件等数字资产，可扩展、在睡眠时复利，也更难被征税或没收。</td></tr>
+<tr><td>强制线性</td><td>写作迫使你把脑子里看起来「已经懂了」的东西，坍缩成一条必须做选择的单一的流。</td></tr>
+<tr><td>门徒效应</td><td>学习科学里的发现：教材料的学生比仅仅学习的学生保留得更好。</td></tr>
+<tr><td>个人垄断</td><td>bootcamp 里提到的概念：找到你要谈论的事，并因此变得难以替换。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-07-16 05:58，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2077513202527773093">https://x.com/thedankoe/status/2077513202527773093</a> —— 全文</li>
+<li>文中的 Daniel Priestley、E.M. 福斯特，以及「心理控制论」、门徒效应，均出自该篇正文。</li>
+<li>大纲提示词：<a href="https://app.eden.so/w/dan-s-workspace/prompts/3a15e1ef-3026-4f55-94ed-8f134448de6f">https://app.eden.so/w/dan-s-workspace/prompts/3a15e1ef-3026-4f55-94ed-8f134448de6f</a>；Bootcamp：<a href="https://eden.so/bootcamp">https://eden.so/bootcamp</a>；写作站点：<a href="https://letters.thedankoe.com">https://letters.thedankoe.com</a>；文末推荐的另一篇：<a href="https://letters.thedankoe.com/p/the-most-profitable-skill-of-the?r=of0ip&utm_campaign=post&utm_medium=web">https://letters.thedankoe.com/p/the-most-profitable-skill-of-the?r=of0ip&utm_campaign=post&utm_medium=web</a></li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。作者在文中举例时，把这封信的标题写成 “The writing system...”，与 X 上的官方标题 “The writing habit...” 略有不同，译文按官方标题，并在第三章保留他描述包装方式时的那句原题。5000 粉丝、Randy 一个月 10 万美元等数字与原文一致。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

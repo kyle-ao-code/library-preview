@@ -218,6 +218,29 @@ export function scopeEssayCss(css: string): string {
   return out;
 }
 
+const TOC_OPEN = '<nav class="toc" id="toc">';
+
+// 左右栏是文章自己的 .wrap { display:grid; grid-template-columns:260px minmax(0,780px) }。
+// 有的稿子目录和正文都在，只是漏了包住它们的 <div class="wrap">。入库嵌页时补上这层，里面的字不动。
+export function ensureEssayWrap(body: string): string {
+  const tocAt = body.indexOf(TOC_OPEN);
+  if (tocAt < 0 || wrapIsOpenBefore(body, tocAt)) return body;
+  const mainClose = body.indexOf('</main>', tocAt);
+  if (mainClose < 0) throw new Error('文摘有目录但找不到正文 </main>，无法补上左右栏包装');
+  const mainEnd = mainClose + '</main>'.length;
+  return `${body.slice(0, tocAt)}<div class="wrap">\n${body.slice(tocAt, mainEnd)}\n</div>${body.slice(mainEnd)}`;
+}
+
+function wrapIsOpenBefore(body: string, tocAt: number): boolean {
+  const tokens = body.slice(0, tocAt).match(/<\/?div\b[^>]*>/gi) || [];
+  const stack: boolean[] = [];
+  for (const tag of tokens) {
+    if (tag.startsWith('</')) { stack.pop(); continue; }
+    stack.push(/\bclass\s*=\s*["'][^"']*\bwrap\b/.test(tag));
+  }
+  return stack.some(Boolean);
+}
+
 export function embedDigestArticle(html: string): { css: string; body: string; script: string } {
   const head = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i);
   if (!head) throw new Error('文摘 html 缺少 <head>');
@@ -237,8 +260,9 @@ export function embedDigestArticle(html: string): { css: string; body: string; s
   const themeBtn = body.match(/<button class="theme" id="theme">[\s\S]*?<\/button>/);
   if (!themeBtn) throw new Error('文摘缺少切换深浅色按钮');
   body = body.replace(themeBtn[0], '');
-  if (!body.includes('<nav class="toc" id="toc">')) throw new Error('文摘缺少目录，无法安放切换按钮');
-  body = body.replace('<nav class="toc" id="toc">', `<nav class="toc" id="toc">${themeBtn[0]}`);
+  if (!body.includes(TOC_OPEN)) throw new Error('文摘缺少目录，无法安放切换按钮');
+  body = body.replace(TOC_OPEN, `${TOC_OPEN}${themeBtn[0]}`);
+  body = ensureEssayWrap(body);
   const script = scripts.join('\n;\n');
   if (body.includes('<script') || script.includes('</script') || script.includes('<script')) {
     throw new Error('文摘 html 的脚本无法原样嵌入');

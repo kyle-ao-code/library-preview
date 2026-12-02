@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 世纪最赚钱的技能（不是 AI） / The most profitable skill of the 21st century (not AI) · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 人性的解剖</a></li>
+    <li><a href="#c2">二 · 五条心理杠杆</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：21 世纪最赚钱的技能（不是 AI） / The most profitable skill of the 21st century (not AI)" width="2400" height="960">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>21 世纪最赚钱的技能（不是 AI） / The most profitable skill of the 21st century (not AI)</h1>
+  <p class="sub">永远不会过时的元技能是人性：理解头脑如何注意、如何行动，其他技能才会增值。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-07-04 22:48（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2073418764058825045">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">现在没有人知道该学哪一项技能。AI？编程？营销？别人都在「vibe coding」那些永远得不到牵引力的应用，我去上学是不是浪费时间？要开 YouTube 频道吗？还是 Substack？该不该去找工作？还是该做自己的事？</p>
+<p>机会比以往任何时候都多，而这种机会也比以往任何时候都更能把人冻住。选项那么多，你却觉得：一旦开始学一件事，它在接下来的 1 到 2 年里就会变得无关。</p>
+<p>然而，有一项技能永远不会过时。一项元技能：一旦学会，就会增强你此后学到的任何其他技能。那是什么技能？人性。因为若你理解人类头脑如何工作——什么让它运转，什么让它注意，什么让它采取行动——你就能让任何生意成功，分发你造出的软件并有效营销任何其他产品，走进新的机会，交朋友并影响人，并以优雅穿过生活，因为你不再是头脑的奴隶，而是它的主人。</p>
+<p>离开一份工作，你还能怎样成功？付钱给你独立工作的是人；拥有你想要的资源和机会的是人。即便你的目标是找到工作，若你不理解这一点，又如何得到梦想中的那一份？但你究竟怎样「学习」像人性这样无形的东西？这封信希望提供的，就是你今天就能应用的步骤和原则，好让你在所有争着尽快成功、以为 AI 会以某种方式补上他们经验不足的人中间，拥有竞争优势。</p>
+<p>一处提醒：若你想通过在社交媒体上写作来建立受众（从而吸引支持你独立工作的人），当时的 bootcamp 在 5 天后开始，可在此之前从<a href="https://eden.so/bootcamp">这里报名</a>。</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一章</strong>拆开人性的解剖：生存张力、身份张力、进展张力。</li>
+<li><strong>第二章</strong>五条心理杠杆：先制造张力，再给出解决方案，并在写作和说话时练习。</li>
+</ul>
+<p class="small" style="margin-bottom:0">「利用人性」在文中被作者说成「学习如何说服」；是否不道德，取决于使用工具的人。</p></div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>人性的解剖（以及如何运用它）</h2>
+<p class="lead">头脑是一台故事引擎。那是人类忍不住要注意的东西。</p>
+<p>机器人适合做效用。没有人会在乎车管所被完全自动化并变得高效——谁会盼着排几个小时的队，只为驾驶证换一张新照片？快餐或坐 Uber 也一样：没有人喜欢收银员把单点错，也没有人喜欢坐在脏后座里，被一个不认识的人只因为想要小费而问候今天过得怎样。让机器人去解决效用，好让人类抽象到意义、目的和叙事。人类热爱利害：当他们的队伍在最后一节就要输掉，胸口会发紧。人类热爱新奇：我们穿越世界，去一家五星餐厅吃饭。掌握人性，就是掌握故事。</p>
+<p>他不会教你如何写小说。相反，他要教价值创造的原则。若你理解这些，你会写得更好、说得更好、做出更好的产品、吸引更多客户、交到更多朋友，并理解如何为他人创造价值，从而提高你自己的价值。这些听起来可能不像你那些用 ChatGPT 生成、却什么也没做的「如何致富」要点摘要那么「超实用」；但若你让即将学到的东西在脑子里腌上几个月，并试着在日常生活里把它们认出来，你看世界的方式就会改变。本质上，他是在一次把营销、销售和如何影响人教给你。</p>
+<p>头脑有三个压力点。按其中任何一个，注意力几乎就是不由自主的（若你正在对一个易受那种特定张力影响的人说话）。若三个都按，你对一个人的抓握，是单靠逻辑打不破的。若你把「三种张力」钉进脑子，并在每次写作、说话或与人互动时都记得它们，你会惊讶有多少机会朝你走来。</p>
+<ol class="steps">
+<li><strong>生存张力。</strong>头脑是故事引擎，也是一套生存策略。我们处于持续的、下意识的威胁侦测模式，因为我们仍有狩猎采集祖先的同一套线路。我们不想死，所以渴望安全和问题的解决方案（若你能让人觉察到一个问题，再提供解决方案，那就是销售的核心）。但这里的「安全」不只适用于物理上的生死。它活在一条谱上。哪怕最小的问题，若我们让它占据头脑，也可以像世界末日。那些问题可以是财务的、社交的，甚至只是一个可能让你领先（或有更好生存机会）却被错过的机会。几个例子：你 30 岁醒来，发现自己一直在自动驾驶上生活，你是谁和你想成为谁之间的缝隙大到改变都显得不可能；你花十年建造别人的梦想，却发现他们根本不在乎你；有比你更笨的人赚你十倍的钱，因为他们不考虑风险。你大概已经听出，这些听起来像他的一些社交帖，而且表现很好，因为它们击中了那个让人停下来、思考、并渴望一个可能方案的心理杠杆。</li>
+<li><strong>身份张力。</strong>生存比身体生存深得多。动物只试图复制基因里的信息，人类则试图复制意识里的信息。这就是为什么当你支持的队伍就要输掉时你会觉得受威胁，为什么有人拿这个取笑你时你可能会打架。这也是为什么你选择「反 AI」或「挺 AI」，一整天争到尽头，反复说「AI 在腐烂你的大脑」，而不是选择这两种新宗教都不要，把你的理论对照现实，并寻求真理而不是炒作。用绝对来思考，是让自己变成别人心理傀儡的方式。人类渴望部落、地位和归属，因为若没有这些，生存机会会低得多。你无意识地采纳文化和父母的价值与信念，因为若不然，所有人都会觉得你是个没上学、没工作、没在 65 岁退休的失败者。这当然正在改变，但几十年来它一直被当成「安全而聪明」的路。下一节会学习如何对准这种张力。</li>
+<li><strong>进展张力。</strong>到这里，有些人已经能看见模式：马斯洛的需求层次，自我发展的阶段，以及一般的发展心理学。我们的需要、价值和欲望会随时间演化。首先，人们需要安全和舒适；其次，他们需要归属和地位；第三，他们渴望更深的意义、目的和体验。你任何时候都可能渴望其中任何一种，但若你不在安全的环境里，或一直处于压力中，头脑就会变窄，无法思考到你现有问题以外的东西。一旦那种需要大体被解决，或被更多地按住，你开始渴望更高一层的地位、归属，最终是进展：清晰、方向、目的和转变。写深刻想法和洞见的创作者要明白：90% 的人还没有为那些想法做好准备。你必须先通过内容或产品，把他们带上梯子，先解决更低一层的问题。</li>
+</ol>
+<p class="one">生存、身份、进展，是头脑的三个压力点；先制造张力，注意力才会几乎不由自主地到来。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>如何拉动心理杠杆，得到你想要的</h2>
+<p class="lead">现代信息环境正在破坏我们思考的能力，而大多数人甚至没有注意到。长文也许是仅存的、真正发展你理解现实之能力的内容形式之一。</p>
+<p>你可以读完所有关于说服的书，研究心理学和行为教科书，以为自己很懂人类为何这样想、这样做；但若你没有把那些知识对照过现实，你就不知道自己在说什么。你需要反馈：把东西放到世界上，看人们如何回应。你需要写，需要说，需要创造一个产品并卖掉它。你需要「提供价值」，像他们说的那样。创业等于自我改进，因为市场和现实会成为你严厉的导师。</p>
+<p>眼下请理解：「拉动心理杠杆」和「利用人性」，只是「学习如何说服」的精致说法。它是否不道德，取决于使用工具的人。一个处在较低心智层次、看不见个人生存以外的人，将不可避免地以不道德的方式使用说服。他们唯一的优先是钱，而不是意义，因为他们在财务上并不感到安全，会试图操纵和算计，以一种并不来自价值交换和互惠的方式获取金钱。因此，先知道你站在哪里。</p>
+<p>有五条心理杠杆，会拉动三种张力中的一种或多种。你先制造张力（让人在你写作、说话、发帖或销售时注意），再提供一个解决方案（最好以正向的方式改变行为）。</p>
+<ol class="steps">
+<li><strong>命名威胁（生存张力）。</strong>在任何人在乎一个解决方案（你的视频、产品、一生的工作等）之前，他们需要觉察到问题。尤金·施瓦茨（Eugene Schwartz）提出过 5 个觉察层次，单单这些就能改变你的生意：无觉察——他们不知道自己有问题，你通过命名它让他们觉察；问题觉察——他们知道有问题，但不知道存在解决方案，你在这里命名方案；方案觉察——他们知道存在方案，但在比较选项，还不知道你独特的方案；产品觉察——他们知道你的方案，需要证据、异议处理和推荐等；最觉察——他们只是还没落实，需要轻轻推过边缘。作者写这些信时，总是先命名一个问题。向上滚回去看第一句：「现在没有人知道该学哪一项技能。」这让几乎任何人都能读他的信并得到价值，然后他慢慢引入一个关于解决方案的论证。他的大多数帖也这样开头。试着在滚动社交媒体时注意人们如何这样做，你会无法再看不见它。无论你在做什么——写 newsletter、做演示，或说服妻子让你和兄弟们过一个晚上——都从问题开始，框定情境。想 5 个你在生活里经历过的问题，你就有了 5 个比从零空想更好的内容点子。</li>
+<li><strong>映照身份（身份张力）。</strong>你在不知不觉中与一个群体或部落认同：做一个「早起的人」，做一个「喝咖啡的人」，做基督徒、无神论者、共和党、民主党、反 AI、挺 AI，或任何我们喜欢采纳为自己一部分、并无益地去捍卫的意识形态。举例来说，有一条 YouTube 视频得了 390 万次观看，标题用 8 个词几乎打包了上面谈过的一切：问题、身份、方案。拉动身份杠杆的办法有很多，作者个人常用的，只是以 “If you’re...”（如果你是……）开头。就这样。如果你懒。如果你穷。如果你不快乐。如果你是写作者。砰，那就是 4 条抓住注意力的社交帖的开头，或一场公开演讲的开头，或一条 YouTube 视频的标题。另外，若你有人们已经在网上谈论的兴趣、技能或知识，他会在 5 天后开始的内容 bootcamp 里教建立受众的系统，可从<a href="https://eden.so/bootcamp">这里报名</a>。</li>
+<li><strong>排除一些人（加深的身份张力）。</strong>明确说出这不是为谁准备的。排除会创造归属感，并推动人选择一边。最好在第二步映照身份之后做。划一条线，滤掉那些反正不会支持你的错误的人。例如：「这不是给想『试试』把自己练成形的人。这是给厌倦了自己的借口、准备彻底改变生活的人。」「如果你在找效率黑客或一套早晨流程，你来错地方了。」「这不是给想做一份小小副业的人。我们在这里建的是一份真正的生意。」要点你应该明白了。</li>
+<li><strong>画出转变（进展张力）。</strong>本质上，掌握人性是关于改变别人的生活。至少最伦理的版本是这样。你就是这样建造一生的工作：成为一个巨大的价值创造者，对准一个目的，而那个目的围绕着为尽可能多的人解决问题。说服只是你让人上船的方式。到这里，我们已经抓住注意力（命名威胁），滤掉不匹配的人（映照身份），现在通过模拟未来创造欲望。你大概已经能在这封信的导语里看见，他在很短的时间里击中了所有这些。为什么这有效？当你想象一次体验时，和你真正拥有它时，会点燃同一套神经回路。所以当你画出一种可能的转变（或某个人物故事后面的章节），你是在给他们一种尚未活过的未来的感受体验。若这听起来还不够实用，你同样需要练习，需要看见它在行动中。为了帮这一点，他把整篇文章做成了一条提示词，可在写帖、newsletter、脚本，甚至销售页或推广时使用，相当有帮助，能用于教学、写作或教练模式。提示词在<a href="https://app.eden.so/w/dan-s-workspace/prompts/575beedd-4588-435f-9bd7-0ec9074d63a9">这里</a>。</li>
+<li><strong>给出第一步（被激活的进展张力）。</strong>大多数人没有改变，是因为他们不相信自己能做成那件事。他们没有清晰。当前生活的舒适，比做你提供的解决方案所需的不舒适更有吸引力。在一条推文里，这看起来像：「不要一夜之间推翻生活，只是早一小时上床。」在一个产品里，这看起来像把第一步做得既明显又有益，让他们想不通自己为什么没有更早去做。给出一小步，能让蔡格尼克效应（Zeigarnik effect）启动：头脑讨厌未完成的任务。一旦有人开始某件事，甚至只是开始想它，就会有一种想被解决的张力。</li>
+</ol>
+<p>就是这些。你越练习，它就越会影响你此后可能获得的每一项技能。当人们学习最新的「高价值技能」时，他们本质上只是在学习人性更具体的一层。若你学会元技能本身，你几乎就能拿起未来几年出现的任何高价值技能，因为拥有你想要的金钱、机会或资源的，是人。把研究他们变成你的全职工作。— Dan</p>
+<p>又及：这些信会先发给他的名单，这里的算法未必会展示给你；若想要更多，到<a href="https://letters.thedankoe.com">这里</a>。</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2073418764058825045">The most profitable skill of the 21st century (not AI)</a>，2026-07-04 22:48（Asia/Shanghai）。尤金·施瓦茨的五层觉察与蔡格尼克效应，出自该篇正文。</p>
+<p class="one">先命名问题、映照身份、排除不匹配的人，再画出转变并给出一小步——说服是把人性当成一项技能来练习。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>人性（作为元技能）</td><td>理解头脑如何注意、如何行动；一旦掌握，会增强此后学到的几乎任何其他技能。</td></tr>
+<tr><td>三种张力</td><td>生存、身份、进展：按其中之一或全部，注意力几乎不由自主。</td></tr>
+<tr><td>五层觉察</td><td>尤金·施瓦茨的框架：从不知道有问题，到只差轻轻一推就会行动。</td></tr>
+<tr><td>蔡格尼克效应</td><td>头脑讨厌未完成的任务；给出一小步，就能启动想被解决的张力。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-07-04 22:48，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2073418764058825045">https://x.com/thedankoe/status/2073418764058825045</a> —— 全文</li>
+<li>文中的尤金·施瓦茨五层觉察、马斯洛需求层次、蔡格尼克效应，以及 390 万次观看的视频标题例子，均出自该篇正文。</li>
+<li>把全文做成的提示词：<a href="https://app.eden.so/w/dan-s-workspace/prompts/575beedd-4588-435f-9bd7-0ec9074d63a9">https://app.eden.so/w/dan-s-workspace/prompts/575beedd-4588-435f-9bd7-0ec9074d63a9</a>；Bootcamp：<a href="https://eden.so/bootcamp">https://eden.so/bootcamp</a>；写作站点：<a href="https://letters.thedankoe.com">https://letters.thedankoe.com</a></li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。文中「bootcamp 在 5 天后开始」是相对于 2026-07-04 这篇发布时的预告。那条 390 万次观看的视频标题，原文提到但未写出那 8 个英文词，译文不强行补上。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

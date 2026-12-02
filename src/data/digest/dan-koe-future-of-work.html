@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>当工作失去意义，工作的未来是什么 / The future of work when work is meaningless · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 意义危机</a></li>
+    <li><a href="#c2">二 · AI 加速与无意义</a></li>
+    <li><a href="#c3">三 · 意义的解剖</a></li>
+    <li><a href="#c4">四 · 意义经济</a></li>
+    <li><a href="#c5">五 · 护城河是你</a></li>
+    <li><a href="#c6">六 · 后劳动技能栈</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：当工作失去意义，工作的未来是什么 / The future of work when work is meaningless" width="1920" height="768">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>当工作失去意义，工作的未来是什么 / The future of work when work is meaningless</h1>
+  <p class="sub">工作本身开始失去意义时，该把人生与价值安放在哪里：护城河是你始终在演化的视角。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-01-22 01:09（Asia/Shanghai） · 原文：<a href="https://x.com/i/status/2014022520513634718">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">人人都在担心 AI 会不会取代自己。可他忍不住觉得，人类经验里有些东西无法被取代。他忍不住觉得，人仍然会想工作：仍然会想创造某种东西、把它分享给另一个人，并通过某种形式的货币被承认这份贡献。这是人性的基本面向。不幸的是，「工作」已经成了一个被抽空意义的脏词——生产力成了我们的上帝。</p>
+<p>他对工业流水线式的工作被自动化并不那么担心。那种没有灵魂的坑会把人变成什么样，大家都知道。他更关心的是创造性工作。那个未来会是什么样？金钱会过时吗？AGI 会写完全部散文、创作全部艺术吗？若挣扎、地位和好奇心是意义的发生器，而 AGI 承诺把这些都去掉，我们该怎么办？AGI 无法取代的那一件事——如果有的话——是什么？在一个没有稀缺的世界里，你如何成为稀缺的那件商品？</p>
+<p>他想分享 6 个关于工作未来的想法：作为创造者你必须优化的技能和特质，以及最终如何在一个显得令人生畏的未来里过有意义的生活。他会同时分享自己的想法，以及他认为仍有分量的理论。若你是创造者，想知道 AI 会不会有一天取代你的工作，这就是写给你的。顺便说一句，他的文章很长。若你现在没时间，先收藏。他并不指望讨好金鱼注意力的人。他的目标是让你理解，而不是收集一堆听起来好听却对你毫无用处的要点。</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一章</strong>意义危机让意义本身变得值得付费：社会如何从「上面给的意义」走到「无处可寻」。</li>
+<li><strong>第二章</strong>AI 加速与无意义：工作为何可能消失，以及什么会留下来。</li>
+<li><strong>第三章</strong>意义的演化与解剖：进展与贡献，以及挣扎、好奇心、地位这三台发生器。</li>
+<li><strong>第四章</strong>创作者经济就是意义经济：注意力是稀缺资源，AI 垃圾反而让真正的声音更容易突围。</li>
+<li><strong>第五章</strong>最后一道可守的护城河是你自己：交换测试。</li>
+<li><strong>第六章</strong>后劳动技能栈：行动力、品味、视角、说服、技术诀窍。</li>
+</ul></div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>意义危机让意义本身变得值得付费</h2>
+<p class="lead">意义已经成了一种稀缺商品。这一点不难看见。但要理解我们如何走进这场混乱，需要一点点历史课。</p>
+<p>现实随时间朝向更大的复杂性发展。当事物变得过于复杂或混乱，一种新的有序结构（或一个新的整体来包裹那些部分）就必须出现。几个简单的例子：字母 → 词 → 句子 → 段落；原子 → 细胞 → 分子 → 有机体；物质 → 生命 → 心灵 → 精神。现实就是这样被结构化的。</p>
+<p>说到意义，他想聚焦于社会如何演化，这可以从两个方向看。第一，过去社会的技术—经济基础（或主导生产方式）以及所用的特定技术：采集 → 园艺 → 农耕 → 工业 → 信息 → 接下来是什么（智能？）。第二，那些社会里人们主导的世界观和价值结构（他们的意义建构系统）：前现代 → 现代 → 后现代 → 接下来是什么（元现代？）。为了简短，前几段可以快进。</p>
+<p>采集社会是狩猎采集者。园艺社会里，男人打猎，女人照料小块土地。农耕社会里，食物来自大规模耕作，产生巨大盈余，允许男人少劳动，好用新的时间去探索、发现和征服。这些社会的技术从斧、矛和火，发展到锄和掘棍，再到畜力犁（从人力到畜力）。这些社会大体都落在前现代世界观里：意义由更高的权威给出（长者、经文、国王、祭司）。你被告诉该信什么。你顺从。行动力这种特质可能让你被杀或被驱逐。</p>
+<p>然后是工业时代：食物生产来自机械化农业。更少的农民养活更多的人，食物成了商品。主要技术是蒸汽、煤和油。人力和畜力被需要得少得多。一个关键洞见是：一个社会的技术—经济基础，为新一层世界观和价值系统能在规模上成为可能创造了条件。工业社会让现代世界观站稳脚跟，它珍视理性。意义通过理性、科学和证据被发现，而不是由传统继承。自然被祛魅，进步取代了神圣，才能取代了出身。</p>
+<p>事情就是从那里开始走错的。第一，生产力从很小就被过度强调。你一出生，就被期待上学、找工作、成为机器里的一颗齿轮。你从一开始就被像机器人一样编程。第二，我们与部落、村庄和共同体断开了。我们独自处在一个人造连接的巨大数字世界里。第三，宗教和灵性框架被宇宙的机械模型取代。意义不再由神圣给出。第四，我们开始把行动力外包给制度，忘记了自主工作的价值。朝九晚五取代了工匠和农民的工作。这些都导致了我们做什么、如何工作的败坏。工作被拆成简单、重复的任务，让工人对整个过程保持无知，好让他们无法自己复制（这就是为什么通才总是胜过专家，如他在先前文章里讨论过的）。换句话说，无意义的工作成了我们唯一的焦点和生存手段。以至于我们看不见其他可能；当 AI 终于把这块癌从我们身上去掉时，许多人会猛然惊醒。</p>
+<p>这把我们带到信息时代：计算机的发明让劳动进一步抽象。我们大多坐在桌前工作，而不再照料田地，并让机器做重活。现在主导的世界观是后现代，我们开始把先前的一切都拆解。（顺便说，他保证这与工作的未来有关。）后现代主义的关键洞见是「无视角主义」：没有任何视角享有特权。所有观点都是处境性的、部分的、情境性的。这是一项了不起的成就，因为我们现在知道，没有一种观点（宗教的、政治的等等）是人人必须顺从的唯一绝对真理。</p>
+<p>然而这项成就只是把意义危机进一步加速了。以至于我们正在醒来，意识到必须有什么改变。它也导致了一个必须在下一阶段（我们正在进入的智能时代）被解决的矛盾：若没有任何视角比另一个更好、更真或更发展，那么「所有视角都同等有效」这个主张本身，就是你在主张一种更好的视角。它是一种价值排序。你通过创造自己的等级来拆解所有等级。后现代主义正确地看见没有任何视角是绝对的，然后错误地得出没有任何视角更好的结论。有些视角，事实上，就是更好。</p>
+<p>这为什么要紧？第一，意义有效地这样演化：「从上面来」（诸神）→「从外面来」（生产力和进步）→「从无处来」（所谓的平等）→ 接下来是什么（「从里面来」？）。第二，品味将是进入未来的核心技能，它要求你说一件事比另一件事更好。它要求排除。第三，行动力也正在成为核心生存技能。过去很少有人有意识地体现它。第四，你的个体视角也许正是 AGI 无法取代的那一件事。它也许就是你在创造性工作里的竞争优势。第五，创造者是一个社会的意义建筑师；若婴儿和洗澡水一起被倒掉（工作岗位），结果可能是灾难性的。最后，我们正好处在混乱的正中，要求一种新结构出现。我们有机会在未来如何形成里扮演角色。这是他写这么多的一个巨大理由。</p>
+<p>再进一步，生产力不再是可靠的身份。没有人知道该走哪条路、该学哪项技能。意义处在历史低点，确定性与安全感也是。那么下一阶段是什么？我们能学到什么，以确保不会在进入这个新世界时处在巨大的劣势里？要理解这一点，我们必须理解正在出现的技术—经济基础（人工智能），因为它为下一个世界观创造条件，从而决定我们珍视什么，再进一步决定我们做什么。这些都很重要。</p>
+<p class="one">意义从「上面给的」走到「无处可寻」；下一阶段也许是「从里面来」——而品味、行动力和个体视角，会成为核心技能。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>AI 的加速（以及无意义）</h2>
+<p class="lead">AI 承诺把我们从全部劳动里解放出来。至少炒作是这样，人人也聚焦于此。它承诺提供必需品，好让我们不再活在稀缺里。但从一切度量看，它做到这一点的方式，只会增加意义的稀缺。许多人，包括他自己，从某种劳动里获得意义。他一点也不反 AI，但他看不见一个 AI 会把手艺从创造者身上拿走的世界。</p>
+<p>但为什么？工作为何会消失？什么会取代岗位的经济功能？要看全貌，David Shapiro 的「后劳动经济学」是一套关于未来可能长什么样的有用理论。人人脑子里的问题是这样的：自从有了拿薪水的工作，公司付给工人，工人花钱，公司赚钱，循环继续。然后 AI 来了，威胁这一切。</p>
+<p>作为一家公司，让机器做完全部工作的想法很诱人。人昂贵、复杂、情绪化，而且在法律上有风险。直到现在，唯一的选项是雇人。一旦 AI 和机器人跨过对某份工作「更好、更快、更便宜、更安全」的门槛（我们先假设它们真的会到那一点，眼下只能猜测），继续让人做那份工作在经济上就变得非理性。非理性并不等于不道德或可选。他不是来对做这件事的道德性下手的。</p>
+<p>它非理性，是因为锄取代了掘棍。畜力犁取代了锄（并允许一个新的探索者与征服者阶层出现）。工业机器取代了犁。每一次演化，使用那些工具的个体的力量和潜能都增加了。在今天的世界，一个人可以经营一份比过去许多公司更精瘦、更有利润的生意。你可以学任何东西、建造任何东西；但即便有了那份力量，大多数人什么也不会做，而那些去做的人会彼此陷入无尽竞争，让我们都在问：一个人的竞争优势到底在哪里。</p>
+<p>当然，AI 取代全部工作有一个巨大问题。若人人被解雇，就没有人有钱。若没有人有钱，就没有人买任何东西。若没有人买任何东西，经济就会崩溃。我们会发现，上面那句话适用于有工作的人，而不适用于有公司的人。他忍不住想到 Naval 的这句：这个星球上几乎有 70 亿人。有一天，他希望，几乎会有 70 亿家公司。</p>
+<p>眼下，大多数人担心的是：若没有工作，钱从哪里来。家庭获得金钱只有三种方式：工资——有人为你的劳动付钱（雇主、顾客、自雇）；转移支付——政府付给你（UBI、社会保障、食品券、医保）；资本收入——你的资产付给你（股息、租金、利息、升值）。若第一种崩溃，第二种和第三种必须扛起重量。但单靠转移支付会制造政治不稳定，并失去价格信号。它不会作为整体解决方案奏效。这意味着，一个潜在方案是扩大资本参与：普通人会拥有产生收入的资产。为了简短，他不会列出为此提出的全部机制。因为事实是，有些人，尤其是创造者，仍然会想工作，并因自己的工作被承认。这才是我们在这里要谈的。</p>
+<p>就他个人而言，他不想坐着领取一份刚好够用的现金。他生命里的许多意义来自在人生的各个领域里个人和职业上成长；而成长需要行动力。若金钱从一种生产力度量，变成一种表达行动力的方式，那就是他想走的路。他建议进一步钻进 Shapiro 的想法，并关注他——等他关于这个主题的综合之作《Labor Zero》出版。（原文 follow 写成了 folllowing。）</p>
+<p>幸运的是，即便自动化已经优越，仍可能持续存在一些工作。这些工作基于人类专门要求其他人类：高责任角色（需要有人可被责备）；法定职位（法律要求必须是人）；体验经济（酒保、精品店、艺术）；意义制造者（帮助人们航行人类经验）；关系 / 信任工作（销售、外交、谈判）。作为日常的创造者，他想聚焦于第三和第四项。那就是人类会支付溢价的东西。但在我们谈如何加入新的意义经济、或需要怎样的高阶技能之前，我们漏掉了关键的一件：意义首先是如何被产生的。</p>
+<p class="one">工作岗位可能消失，但创造者仍会想工作并被承认；人类会为体验和意义支付溢价。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三章</span>意义的演化与解剖（机器人对人类）</h2>
+<p class="lead">未来的优雅不在于人对机器，而在于他们的劳动分工：硅打磨掉必然性的粗糙边缘，好让碳升向意义。我们会废除咖啡师而封圣厨师，让客服代理沉默而为演员再来一次。两个场域里驱动的是同一种自私本能——清除摩擦，保存叙事——驱动一个最干的杂务由电路完成、最鲜的故事由会流血的人讲述的世界。—— Chris Paik</p>
+<p>在历史的大部分时间里，人通过仰望天空找到意义——或活下去的理由。「从上面来。」意义是被给出的。然后，我们据说变得更聪明了。我们把生产力当成上帝。我们向科学和理性寻找意义。「从外面来。」意义是挣来的。现在，我们已经聪明过头了。我们在相对性里寻找意义，却找不到。「无处可寻。」意义被拆解了。走进未来，你的工作是把碎片捡起来。你必须接受自己作为创造者的角色。工具建造者。探索者。问题解决者。若你把太多行动力外包给机器，它们会很乐意让你挂在一套集体多巴胺输液上。</p>
+<p>现在，意义必须被产生。你如何产生意义？先看看是什么创造了无意义，会有帮助。第一，无意义源于停滞。若你对生活什么也不做——许多人一旦岗位消失、刚好有足够漂着的钱就会如此——你不会保持原样。你会慢慢落入混乱。熵也可以在头脑里被观察到。第二，无意义被隔离放大。没有部落和村庄，我们是有史以来最孤独的。屏幕贴在脸上，等下一张薪水好去买买买。于是我们可以说，意义的两根柱子是：向前移动的感觉，以及与某种大于自己的东西的连接。进展与贡献。</p>
+<p>很长一段时间，我们把两者都外包了。进展由雇主给出，连接由神圣权威给出。现在，两者都在你手里，这会让很多人坐立不安。进展与贡献通过创造性的问题解决被激活。你对未来有一个瞄准，你识别一个阻止你向前的问题，你通过实验创造一个解决方案，你把它传给处在类似位置的另一个人；若那个人觉得它足够有价值，就会用另一种价值与你交换。当然，这还帮不上理解：若全部岗位都消失，创造者将如何生存。我们正在走到那里。</p>
+<p>他正在主张的是：你必须成为创造者。你必须建造自己的东西。你必须走自己的路。你必须表达自己的行动力。无论如何，都不要坐着等世界承诺解决你全部问题的那一天，因为他保证那不会发生。</p>
+<p>在意义的两根柱子之外，还有三台发生器：<strong>挣扎</strong>——进展的引擎。你选择为什么而挣扎（或在乎什么），就是你的目的。<strong>好奇心</strong>——进展的方向。为了解决问题而对注意力作出的非线性选择。<strong>地位</strong>——贡献的证明。完成这个回路的承认。把它们放在一起，你就得到一个故事。故事，真实的故事，会要求溢价的价签。因为人脑是一台故事引擎。那就是我们理解世界的方式。</p>
+<p>我们恨本该快的事却慢。我们恨车管所里的长队。我们恨迟到还要闲聊的网约车司机。我们恨为了一个本该简单的客服问题在电话里等三十分钟。我们恨快餐点错了。但我们会花大钱飞到世界另一头，去一家五星餐厅用餐。我们会坐在剧院边缘，看一出催泪的戏。当任务关乎速度、准确或效用，就留给机器。但当我们的头脑离开「只是为了做完而做」的状态（当我们进入休闲，而未来会有大量休闲），我们渴望的完全是另一回事。我们渴望失败的可能。我们渴望那个会流血的人给出的功课。我们渴望故事、戏剧、新奇、神话和意义，并且为此花好价钱。一整套经济会围绕这一点建造，而建造已经开始。问题于是变成：你身上独特的是什么？我们又如何确定这不会被机器取代？</p>
+<p class="one">意义的两根柱子是进展与贡献；挣扎、好奇心和地位把它们合成一个故事——而这正是人类会支付溢价的东西。</p>
+</section>
+<section id="c4">
+<h2><span class="no">第四章</span>创作者经济就是意义经济</h2>
+<p class="lead">若你不再从一份工作拿钱，又不在「刚好够付必需品的被动收入」里找到意义，还剩下什么？从那些相信你正在做的事、并想在世界上看见更多这件事的人那里得到报酬。你追求自己在乎的，并启发人们也在乎它。于是，注意力成了创造者将为之竞争的稀缺资源。我们已经在创作者经济里看见这一点上演。</p>
+<p>一个明显的例子是埃隆·马斯克，他理解注意力的原始力量。他几乎可以用它塑造未来。他可以调动资本、人才和网络——一切资源中的资源——以确保他成为跨行星物种的毕生工作被完成。MrBeast 是另一个。他是捕捉注意力的大师，再把它重新投入制作，从而带来更多注意力。想想你今天如何获得教育、新闻和知识。其中大多数来自社交媒体上的创作者，他们把提供自己的观点当成了工作。中心化的教育和信息仍然规模很大，但不会长久。</p>
+<p>然而，他并不想成为下一个 MrBeast。你大概也不想要马斯克那种风险和批评。你只是想追求自己的兴趣，并把它分享给一个和你一样在乎你愿景的部落——正如你的头脑被接线去要的那样。你想产生并分享意义。对创作者经济最大的误解，是它是一场赢家通吃的战场。那与事实相距最远。空间里的朋友 Justin Welsh 以想要安静生活著称。他想要有意义的工作、充足的家庭时间，以及没有财务压力地做自己想做的事。他过得相当好，并对自己「工作」多久拥有完全的控制。但你甚至不必做到那么大。有大量只有小关注者群体的人，赚到的已经足够过得好。他们不每天苦干 16 小时。他们不在乎成为亿万富翁。他们只是有一件自己觉得有意义的事，并把它分享出去（同时配上允许他们获得注意力的特定技能，我们稍后会谈）。你每天都看见这些人。顺便说，若你想成为亿万富翁或工作极端的小时数，请便；有些人热爱那种活法，他不是来告诉你该如何生活的。</p>
+<p>「可是 Dan，那『死掉的互联网』呢？AI 不会把这个空间淹没成脑残和垃圾吗？」会的，事实上会。那怎么就不是一件好事？你是在告诉他，人人都在用平庸内容淹没空间，所以脱颖而出从未如此容易？他认为，对 AI 垃圾的大多数担忧，源于对注意力如何运转缺乏理解。一旦人人都能立刻做到，它就立刻变得一文不值。当然，任何人都可以让 AI 写 1000 条帖或 10 篇文章去玩算法彩票，但你有多常看见「垃圾」真正爆红？而若它真的爆了，那不就意味着它不是垃圾？垃圾活在一条光谱上。上周他超级爆红时，有人把他的文章缩减成「只是一堆自助陈词滥调」——而若你真正读过那篇文章，会知道那有点夸大，考虑到其中关于心理学、认识论和人类行为的章节。没有一条 AI 提示词能产出那篇完全相同的文章，甚至是这一篇。不是说那是地球上最深的写作，但这让他怀疑：为什么一点点自助会把某些人送进盲目的愤怒——自助难道不能在那里帮到你？聪明人常常对自己聪明的领域有偏见，那是一种相当没有生产力的思维方式。坦白说，一旦一件内容变得「流行」，那些把自己认同为反主流的人会立刻找到恨它的理由。一个人的垃圾是另一个人的珍宝，反之亦然。</p>
+<p>把垃圾放在一边：你能用到 ChatGPT，对吧？那你为什么还在读这篇文章？是因为你不知道该往聊天机器人里打什么？是因为生活里还有比回答你已经知道该问的问题更多的东西？你真的觉得 ChatGPT 有一天会把这篇完全相同的文章用银盘端给你？认真想一想这些问题，再开始说一切都完了。</p>
+<p>事实是，技能正在被向上抽象一层。在纸上打字或在画布上加笔触这些手工任务仍然重要，因为把一切都编译进一个聊天输入，会从需要个人触感的工作里拿走行动力；但它们不如做那件事的艺术家的头脑那么重要。营销、说服、写作、数字艺术、编程等技能仍然重要，但能拿到最多结果的人，是在更高一层运转的。他们在人的那一层运转。</p>
+<p class="one">注意力是稀缺资源；当人人都能立刻产出平庸内容，真正带着视角的工作反而更容易突围。</p>
+</section>
+<section id="c5">
+<h2><span class="no">第五章</span>最后一道可守的护城河是你自己</h2>
+<p class="lead">作为写作者，过去几年他一直在想这件事。AI 会不会有一天完全取代创造者和艺术家？无论你怎么转，这都显得有些惨淡。AI 能写出他所写的吗？AI 能创作出某位著名音乐家的音乐吗？AI 能做出斯皮尔伯格级别的电影吗？AI 能像史蒂夫·乔布斯用苹果那样建造一家公司吗？他得出的答案是……能，但又不能。</p>
+<p>许多人会争辩，尤其是模型变得更好之后，AI 可以生成一篇漂亮的文章或一部电影，但他们漏掉了关键的东西。让我们称之为<strong>交换测试</strong>：若你可以把创造者换掉，而作品仍然同样有价值，那么 AI 就可以取代它。若作品之所以成立，只是因为是你做的，那就是你的优势。它携带着你的视角、你的处境和你的品味。</p>
+<p>你看，某些类型的工作有一个客观的地板。说到写作，若 AI 写文档、总结多种信息来源、或让说明书更清晰，完全没问题。见鬼，他甚至会争辩：AI 可以把你原始想法的脑内倾倒，结构成某种可发表的东西——不过有些人可能还想把一种风格传达出去。换句话说，若速度和效率比声音更要紧，你可以把控制权交给 AI。但当涉及写一篇失去父母后关于悲伤的个人文章，或写一篇论证极简主义对创造者是陷阱的文章，就有某种不同的东西在起作用。你的观点在起作用。你知道的，这个星球上最独特的、没有别人能获得的东西。从你出生那天起就一直在形成的信念、想法和经验的总和，无法被倒带或重新模拟。</p>
+<p>于是这就引出一个问题：若任何人都可以用一条提示词复制你的写作、产品、音乐或艺术，你何时不该把控制权交给 AI？它在于 AI 无法获得的东西。AI 不能从你的视角思考。它只能思考关于你的视角，或以你的视角的风格思考。AI 不能复制你的能量签名。它不能选择该聚焦什么、以及为什么此刻它对你要紧。AI 不能进行真正的意义建构。它不能决定信息意味着什么、什么重要、或如何框定它。AI 没有一条轨迹。它没有死亡的利害。即便死亡成为一个被解决的问题，对人类而言，一个时刻一旦过去，就结束了。AI 可以模拟故事，但时间并不像对我们那样充当一种自然的压缩算法。AI 没有演化中的品味。它不会回头看一年前的写作并不同意它。它不会成长。换句话说，AI 可以复制任何东西，但它不能复制「接下来会发生什么」——直到那件事已经发生。</p>
+<p>作为创造者，你有一个始终在演化的视角。AI 总是在追你曾经在的地方，而不是你现在在的地方。等 AI 复制了你——这可能是立刻的——你已经往前走了。所谓「伟大的工作」是一个随社会和文化演化的移动靶。对创造者而言，发现自己在想什么的行动本身就是过程。若 AI 此刻就能完美地像他那样写，那么他作为一个固执的人类，就不会再想写那些了。他所在乎的会立刻改变。当他试着让 AI 像他那样写，他立刻不喜欢它。因此，他就不会写那件事。</p>
+<p>那么，走进工作的未来，改变了什么？其实没什么。我们终于只是揭开了起初真正要紧的东西。人们如此担心 AI 垃圾的冲击，却没有意识到：供给充足的商品会变成大宗商品。人类视角无法被商品化，因此它将始终要求溢价。所有这些都说得通、听起来也好听，但并不很实用。那么你现在就可以开始做什么，以确保自己创造出一份值得为之付钱的视角？</p>
+<p class="one">交换测试：若把创造者换掉，作品仍同样有价值，AI 就可以取代它；若它之所以成立是因为是你做的，那就是护城河。</p>
+</section>
+<section id="c6">
+<h2><span class="no">第六章</span>后劳动技能栈</h2>
+<p class="lead">未来的技能栈不能被钉在特定职业的技能上。我们都知道 AI 可以写内容、写代码、写音乐。远更重要的是发展让那些东西成为人的技能。由于这封信已经很长，他会说得简短。他已经并将继续在未来的写作里展开这些技能。眼下，这份清单只是为了觉察，好让你开始留意精炼并获取它们的机会。这个技能栈，更像是一套技能层级，看起来是这样：</p>
+<ol class="steps">
+<li><strong>行动力——创造一个值得被讲述的故事的元技能。</strong>行动力是未经许可或外部提示就行动的能力。换句话说，它是你创造一个独特故事的能力。它是你为生活设定一条轨迹，并作出数十亿个大大小小、把你向前、向后、向旁边移动的决定的能力。在那些决定的每一个里，都有一个获得知识碎片的机会，然后被存放进你选择去创造的东西里。行动力通过我们先前讨论的三台意义发生器来练习：挣扎、地位和好奇心。挣扎要求你作出有意的选择，拒绝从众，走进竞技场，创造失败的可能，并发展一条人物弧线。停留在社会想让你走的默认路上，是被取代的稳妥办法。在未来，地位仍会围绕金钱转，但金钱会从一种生产力度量，变成一种表达行动力的工具。你获得的钱越多（不是说你必须超级有钱），你的选项就越多，你的决策就可以越独特。你的故事的复杂性随金钱增加。好奇心是你、具体的你，如何从噪声里过滤信号。你越分心、越麻木，就越无法察觉自己的核心正把你拉向一条新奇的人生道路。</li>
+<li><strong>品味——辨别的技能。</strong>眼下的 AI 正在创造无限图书馆问题。若一座图书馆包含每一本可能的书、以及字符的每一种排列，它就会包含全部真理、全部谬误和全部胡话。这座图书馆实际上毫无用处，因为找到有意义的文本在统计上是不可能的。没有策展或结构的信息就是噪声。策展和结构来自你的品味。再进一步，AI 也创造了无限猴子问题。给定无限时间，一群随机打字的猴子可以产出莎士比亚，但产出没有意义，因为背后没有意图或选择。要发展品味，你必须建造属于自己的东西。因为若品味是辨别什么值得留下、什么不值得的能力，而你对那个过程没有完全的控制，你就是在被另一个人的品味塑造。作为创造者，策展远比创造更重要。</li>
+<li><strong>视角——增加你的人类容量。</strong>发展心理学说明，人类的价值和世界观会随时间通过可预期的阶段演化。我们在这封信开头已经学过。通常，这些阶段遵循一个简单模式：你的头脑变得不那么从众、意识形态化和教条——只要你没有卡住。换句话说，你的头脑扩展。你能理解更高层的系统和建构。你能容纳更大的思想复杂性，而不把它标为「错」——那是对缺乏理解的防御机制。再换句话说，你收集更多视角。你不再从狭窄的透镜看世界，那种透镜会阻碍你策展的能力，从而限制品味的价值。问题是，正如我们在社交媒体上非常清楚地看见的，大多数人口（被记录为大约 50%）活在一个高度从众的发展阶段。这意味着，大多数人没有真正行动力所需的认知容量。他们只是听说自己应当成为高行动力，然后顺从那个想法——而这正是一种低行动力行为。（原文 here 当是 hear 的笔误。）我们以前多次谈过自我发展理论，他还会继续谈，但真正增加你容纳更大视角之容量的 80/20 是这样的：你不要试图「升级」。你只是允许自己变得迷失方向或被撞出平衡，并随时间让那成为新的常态（而且不拒绝它）。例如：当你得到一份新工作，觉得自己做不了，因为当下的头脑无法代谢它，你就在学习。对新关系或让自己接触新的文化也一样。你能做的最糟的事，是加倍押注当下的视角，因为那会把你对成长关闭。人们试图过快解消痛苦或失调，因为在今天的世界，一切都很快。他们把某个政治意见当成法律，于是其他所有人都错了。或者，他们经历一场虚假的转变，表现得像处在更高阶段，却没有真正体现它。我们在嬉皮士里总是看见这一点。他们把灵性当作地位符号，来掩盖巨大的自我。</li>
+<li><strong>说服——让人在乎的能力。</strong>你有某种已经创造出来的东西。某种你在乎的东西。但大多数创造者就停在那里。他们只是觉得自己可以发帖、写作、制作，人们就会神奇地找到它。或者，他们觉得在写作里听起来聪明或机智，就足以发出他们的想法值得被跟随的信号。实际上，除非你能说服他们这如何对他们的生活有益，否则没有人在乎。当我们还住在村庄和部落里，你被指派一个角色。你生产必要的东西，其他人从中受益。在今天的世界，你看似完全独自一人。你必须付出努力，好让自己的工作传播开。因为你可以拥有世界上最好的书、产品、画或音乐，但若你不理解注意力机制（营销、销售、社交媒体、广告），就没有人会看见它，也没有人会在乎到付钱给你。艺术必须与商业合并。我们不必走进如何学习这些技能，因为它们在这套技能层级里位置较低是有原因的。你通过建造自己的东西、犯错、纠正那些错误，自动地学会它们；而只有发展得更高的人才能有效地做到这一点。一句话：若你没有得到想要的结果，你需要实验、学习、迭代，直到你得到。那就是你在任何事情上变得有效的方式。</li>
+<li><strong>技术诀窍——利用 AI 与工具。</strong>这封信也许看起来像是在反对 AI，他可以向你保证并非如此。你不需要选边。拜托，我们刚在发展视角时谈过这一点。事实是，每个人都会在某种程度上与 AI 共事，即便是那些发誓反对它的创造者（一边在 X 上发帖说自己有多恨 AI，一边直接喂进 Grok 的算法，干得漂亮）。他能给的最好建议，一如既往，是实验。试着在下一个要建造的项目里用 AI。问 AI 你如何把那些不需要个人触感的任务交出去。若你愿意，把这封信喂给它，描述你正在试图创造的东西，然后开始玩。看看它能否提供一些认知卸载，好让你的头脑更自由地聚焦于要紧的事。</li>
+</ol>
+<p>他就留在这里，因为他写累了，正如他确信你也读累了。感谢你的注意力。</p>
+<p>— Dan</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/i/status/2014022520513634718">The future of work when work is meaningless</a>，2026-01-22 01:09（Asia/Shanghai）。文中的 David Shapiro 后劳动经济学、Naval「70 亿家公司」、Chris Paik 关于硅与碳的劳动分工，以及交换测试，均出自该篇正文。</p>
+<p class="one">后劳动技能栈从行动力、品味、视角向下到说服与技术诀窍；真正无法被商品化的，是你始终在演化的视角。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>无视角主义</td><td>后现代主义的关键洞见：没有任何视角享有特权；但它错误地推出「没有任何视角更好」。</td></tr>
+<tr><td>交换测试</td><td>若把创造者换掉，作品仍同样有价值，AI 就可以取代它；若它之所以成立是因为是你做的，那就是护城河。</td></tr>
+<tr><td>意义的两根柱子</td><td>向前移动的感觉（进展），以及与某种大于自己的东西的连接（贡献）。</td></tr>
+<tr><td>后劳动技能栈</td><td>行动力、品味、视角、说服、技术诀窍这一套层级，而不钉在特定职业技能上。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-01-22 01:09，Asia/Shanghai）：<a href="https://x.com/i/status/2014022520513634718">https://x.com/i/status/2014022520513634718</a> —— 全文</li>
+<li>文中的 David Shapiro 后劳动经济学与《Labor Zero》、Naval「70 亿家公司」、Chris Paik 关于硅与碳的劳动分工，以及交换测试，均出自该篇正文。</li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。原文 follow 写成 folllowing、hear 写成 here，译文按明显笔误改正并在此注明。文中「He resource of all resources」一句按上下文译为调动一切资源中的资源。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

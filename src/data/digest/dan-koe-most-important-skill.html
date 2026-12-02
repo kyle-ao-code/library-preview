@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>未来十年最该学的技能 / The most important skill to learn in the next 10 years · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 无需许可地迭代</a></li>
+    <li><a href="#c2">二 · AI 不是对高行动力的威胁</a></li>
+    <li><a href="#c3">三 · 通才会赢</a></li>
+    <li><a href="#c4">四 · 五项人类能力</a></li>
+    <li><a href="#c5">五 · 如何练习行动力</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：未来十年最该学的技能 / The most important skill to learn in the next 10 years" width="2000" height="800">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>未来十年最该学的技能 / The most important skill to learn in the next 10 years</h1>
+  <p class="sub">最该学的不是某一项会被替换的技能，而是行动力：无需许可地迭代，并把生活当成一场实验。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-01-09 01:44（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2009320195848872014">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">大多数技能会在 10 到 20 年内变得无关。好吧，也许……至少人人都在这样说，而且感觉确实如此。但若你是一个高行动力的人，那并不重要。为什么？因为你的成功并不依赖某一项特定技能。你不是专家。你没有把头脑聚焦在一份高薪工作或学位的地位上——那种聚焦会阻止你在焦点之外学习。你有愿景，并理解在今天的世界里，你可以获得任何技能或任何知识，去达成想要的生活。</p>
+<p>不幸的是，若父母没有在自己身上培养行动力这项技能，他们大概也不会把它传给你。除非你已经有意地（并且痛苦地）走过重新学习的过程，否则在感到能控制未来之前，你还有一些工作要做。话说回来：现在、10 年后、直到你死去都仍然相关的、最该学的技能，是行动力。因为若你能设定自己的人生方向，做达成它所要求的事，并避开今天世界里无穷的诱惑和分心，你将永远不会有被替换的风险（即便真的被替换，也不重要，因为你可以迅速适应）。他想分享 5 个想法：行动力是什么，为什么它比以往更重要，以及如何练习它，好从生活里得到自己想要的。</p>
+<div class="box idea"><div class="lab">这篇长文怎么读</div>
+<ul>
+<li><strong>第一章</strong>行动力是无需许可地迭代的能力：三种高行动力的人的特征。</li>
+<li><strong>第二章</strong>AI 对高行动力的人不是威胁：工具会换，愿景和行动力不会。</li>
+<li><strong>第三章</strong>为什么通才在 AI 时代会赢。</li>
+<li><strong>第四章</strong>五项人类能力：计算、转化、变异、选择、注意力。</li>
+<li><strong>第五章</strong>如何实际练习行动力：像游戏一样，先玩别人的规则，再创造自己的。</li>
+</ul></div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>行动力是无需许可地迭代的能力</h2>
+<p class="lead">只有那些持续反叛的人会发现什么是真的，而不是那个服从、跟随某种传统的人。—— 克里希那穆提</p>
+<p>要理解高行动力的人是什么，考虑它不是什么会有帮助。行动力不是机械的从众。从众是头脑仍通过一根脐带连在社会上。从众是认知发展的一个阶段：头脑完全通过文化编程运转，根据受欢迎程度和被他人接受来判断真理，而不是通过自己的直接经验或独立调查。若你真正想这一点，就会理解这是过上好日子的最大威胁。</p>
+<p>当你出生，头脑像一台新电脑。有一套基础操作系统，但硬盘上什么也没有。生命的头 20 年，你并不独立思考。那没关系。没有人会，无论你觉得自己有多独立，因为大多数时候那只是另一种从众。在螺旋动力学和自我发展 9 阶段模型里，它们显示大约 50% 的人口处在从众阶段。意思是一半人口缺乏真正行动力所需的认知发展。从众源于生存。人类不仅在身体层面像动物一样生存（复制基因），也在心理层面生存（复制信念、想法和信息）。若你做一份工作，在生活的那个领域里行动力程度低，因为若那份工作消失，生存就岌岌可危。于是你必须从众。若你有把身份绑在特定宗教或政党上的硬信念，你就没有高程度的行动力，因为你关于好和坏的想法源于文化，而不是个人审视和发现。科技和商业空间里人人都爱谈「高行动力」，然而那本身也是对科技和商业空间里流行之物的一种从众。话说回来，这封信也有一定程度的从众。我们都以某种方式是从众者。</p>
+<p>那么，真正的行动力看起来像什么？我们怎样开始在自己身上发展它，好让情绪、财务和生活里的机会不被别人决定？</p>
+<ol class="steps">
+<li><strong>高行动力的人无需许可地迭代。</strong>Devon Eriksen 说过：拥有行动力，是做句子的主语，而不是它的直接宾语。是行动的倾向，而不是等着被行动。行动力字面上意味着「处于行动或运转中的状态」。用来描述一个人时，它意味着「在没有外部提示、指示或许可的情况下，朝一个目标发起行动的倾向」。但当我们看真正让人成功的是什么，并不只是朝一个目标行动。任何人都可以开始一份生意，但这并不意味着他们会到达任何形式的成功。事实上大多数人不会，因为他们缺了拼图上关键的一块：若某件事不奏效，你反思情境，做一个调整，再试一次，一遍遍直到到达终点。于是，在他看来，行动力不仅是行动，而是对迭代不死的承诺。学习和做同时进行。犯错并纠错，而不被「这不奏效」引诱回舒适的从众。是的，他在对那些开始写作、两周后就放弃的人说话。</li>
+<li><strong>高行动力的人把生活当成一场巨大的实验。</strong>低行动力的人可以用「雇员心态」来刻画。他们被指派一项任务，常常带有某种触发头脑里渴望被部落接受那一部分的地位或证书，决策立刻被损害。他们再也不能思考被加在身上的边界之外。高行动力的人是自己生活的科学家。他们有一个想法。他们设定自己的目标。他们创造一个关于如何达成它的假说（一种有根据的猜测）。他们测试、摆弄、研究，并朝目标做一次尝试。他们失败。很多次。但既然这是一场实验，那就是过程的一部分。他们预期会失败，否则他们要怎样缩窄「什么不奏效」，直到找到什么奏效？这是今天人们如何感知成功的一个重大问题。别人向他们承诺某件事，比如一份薪水很高的工作，或一份可以迅速建成、赚到数百万美元的生意。他们精确做自己应当做的事，但当他们不可避免地失败，就判定这不可能，并责怪除自己以外的任何人。</li>
+<li><strong>高行动力的人相信困难。</strong>这是 Eriksen 的另一个想法。你想成为高行动力，是因为你相信那些行动会在生活里带来正向差别。你在试图达成一个目标。目标有三种形式：容易的目标——我们每天做的事，或用已有技能或资源就能达成的事；困难的目标——我们现在做不到，但若获得正确的技能和资源，最终能做到的事；不可能的目标——要么在现实可能性之外，要么要等我们完成那一系列让不可能看起来可能的困难目标之后才能做。低行动力的人受一套信念系统之苦，它扭曲了他们对困难目标的知觉。若你看塞利格曼的狗实验，就能看见社会对大多数人正是这样做的。在这个实验里，狗暴露于无法避开的电击，让它们觉得对环境没有控制。后来，当它们被放到只需跳过一堵小墙就能逃离电击的情境里，那些狗并不试图这样做。它们哀叫，忍受电击，即便逃离很容易获得。所以，到达你想要的生活这个目标也许是困难的，但你被训练成相信没有办法达成它，于是你甚至不去试。强烈到头脑甚至不让你把它考虑成一个选项。你忍受默认道路的电击。</li>
+</ol>
+<p>有办法练习行动力。但除非你对这如何应用于今天的世界有深度觉察，那些可操作的步骤不会重要。他每周发出 1 到 2 封这样的信。若不想错过（因为谁知道算法会展示给你什么），可从<a href="https://letters.thedankoe.com">这里加入</a>。也可以免费读他的书、其他信件，等等。</p>
+<p class="one">行动力不仅是行动，而是对迭代不死的承诺：把生活当成实验，并相信困难的目标是可以到达的。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>AI 对高行动力的人不是威胁</h2>
+<p class="lead">你现在可以获得达成任何想要之事所需的任何知识。然而……人们仍然对那些信息什么也不做。这是关键一点。成功比以往任何时候都更容易，而那些本来就不会达成它的人，仍然不会达成它。意思是，这从来不是关于「通道」或「平等机会」。它一直关于行动力。另一方面，高行动力的人会把其他所有人甩开 10 倍，因为他们无需许可地行动，而行动的障碍现在几乎不存在。若你因有限的钱或资源无法达成一个大目标，可以设定一个更小的、垫脚石式的目标，帮你获得那些钱或资源。</p>
+<p>人人都在担心同一件事。坦白说，他们害怕只是因为无法清晰思考。看一个典型例子：AI 会创造那么多内容，人类创作者没有机会。首先，AI 是工具。工具需要有人为了特定目的去使用它们。当然，任何人和每个人都可以让 AI 生成一条会传播的帖，或从一期播客生成一千条，AI 还可以按传播潜力给它们排序，但这有什么用？你可以获得一堆赞和关注，但变现呢？忠诚呢？或任何真正让品牌运转的东西呢？是的，你可以让 AI 帮忙，但那时你在做完全不同的事。你在学习。你在编排一个更大愿景的实现，这和自己做并没有太大不同。你仍然是决策者。</p>
+<p>当然，AI 可以按命令生成一张美丽的图像，但一个有愿景、把 AI 当作执行那个愿景的垫脚石的人，和一个只想快速造一张图的人，有巨大差别。许多艺术家用 AI 做第一稿。许多艺术家仍会把它放进 Photoshop，做那些加上自己风味的小微调。总体而言，AI 暴露了创造过程里真正重要的是什么。当你让 AI 为你做全部决定（换句话说，你让它根据互联网上数十万意见猜测什么奏效），就没有贯穿线，没有主题，没有个性，没有愿景，没有语境。创作者是这个：语境的创造者，而不是内容的创造者。没有语境，内容没有意义，AI 生成也一样。</p>
+<p>除了脑腐和梗图（外面有一些很棒的）——它们只擅长把你留在平台上直到你看见广告，好让社交媒体平台赚钱（而那些广告然后才有贯穿线和品牌愿景，由一个特定的人为了特定目的用或不用 AI 来制作）——除非使用 AI 的人已经擅长创造内容，AI 几乎没有用。这对你咔哒一声了吗？99% 的 AI 生成内容直接沉到桶底；因为若内容奏效，价值就在那里，它是否由 AI 生成并不重要，因为它更可能是由一个把自己的个人语境传给它的人编排的。</p>
+<p>建造生意时，你必须有一个 AI 帮你执行的品牌使命，并且必须不断迭代。写一本书时，你必须保持对所有细枝末节的控制；除此之外，你仍必须能让人去读它（受众、营销、销售），而书自己不会做这件事。创造艺术时，你仍必须有一个试图带进现实的想法。换句话说，什么也没有变，人们只是讨厌新的东西，而那个新的正在照亮一开始就重要的东西。若你无法用 AI 创造艺术，你一开始就不是艺术家。你只是擅长使用像 Photoshop 这样的工具。工具会被替换。愿景和行动力不会。</p>
+<p class="one">AI 是工具；没有贯穿线、个性和愿景的生成会沉底。工具会被替换，愿景和行动力不会。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三章</span>为什么通才在 AI 时代会赢</h2>
+<p class="lead">学校被创造出来，是为了通过承诺专精的声望来奴役最聪明的头脑，好让他们保持心智收窄，不推翻真正的统治者。—— Purpose &amp; Profit</p>
+<p>每当他写到成为通才、博学者，或一个有多种兴趣的人，人们就会冒出来告诉他他有多错（同时从未提供一个关于为什么当专家更好的连贯论证）。他们接着引用莎士比亚的经典：「样样通，样样松。」然而他们不知道这是误引，结尾其实是「但常常好过只精通一样。」有人也许觉得莎士比亚是专精的剧作家，但那只是一个容器。他必须深深理解人性（人物发展）、语言、古典文学、舞台技术、宗教、哲学、军事战术、音乐、航海、自然世界、社会结构、身体和医学……名单还可以继续。他是一个综合者，把自己多样的兴趣当作优势。</p>
+<p>一位财富 500 强 CEO、查尔斯·达尔文、史蒂夫·乔布斯，或任何其他取得超常成功的愿景者或战略家，都有一个特定愿景，然后学习并采取必要步骤去达成。不要把一个特定容器或定位误当成当专家。若奴隶被期望一生只做一件事，好让头脑对学习更多关上（专家），那么你，作为一个自由的个体，注定一生做许多事。你反叛出生时被设定的道路。你追求基于兴趣的教育。你明智地使用自己的能力。</p>
+<p class="one">特定愿景不是专精；通才用多种兴趣当优势，在 AI 时代反而更不容易被替换。</p>
+</section>
+<section id="c4">
+<h2><span class="no">第四章</span>五项人类能力</h2>
+<p class="lead">行动力很好，但我们仍受物理定律约束。这制造了另一种随 AI 炒作周期起落的巨大担忧：AGI（通用人工智能）会让人类智力变得无关吗？让我们通过问几个问题来获得清晰。人类能力是有限的，还是无限的？作为高行动力的通才，我们难道没有能力学习任何事、做任何我们的基因并不限制我们学习和做的事吗？我们在许多定位里兴旺，因为我们用知识和工具适应。关于人类能力的根本问题是：对我们能想什么、如何想，有任何限制吗？若主要限制是头脑的处理速度和记忆，那就不能被增强吗？当 AGI 成为一件事，那不会变得更加可能吗？我们不会是 AGI 吗？我们不已经是 AGI 了吗？我们不会置身于超智能之中吗？推测这些很有趣，而且在它发生之前我们还有一些时间，所以他想聚焦于近未来。有 5 项根本的人类能力。AI 能让那些变得无关吗？</p>
+<ol class="steps">
+<li><strong>计算（心智的）。</strong>对我们能计算的东西有限制吗？没有，因为一旦我们手里有一台通用计算机，计算任何东西就只是时间和记忆的问题。我们有那个；若 AGI 或外星人有那个，他们会有和我们一样的计算曲目，对我们没有优势。你也许会说 AGI 能计算得快得多，但那并不会加快允许事物被建造的物理转化的节奏。你可以有一个建造粒子对撞机的想法，但你仍需要建造它的资源。</li>
+<li><strong>转化（物理的）。</strong>转化就是创造。有了正确的知识，我们把原材料变成火箭。人类的手和身体似乎特别擅长在给定特定操作序列的情况下创造任何东西。我们建造了宇宙飞船和望远镜。意思是，我们可以建造那个建造那个东西的东西。我们是在任何环境里建造工具以兴旺的通才。我们不是被绑在一个定位上的动物。问题是：当这些基本操作以正确方式串在一起，它们能做的事有限制吗？答案同样是没有。若人类能远程操作一只猩猩，给定时间，存在一个它可以采取的、建造火箭的步骤序列。不，他不是在说一只猩猩。想象若马斯克在操作那只猩猩。他会做什么？这里的关键是时间。转化需要时间，奇点不会改变这一点，正如启蒙或大爆炸也没有。时间是一个压缩算法，防止一切同时发生；启蒙和大爆炸显然没有把火箭送上天空。换句话说，AGI 也许能比我们的头脑计算得更快，但这并不意味着它会比人类更快地创造那个东西。你可以有一个建造火箭的想法，但你仍需要获得建造火箭的资源。到目前为止，对 AGI 的担忧似乎源于对现实本身的根本误解。</li>
+<li><strong>变异。</strong>在计算和转化之后，是变异、选择和注意力，它们与航行想法空间（或未知）有关，或我们如何创造知识。我们可以计算和转化，但对允许我们这样做的知识有限制吗？知识服务两个功能。第一是让特定的事发生，最好是好事而不是坏事。第二是捕捉现实中的模式。这让我们能以高效的方式存储信息，从而在追求中不必总从零开始。我们理解大图景的概念，比如太阳每天升起落下，季节不时变换。没有这种理解，生活的大部分会崩塌。捕捉模式让我们能按邻近来计划。我们理解在寒冷环境里会冻死，于是使用夹克和酒店这样的知识存款来保暖旅行。把想法空间，或未知，想成一张有亮点和暗点的普遍地图。亮点是你已探索的区域。暗点是你的潜能所在。这张地图是想法的表面积，可以被发现并对照现实检验其有效性。当那些结果并不让你更接近目标，或让你更远离它，一个问题就会显现，你必须朝目标纠错。对我们能想出以生存并达成心意所向的新想法的数量，有限制吗？有了计算，我们可以航行整个想法空间。有了行动力，我们可以在那个空间里走出任何一步，并最终偶然撞见一个好想法（在许多坏的之后）。有了创造，我们可以用独特的方式移动，像飞过森林而不是走进去。所以，我们可以理解任何东西，创造任何东西，并发现无限的新想法来解决无限的问题串。同样，AGI 也可以做同样的事。我们都受自然定律约束，但其中任何可能都在触及范围之内。</li>
+<li><strong>选择。</strong>我们可以想出任何想法，但能找到好的那些吗？这里潜在的问题是，若不从错误中学习，就很难做累积进展。若我们在汽油车之后想造一辆电动车，却要从零开始，不会有趣。作为物种，我们也不会很发达。作为普遍的控制论系统，我们可以在航行想法空间时变得更高效，以免迷路游荡。我们纠错。这里也没有根本差别。</li>
+<li><strong>注意力。</strong>人类视为理所当然的另一个面向，是通过改变视角来改变焦点的能力。当问题发生，你的注意力去哪？若你想造一枚火箭，请问旧神替你做会有帮助吗？或者你可以换透镜，以一种让你能知觉到机会的方式看待情境？虽然这对人类是一个巨大问题（范式锁定和附着于意识形态），我们确实有能力在问题出现时改变注意力去向。我们可以戴上精神透镜寻找平静，戴上科学透镜寻找进步。认同一种纯粹上升的、「精神的」哲学，与成为一个将无法解决某些问题集的不完整系统没有不同。精神性是很好的透镜或工具，但是糟糕的主人，也不是全部的终点。AGI 似乎无法在任何方面超越我们，除非它弯曲什么是可能的（那时我们手里会有一个非常不同的问题）。</li>
+</ol>
+<p class="one">五项能力——计算、转化、变异、选择、注意力——仍受物理和时间约束；AGI 算得更快，并不等于造得更快。</p>
+</section>
+<section id="c5">
+<h2><span class="no">第五章</span>如何实际练习行动力</h2>
+<p class="lead">在普通的实际生活里，我们通常为了目的而采取手段。但在游戏里，我们可以为了手段而拿起一个目的。玩游戏可以是对普通生活的动机倒置。—— C. Thi Nguyen，《Games: Agency As Art》</p>
+<p>你通过练习别人的行动力来发展行动力，直到能够创造自己的。换句话说，你按规则玩，直到可以创造自己的规则，意味着最重要的高行动力特质，是知道何时挣脱。总体而言，行动力不是一种特质，而是一种艺术形式。观察那种艺术形式最好的办法是在游戏里。绘画让我们记录景象。音乐让我们记录声音。故事让我们记录叙事。游戏让我们记录行动力。</p>
+<p>当你玩一个游戏，几乎总是从目标开始：赢下游戏。从那里，你有各种任务，但那些任务必须按你的经验顺序执行。你从 1 级开始，再前进到 2 级及以后；一旦到达高得多的级别，你就能带着全部知识和技能回看，设计如何到达下一个目标。级别越高，生活变得越有趣，因为你可以选择接下来承担的、有挑战却有意义的目标。它不是像在教程阶段那样被指派给你。那正是为什么你的生活也许感觉不受控制。你到了 10 级（童年、学校、工作），但现在卡住了。游戏不再有趣，因为游戏制作者并不从你走到更高级别中获益，于是他们激励你停在那里。你被困在无聊和焦虑的回路里，因为全部任务都是重复而无脑的，而任何进一步的挑战都会压倒你，因为你不知道如何学习。你生命里最重要的首领战，是追求自己的路。</p>
+<p>那么，你怎样开始练习这个？首先，你只需要有某件要追求的事。任何事。因为没有人真正知道自己想要什么。相反，他们深深理解自己不想要什么，并让那件事为未来创造一个瞄准。从那里，他们有了移动的方向。设定一个目标，让那个瞄准更实际，然后做下面这些：</p>
+<ol class="steps">
+<li><strong>研究别人已经用它获得成功的过程。</strong>你可以在 YouTube、社交媒体、有信誉的创作者的课程，或导师那里找到它们。</li>
+<li><strong>实验各种技术。</strong>落实你学到的过程，并试图得到结果。（顺便说，其中大多数对你不会奏效，那没关系。）</li>
+<li><strong>识别模式、原则和杠杆。</strong>记下你尝试的一切里最重要的面向。它们往往是得到结果的那些。</li>
+<li><strong>创造你自己的过程。</strong>把所学裁剪成适合你独特生活方式和处境的样子。</li>
+<li><strong>把它传给别人。</strong>教的人比学的人学到更多；若你无法以对别人有益的方式解释它，你就并不真正理解它。</li>
+</ol>
+<p>这就是他热爱社交媒体的原因。首先，注意力在那里。你大概不会靠在广播上做广告或给潜在客户手写信件来建造一生的工作。你显然会写内容。除了是一个可进入、低风险、低成本的、做自己想做之事的容器，学习和行动力也烘焙在里面。它是伟大的现代游戏。你可以在他们的内容、指南和课程里研究别人的行动力。你可以公开实验并得到直接反馈——你可以迅速识别什么奏效、什么不奏效。你被迫学习一套面向未来的技能栈（写作、说服、营销、销售、叙事，等等）。你必须真正学习自己想在互联网上谈论的东西。他让你自己决定想用这些信息做什么。</p>
+<p>— Dan</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2009320195848872014">The most important skill to learn in the next 10 years</a>，2026-01-09 01:44（Asia/Shanghai）。文中的克里希那穆提、Devon Eriksen、塞利格曼的狗实验，以及 C. Thi Nguyen 关于游戏与行动力的话，均出自该篇正文。</p>
+<p class="one">先追求某件自己不想要的反面，研究、实验、提炼原则，再创造并传下去自己的过程；社交媒体是现代的行动力游戏。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table><thead><tr><th>用语</th><th>文中的意思</th></tr></thead><tbody>
+<tr><td>行动力</td><td>无需许可地朝目标发起行动，并对迭代保持不死的承诺；不仅是开始，而是根据反馈一直改到到达。</td></tr>
+<tr><td>三种目标</td><td>容易的、困难的、不可能的；低行动力的人被训练成把困难当成不可能，甚至不去试。</td></tr>
+<tr><td>语境创造者</td><td>创作者提供贯穿线、个性和愿景；没有语境，AI 生成的内容没有意义。</td></tr>
+<tr><td>五项能力</td><td>计算、转化、变异、选择、注意力；AGI 算得更快，并不自动等于在物理世界里造得更快。</td></tr>
+</tbody></table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article（2026-01-09 01:44，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2009320195848872014">https://x.com/thedankoe/status/2009320195848872014</a> —— 全文</li>
+<li>文中的克里希那穆提、Devon Eriksen、塞利格曼、C. Thi Nguyen，以及被补全的莎士比亚那句误引，均出自该篇正文。</li>
+<li>写作站点：<a href="https://letters.thedankoe.com">https://letters.thedankoe.com</a></li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。文中「join here」按作者一贯的名单地址补上。约 50% 人口处在从众阶段等数字与原文一致。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>想成功，你得有点妄想 / You need to be delusional if you want to succeed · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 为什么「现实的」目标通向失败</a></li>
+    <li><a href="#c2">二 · 妄想目标的心理学</a></li>
+    <li><a href="#c3">三 · 如何进入与极度成功者相同的现实</a></li>
+    <li><a href="#glossary">附录 · 术语表与出处</a></li>
+  </ol>
+</nav>
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：想成功，你得有点妄想 / You need to be delusional if you want to succeed" width="1920" height="768">
+  <div class="kicker">Dan Koe · @thedankoe</div>
+  <h1>想成功，你得有点妄想 / You need to be delusional if you want to succeed</h1>
+  <p class="sub">看起来不可能的目标，会重写你的注意力；「现实的」目标，往往只是别人早就为你选好的笼子。</p>
+  <div class="meta">整理：2026-12-02 · 发布：2026-09-13 00:40（Asia/Shanghai） · 原文：<a href="https://x.com/thedankoe/status/2098813973714149757">Dan Koe 的 X Article</a> · 引用处附原始链接</div>
+</header>
+
+<section id="intro">
+<p class="lead">看看有没有哪一条像你。第一，你觉得自己被骗了，关于「好生活」该长什么样：你在追求一个跟奶奶吃饭时听起来体面、或不会让父母觉得你是失望的目标，而你看不见它通向哪里。若你忽视那种感觉，十年后醒来，会带着一个学位、一份还行的工作，以及一种永无止境的绝望：你再也追不上自己的梦。</p>
+<p>第二，你很高效，却没有真正朝任何东西推进。你早起，听播客，写日记，举铁，日历排满，但不知道自己要去哪。再给五年，你大概还在「搞清楚这辈子该做什么」。</p>
+<p>第三，你有野心，却因为在朋友和家人听来尴尬而保持安静。你想要一种独特的生活，不想合群；可当人问起未来，你会把话稀释，免得被人笑。你卡在精神上的自我满足里：因为想独特而觉得自己特别，做的却仍是和所有人一样的事。</p>
+<p>没有人想落到这三种处境里。这封信要改变这件事。作者最喜欢做的事之一，就是研究成功者和平庸者的行动。成功其实就是：多做通向成功的事，少做通向平庸的事。接下来几封信都会用在这件事上。</p>
+<p>当他反向拆解那些做成不可能之事的人——埃隆·马斯克、史蒂夫·乔布斯，以及过去最伟大的创造者、思想者和建造者——他注意到他们之间有一个共同模式：他们的目标是妄想的。那就是他们成功的关键。下文会讲：为什么平均水平的目标通向失败，妄想目标的心理学，如何进入与极度成功者相同的现实，以及如何做成大多数人认为不可能的事。</p>
+<div class="box idea">
+  <div class="lab">这篇长文怎么读</div>
+  <ul>
+    <li><strong>第一章</strong>说明「现实的」目标为何通向失败：它们往往是别人替你选的。</li>
+    <li><strong>第二章</strong>讲选择性注意和五种内在驱力：妄想目标如何重接线。</li>
+    <li><strong>第三章</strong>给出设定妄想目标、抬高标准、聚焦最高杠杆路径的三步。</li>
+  </ul>
+  <p class="small" style="margin-bottom:0">「妄想」在文中不是贬义，而是「看起来不可能的目标 + 看起来不可能的时限」。作者也写到，下一封信会谈如何给目标加上重力。</p>
+</div>
+</section>
+<section id="c1">
+<h2><span class="no">第一章</span>为什么「现实的」目标通向失败与平庸</h2>
+<p class="lead">埃隆·马斯克说过：一个聪明工程师最常见的错误，是去优化一个本不该存在的东西。默认情况下，你就落在这一类里。</p>
+<p>你有目标，即便你从未设定过。头脑就是这样工作的。若你觉察到这一点，就能很快看见自己为何坚持不住那些亲手设定的目标。这里谈的不是新年决心，或某种因为镜子里的自己不好看而设定、第二天就忘的表层目标（因为另一个无意识的目标——通常是便利和舒适，或不引起别人注意——比终于把身材练好对你更重要）。这里谈的是：你的每一个念头、每一个行动，都在瞄准一个目标，像一枚热追踪导弹。你在沉默地为一个你从未选择、或别人替你选择的目标做优化。</p>
+<p>请停下来想一想：你想的或做的每一件事，都朝向一个目标。这一点极其重要。它意味着，若你不知道那些目标是什么，你就没有在控制自己的生活。</p>
+<p>事情通常是这样的：你出生；第一个目标是生存；父母已经想了很久他们希望你追求什么，他们「想要你最好」；他们教你走路、交流，最终教给你他们版本的成功——通常是社会传给他们的那些目标（上学、找好工作、赞美你的神）；你去上学，然后上大学，因为那「就是下一步」；你得到工作，达到里程碑，勾选格子；然后，在将近四分之一的人生之后，你开始怀疑这到底是不是你一开始想要的。</p>
+<p>熵说明系统趋向于无序。用到头脑上，心智熵意味着你的头脑，因而你的生活，会漂向无序和混乱。到某个点，系统变得不稳定，必须出现一个新的、更有序的结构，就像水龙头喷出的水最终会变成一个漩涡。在你的生活里，你会走到一个点：较低的那一部分想保持原样，较高的那一部分想要更多。那感觉像被撕成两半。那是一个信号，要你彻底扭转生活。</p>
+<p>「现实的」目标通向失败与平庸，是因为你选择它们的方式：你先看自己觉得可能的，再往下稀释一点，好让人不会笑你或觉得你是傻瓜。一个目标只有在已经符合父母、老师或五个最亲近的朋友对你的预期时，才会让你觉得「现实」。换句话说，你的头脑在笼子里。若你选择继续活在那个笼子里，你永远没有机会注意到一个可能改变人生的机会，更不必说去行动；生活会慢慢变糟，直到痛苦大到把你压垮，或你终究决定去追求一个妄想的目标。</p>
+<p class="one">你的每个行动都在瞄准某个目标；若那个目标是别人替你选的，「现实」只会把你留在笼子里。</p>
+</section>
+<section id="c2">
+<h2><span class="no">第二章</span>妄想目标的心理学</h2>
+<p class="lead">麦克斯韦·马尔茨（Maxwell Maltz）说过：一个把自己设想成「失败型的人」的人，尽管有全部的善意或意志力，哪怕机会简直是倒在他腿上，也会找到某种失败的办法。一个把自己设想成不公之义的受害者、「注定要受苦的人」的人，也总会找到环境来验证自己的看法。</p>
+<p>人类之所以独特，不是因为比动物有记忆、意识或更精致的智力，而是因为他们不断模拟未来，来驾驶现在。你想未来比想过去更多，而未来才造成你现在的行为，不是反过来。不是你的行动创造未来；你先创造未来，再朝它行动。这叫做选择性注意。你的大脑要么被刺激拖走，要么被一个目标引导。当你聚焦于一件事，就意味着，按定义，你没有聚焦于其余 99.99% 你本可以聚焦的事。你的注意力是目标导向的，而不是像破布娃娃一样被抛来抛去，寻找下一次廉价多巴胺。</p>
+<p>妄想目标会迫使这件事发生。想象两个目标截然不同的人。Tommy 的目标和几乎所有人一样：上学，受教育，找一份还行的工作，好终于住得起不错的公寓，并攒够物质上的身份符号去吸引伴侣。Johnny 的目标看起来不可能：在 6 个月里做成一份每月 10 万美元的内容生意。</p>
+<p>Tommy 有没有可能赚到超过「一份还行的工作」会付给他的钱？他会不会在学校之外学到什么，从而追求一个更赚钱的机会？不会，因为那不是他的注意力在选择的东西。他即使碰到改变人生的信息，脑子也会把它当成「噪音」，只因为它对正在追求的目标并不必要。Johnny 则不能像普通人那样想。为了达成那个妄想目标，他意识到自己正在做的大多数行动完全没用。</p>
+<p>一个设定得当的妄想目标，会把你的大脑推进未知，加速神经可塑性。一致性会巩固脑中的通路，但新奇和挑战能更快刺激学习与改变。把开关扳过去、对一个目标孤注一掷，会把大脑扔进一个别无选择、必须快速重接线的环境，新行为会成为新的基线。那时心流和执着开始造就一种幸福的生活质量。五种内在驱力开始叠在一起：</p>
+<div class="tw"><table>
+<thead><tr><th>驱力</th><th>它做什么</th></tr></thead>
+<tbody>
+<tr><td>好奇</td><td>想探索未知、学习如何改变、填补知识缺口。带来来自新奇的「好多巴胺」，以及提高注意力、让你准备好学习的去甲肾上腺素。</td></tr>
+<tr><td>热情</td><td>对那条能改变人生的路，建立起强烈热忱。带来更多好多巴胺和去甲肾上腺素。</td></tr>
+<tr><td>目的</td><td>感到自己的行动贡献于比自己更大的事。达成目标带来更多多巴胺，强化行为；血清素来自意义和归属；催产素来自连接。</td></tr>
+<tr><td>自主</td><td>想指导自己的生活和工作，控制选择、行动和环境。再次带来更多多巴胺，并降低那种「被关进盒子」的皮质醇，使创造性决策成为可能。</td></tr>
+<tr><td>精通</td><td>学习和成长的过程本身就是奖赏。带来能让你留在局里的、可持续的好多巴胺。</td></tr>
+</tbody>
+</table></div>
+<p>这一切听起来很好，作者也能听见你的反对：「可是 Dan，我以前试过设这样的目标，这些都没有发生。」是的。你的目标需要重力。它必须强到让生活里的其他一切都显得愚蠢而无意义。这很难做到，他会另写一封信，谈如何迷上一个改变人生的目标；眼下，先学习如何把妄想目标设定得当。</p>
+<p class="one">目标不是你撞上的终点，而是一个过滤器：它决定头脑把什么看成重要，把什么当成噪音。</p>
+</section>
+<section id="c3">
+<h2><span class="no">第三章</span>如何进入与极度成功者相同的现实</h2>
+<p class="lead">安东尼·德·梅洛（Anthony De Mello）说过：每一个伟大的想法，一开始都是亵渎。</p>
+<p>史蒂夫·乔布斯会走进房间，把一个不可能的截止日期或不可能的产品说得像已经决定了的事。「我们一月就会出货，而且它会做到这个」——带着如此完整的确信，让那屋里明知不可能的工程师离开时都相信了，然后像这不过是计划本身一样朝它建造。这就是乔布斯的「现实扭曲力场」。大多数人把它斥为魅力、操纵，或他只是个混蛋；其实他只是把房间里的注意力重新瞄准了。他拒绝被「这条时间线不可能成立」这种刺激拖走，而用一个未来靶子覆盖它。屋里的每一颗大脑开始选择一条路径，而不是选择它为什么行不通的理由。</p>
+<p>关键在于：目标不是你打中的目的地。把目标理解成目的地，是自我帮助话语里最大的误读之一。相反，目标是一个过滤器，决定你的大脑把什么看成重要、把什么忽略。目标是一种视角。你是否真的打中那个目标并不要紧，因为你至少会落在它附近，做出你以前认为不可能的进展。</p>
+<p>要设定得当的妄想目标，并创造你自己的现实扭曲力场，需要发生这些事。拿出一本笔记本，把它们写下来。</p>
+<ol class="steps">
+  <li><strong>安装这个视角。</strong>先想一个大到你觉得不可能的目标，再设一个短到你觉得不可能的时限。若你不知道该设什么目标，甚至不知道这辈子该做什么，想一想眼下生活里最痛苦、一旦解决就能让其他问题更容易的那个问题。对大多数人，通常是健身或财务：去健身房减掉 20 磅，能极大改善自信和精力，让扭转生活变得更容易；赚到更多钱能减轻压力、打开头脑，并让你投资生活的其他领域。「如何做到」不必现在就出现，单单设定目标，就能让头脑去识别和学习如何。然后问自己一个问题：你刚设的目标和时限，对现在的你来说是不可能的吗？也就是说，你现在的方法能把你带到那里吗？如果能，这个目标是线性的，不是不可能的。拒绝它，再往上抬。目标必须坐落在你现有的技能、习惯和对「什么是可能」的假定之外，正因为如此，它才会造出一副让你看见新现实、而不是一张待办清单的镜头。最后，目标必须是单一的、自己选择的。不能有互相竞争的目标，那会分裂焦点，也根本形不成一种视角。它也不能继承自父母、文化、行业或算法。把这件事设定完成的标志是：你能带着完整的确信说「我做这件事」，并立刻看见，你现在做的大多数事都与它无关。欢迎来到未知。那是最有意义的地方。</li>
+  <li><strong>为你不再做的事设定标准，并守住它们。</strong>有了设定得当的妄想目标，几乎没有什么能奏效。所以你必须审计自己的生活：每一个习惯、项目、客户、关系、惯例和义务。它们有任何一件能帮你到达目标吗？答案几乎肯定是没有。这是最难的部分。你要创造一个拒绝降低的标准：这些事你不再做，句号。你不是「差不多」停止周末派对，或「差不多」停止把自由职业服务卖得太便宜，你是彻底去掉它们。当然，说起来容易。人们卡在这里，是因为沉没成本、恐惧和缺乏问责。头脑是一台自我欺骗的机器，人类热爱对自己说谎。这是你练习残酷的自我诚实、撕掉多块创可贴的机会。把标准抬起来之后的完成态是：生活戏剧性地变简单。东西更少，义务更少，堵塞头脑、阻止行动的辩解也更少。</li>
+  <li><strong>聚焦你能得到的、杠杆最高的那条路。</strong>目标创造一个框架，让你能看见新机会；标准则从生活里减去一切不服务目标的东西，为注意力朝正确方向移动腾出空间。现在你必须接受：能达成目标的真正路径非常少。但你不会找到一条已经完全成形的路、一个人或一个机会。以健身为例，妄想目标（不可能的结果 + 不可能的时限）是在 6 个月内去参加健体比赛，或今年第一次蹲起 405 磅。一旦设定，看注意力会发生什么：「到场、举铁、重复」这条线性路不再管用。你需要结构，也许需要一位能让你快速走上正轨的教练；当前的训练计划必须只聚焦能把你带到那里的组数、次数和动作；睡眠和食物变成严格且不可谈判的事。这些你以前根本不会去想，因为旧目标把它们过滤成了噪音。作者决定要达到第一个单月 10 万美元时（对一个习惯于一年赚不到 10 万美元、收入还和时薪绑在一起的自由职业者来说，这是妄想目标），他在社交媒体上大约只有 1000 个粉丝。他显然无法像所有人一样，「持续发布，寄希望于算法注意到」。他必须找到力的倍增器。他需要一个 offer，于是不再把帖子看成产品，而看成一件人们会付钱的东西的分发渠道。他需要比 1000 个粉丝更多的分发，于是必须向粉丝更多的人借力：与一个有 5 万粉丝的人建立网络、交换价值，让对方把他的帖分享给自己的受众，从而为他的 offer 带来更多买家。</li>
+</ol>
+<p>若你也对这条路感兴趣，可以考虑加入 Creator Bootcamp。普通招生已经关闭，但购买 <a href="https://eden.so/">Eden</a> 时会附带。Eden 是第二大脑：保存任何想法，研究哪些想法已经在奏效，做出让人无法忽视的内容；下一次更新后，很快就能为你的知识得到报酬（他的使命是让你无摩擦地上架第一款产品，从而开始从兴趣中赚钱）。至少，注册一个免费账号四处看看，以便那次更新上线时能接到通知。</p>
+<p>当你的焦点变成单一的，你已经比 99% 的人类更「自律」，但你热爱它。这是你能在这个星球上体验到的最伟大的事情之一。若你感觉不到这种喜悦，那是另一个问题。下一封信，他会谈如何给目标加上重力：让目标有意义到你不得不把它做成。</p>
+<p class="small">出处：Dan Koe，X Article <a href="https://x.com/thedankoe/status/2098813973714149757">You need to be delusional if you want to succeed</a>，2026-09-13 00:40（Asia/Shanghai）。马斯克、马尔茨、德·梅洛的话，以及乔布斯「现实扭曲力场」的叙述，均出自该篇正文。</p>
+<p class="one">把目标设到对现在的你不可能，再砍掉不服务它的一切，注意力才会看见新的路。</p>
+</section>
+<section id="glossary">
+<h2><span class="no">附录</span>术语表与出处</h2>
+<h3>术语表</h3>
+<div class="tw"><table>
+<thead><tr><th>用语</th><th>文中的意思</th></tr></thead>
+<tbody>
+<tr><td>妄想目标</td><td>一个大到你觉得不可能的结果，加上一个短到你觉得不可能的时限；它必须超出你现有的技能、习惯和假定。</td></tr>
+<tr><td>选择性注意</td><td>大脑要么被刺激拖走，要么被目标引导；目标决定什么被看成重要，什么被当成噪音。</td></tr>
+<tr><td>现实扭曲力场</td><td>文中用来描述乔布斯把「不可能」说成既定计划、从而把一屋子人的注意力重新瞄准的方式。</td></tr>
+<tr><td>力的倍增器</td><td>能让结果不再线性依赖你现有资源的安排，例如把帖子当作 offer 的分发，或向更大的受众借力。</td></tr>
+</tbody>
+</table></div>
+<h3>出处（按重要程度）</h3>
+<ul class="src-list">
+<li>Dan Koe，X Article《You need to be delusional if you want to succeed》（2026-09-13 00:40，Asia/Shanghai）：<a href="https://x.com/thedankoe/status/2098813973714149757">https://x.com/thedankoe/status/2098813973714149757</a> —— 全文</li>
+<li>文中的埃隆·马斯克、麦克斯韦·马尔茨、安东尼·德·梅洛，以及乔布斯的叙述，均出自该篇正文，未另查原书或传记。</li>
+<li>Creator Bootcamp：<a href="https://eden.so/bootcamp">https://eden.so/bootcamp</a>；Eden：<a href="https://eden.so/">https://eden.so/</a></li>
+</ul>
+<p class="small">说明：依据 X 返回的 <code>article.plain_text</code> 译出。作者写到下一封信会谈如何给目标加重力，那是预告，不是本篇已展开的内容。Tommy / Johnny 是原文中的假想人物，译文保留。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>
