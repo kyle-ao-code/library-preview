@@ -1,9 +1,9 @@
 // 首页左边缘目录。只读现有数据，不新开页面。
-// 顺序：文摘、馆藏、晨报、官方消息、关于本馆。某一栏没有数据就不出现。
+// 顺序：知识库、X 精选推文、晨报、官方消息、关于本馆。某一栏没有数据就不出现。
 // 不看 PREVIEW：晨报、官方消息、关于本馆在正式站首页也有，预览构建里只要数据在就放进目录。
 // 文摘按人名分组。标签 Naval Ravikant 和「纳瓦尔」合成一组，组名用「纳瓦尔」。
 // 人名按该名下最新一篇排；同一天则看 digest.json 里更靠前的那篇。组内新的在前，同一天保持文件顺序。
-// 馆藏沿用 featured.json 的分类顺序，组内按发布时间新的在前，链到原帖。不按纯文字 / 图片 / 视频分。
+// X 精选推文只列到分类，顺序沿用 featured.json。点分类打开首页 #featured，并用现有 ?topic= 选中该分类。不列单条推文。
 import digest from '../data/digest.json';
 import featured from '../data/featured.json';
 import home from '../data/home.json';
@@ -77,18 +77,12 @@ export function homeCatalog(base: string): CatalogSection[] {
     });
   }
 
-  const topics = ((featured as { topics?: { name: string }[] }).topics) || [];
-  const posts = [...((featured as { items?: { topic?: string; text?: string; url?: string; created_at?: string }[] }).items || [])]
-    .sort((a, c) => String(c.created_at || '').localeCompare(String(a.created_at || '')));
-  const featuredGroups = topics
-    .map((t) => ({
-      label: t.name,
-      links: posts
-        .filter((p) => p.topic === t.name && p.url && line(p.text || ''))
-        .map((p) => ({ title: line(p.text || ''), href: p.url as string, external: true })),
-    }))
-    .filter((g) => g.links.length > 0);
-  if (featuredGroups.length) sections.push({ id: 'featured', label: '馆藏', groups: featuredGroups });
+  const topics = ((featured as { topics?: { name: string; slug: string }[] }).topics) || [];
+  const usedTopics = new Set(((featured as { items?: { topic?: string }[] }).items || []).map((p) => p.topic));
+  const featuredLinks = topics
+    .filter((t) => t.name && t.slug && usedTopics.has(t.name))
+    .map((t) => ({ title: t.name, href: `${b}?topic=${encodeURIComponent(t.slug)}#featured` }));
+  if (featuredLinks.length) sections.push({ id: 'featured', label: 'X 精选推文', groups: [{ label: '', links: featuredLinks }] });
 
   const dates: string[] = morning.dates || [];
   const morningGroups = dates
