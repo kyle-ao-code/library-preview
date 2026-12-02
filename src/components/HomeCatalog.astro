@@ -168,11 +168,11 @@ const isCurrent = (href: string) => !/[?#]/.test(href) && normPath(href) === her
     border-right: 1px solid rgba(10, 10, 10, .08);
     box-shadow: 1px 0 0 rgba(10, 10, 10, .04), 18px 0 48px -20px rgba(10, 10, 10, .28);
   }
-  .home-catalog-hd { padding: 20px 20px 0; }
+  .home-catalog-hd { padding: 18px 20px 0; }
   .home-catalog-hd h2 {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: .18em;
+    letter-spacing: .14em;
     color: var(--c-text-2);
   }
   .home-catalog-search {
@@ -181,15 +181,16 @@ const isCurrent = (href: string) => !/[?#]/.test(href) && normPath(href) === her
   }
   .home-catalog-search input {
     width: 100%;
-    height: 32px;
-    padding: 0 2px 6px;
+    height: 36px;
+    padding: 0 2px 7px;
     border: 0;
     border-bottom: 1px solid rgba(10, 10, 10, .14);
     border-radius: 0;
     background: transparent;
     color: var(--c-text);
     font: inherit;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 400;
   }
   .home-catalog-search input::placeholder { color: var(--c-text-3); }
   .home-catalog-search input:focus-visible {
@@ -219,17 +220,19 @@ const isCurrent = (href: string) => !/[?#]/.test(href) && normPath(href) === her
     border: 2px solid transparent;
     background-clip: padding-box;
   }
+  /* 层级：分组名是眉标；人名是章；文章标题是条目，缩进在人名下面。分类和关于本馆是板块入口，比篇名稍强、缩进更少。 */
   .home-catalog-sec > h3 {
     position: sticky;
     top: 0;
     z-index: 1;
     margin: 0;
-    padding: 16px 20px 6px;
+    padding: 18px 20px 8px;
     background: var(--cat-paper);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: .16em;
     color: var(--c-text-2);
+    cursor: default;
   }
   .home-catalog-group { min-width: 0; }
   .home-catalog-group h4 {
@@ -237,15 +240,19 @@ const isCurrent = (href: string) => !/[?#]/.test(href) && normPath(href) === her
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
-    margin: 14px 0 2px;
-    padding: 0 20px 5px;
+    margin: 28px 0 0;
+    padding: 6px 20px 10px;
     border-bottom: 1px solid rgba(10, 10, 10, .06);
-    font-size: 13.5px;
-    font-weight: 650;
+    font-size: 15px;
+    font-weight: 600;
     letter-spacing: -.01em;
     color: var(--c-text);
+    cursor: default;
   }
-  .home-catalog-sec > h3 + .home-catalog-group h4 { margin-top: 4px; }
+  .home-catalog-sec > h3 + .home-catalog-group h4 {
+    margin-top: 0;
+    padding-top: 2px;
+  }
   .home-catalog-group h4 .who {
     min-width: 0;
     overflow: hidden;
@@ -255,8 +262,8 @@ const isCurrent = (href: string) => !/[?#]/.test(href) && normPath(href) === her
   .home-catalog-group h4 .n {
     position: relative;
     flex: none;
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 400;
     color: var(--c-text-3);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
@@ -277,10 +284,11 @@ const isCurrent = (href: string) => !/[?#]/.test(href) && normPath(href) === her
     min-width: 0;
     max-width: 100%;
     margin: 0;
-    padding: 5px 20px 5px 28px;
+    padding: 8px 20px 8px 36px;
     border-radius: 0;
-    font-size: 13px;
-    line-height: 1.35;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.45;
     letter-spacing: -.01em;
     color: #3a3a3a;
     white-space: nowrap;
@@ -288,29 +296,32 @@ const isCurrent = (href: string) => !/[?#]/.test(href) && normPath(href) === her
     text-overflow: ellipsis;
   }
   .home-catalog-sec[data-sec="featured"] a {
-    padding: 7px 20px;
-    font-size: 14px;
+    padding: 8px 20px 8px 28px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
     color: var(--c-text);
   }
-  .home-catalog-scroll a:hover { background: rgba(10, 10, 10, .04); color: var(--c-text); }
+  .home-catalog-scroll a:hover { background: rgba(10, 10, 10, .04); }
   .home-catalog-scroll a.is-current {
     color: var(--c-text);
-    font-weight: 650;
-    background: rgba(10, 10, 10, .05);
+    font-weight: 500;
+    background: rgba(10, 10, 10, .08);
     box-shadow: inset 2px 0 0 var(--c-text);
   }
-  .home-catalog-scroll a.is-current:hover { background: rgba(10, 10, 10, .07); }
+  .home-catalog-scroll a.is-current:hover { background: rgba(10, 10, 10, .11); }
   .home-catalog-scroll a.home-catalog-about {
-    margin-top: 10px;
-    padding: 14px 20px 6px;
+    margin-top: 12px;
+    padding: 16px 20px 8px;
     border-top: 1px solid rgba(10, 10, 10, .06);
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
     letter-spacing: -.01em;
     color: var(--c-text);
   }
   .home-catalog-scroll .ext { color: var(--c-text-3); }
-  .home-catalog-empty { margin: 16px 20px; font-size: 13px; color: var(--c-text-2); }
+  .home-catalog-empty { margin: 16px 20px; font-size: 14px; color: var(--c-text-2); }
   .home-catalog-sec.is-out,
   .home-catalog-group.is-out,
   .home-catalog-scroll a.is-out { display: none; }
