@@ -3,6 +3,7 @@
 import '../styles/tokens.css';
 import '../styles/site.css';
 import site from '../site.json';
+import SiteDrawer from '../components/SiteDrawer.astro';
 const { title = site.name, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const ogImage = new URL(`${base}icon-512.png`, Astro.site).href;
@@ -29,5 +30,6 @@ const ogImage = new URL(`${base}icon-512.png`, Astro.site).href;
 <body>
   {__PREVIEW__ && <div class="preview-bar">预览版，待 Kyle 审核</div>}
   <slot />
+  <SiteDrawer />
 </body>
 </html>

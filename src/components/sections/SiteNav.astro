@@ -13,6 +13,7 @@ const items = links.some((l: any) => l.id === 'digest') ? links : [...links.slic
 <nav class="nav" data-section="nav">
   <div class="wrap nav-in">
     <a class="brand" href={base}><img class="tile" src={`${base}logo-tile-dark.svg`} alt="" width="30" height="30" /><span class="nm">{site.name}</span></a>
+    <button class="btn ghost nav-toggle" type="button" data-drawer-open aria-expanded="false" aria-controls="site-drawer" aria-label="打开目录">目录</button>
     <div class="links">
       {items.map((l: any, i: number) => <a class={(active ? l.id === active : i === 0) ? 'on' : undefined} href={l.href} data-spy={active || l.page ? undefined : l.id} aria-current={active && l.id === active ? 'page' : undefined}>{l.label}</a>)}
       <a href={`https://x.com/${site.handle}`} target="_blank" rel="noopener">X ↗</a>
