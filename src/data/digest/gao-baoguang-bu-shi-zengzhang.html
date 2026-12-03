@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高曝光不是增长：72 条过 2 万根帖复盘 · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#conclusion">一 · 先看结论</a></li>
+    <li><a href="#split">二 · 高曝光不等于高转化</a></li>
+    <li><a href="#table">三 · 可核对分层</a></li>
+    <li><a href="#patterns">四 · 共性从数据里长出来</a></li>
+    <li><a href="#why">五 · 为什么曝光会这么高</a></li>
+    <li><a href="#do-dont">六 · 发扬什么，别学什么</a></li>
+    <li><a href="#checklist">七 · 以后发帖的成功率清单</a></li>
+    <li><a href="#caveats">八 · 口径与边界</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：高曝光不是增长：72 条过 2 万根帖复盘" width="3000" height="1200">
+  <div class="kicker">凯尔的图书馆 · X 复盘</div>
+  <h1>高曝光不是增长：72 条过 2 万根帖复盘</h1>
+  <p class="sub">过去 3 个月曝光超过 2 万的 72 条根帖里，真正带收藏信号的是方法论和可收藏的反差故事；百万级颜值图集是空爆。赞率和收藏率是带粉代理指标，不是已证实涨粉。快照 2026-11-30 18:26–18:32（Asia/Shanghai）。</p>
+  <div class="meta">整理：2026-11-30 · 快照 2026-11-30 18:26–18:32（Asia/Shanghai），公开接口 impression / like / bookmark</div>
+</header>
+
+<section id="conclusion">
+  <h2><span class="no">第一章</span>先看结论</h2>
+  <div class="box idea">
+    <div class="lab">结论</div>
+    <p><strong>过 2 万曝光只是进样本的门槛，不是增长成功。</strong>收藏率 ≥ 0.50% 的 10 条才是本批里最接近带粉的「真成功」（代理指标，不是逐帖涨粉实证），只占 14% 的帖，却拿走 62.8% 的收藏。方法论 8 条只占曝光 8.4%，拿走收藏 46.3%。伊万卡式纯颜值编年、改口通报、名字 trivia 和没有判断的合影视频是空爆：曝光可以极高，赞率和收藏率掉在样本底部。以后优先发扬可收藏的方法论，以及带履历冲突、出身故事的人物志；不要把伊万卡式颜值图集当成增长样板。</p>
+  </div>
+  <p class="lead">分层先看收藏率：≥ 0.50% 为高转化（10 条）；0.15%–0.50% 为中转化（19 条）；低于 0.15% 但未进空爆为低转化（23 条）；收藏率低于 0.05% 且赞率低于 0.20% 为空爆（20 条）。赞率 = 赞 ÷ 曝光，收藏率 = 收藏 ÷ 曝光。既有周报结论在这 72 条上成立，不修订：百万级低赞率人物图几乎不带粉；高收藏方法论（H 类）才是带粉引擎。</p>
+  <div class="tw"><table>
+    <thead>
+      <tr><th>数字</th><th>含义</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>62.8%</td><td>高转化 10 条占收藏</td><td>12,855 / 20,469 次收藏</td></tr>
+      <tr><td>46.3%</td><td>方法论 8 条占收藏</td><td>只占曝光 8.4%，中位收藏率 1.04%</td></tr>
+      <tr><td>0.01%</td><td>伊万卡颜值图集收藏率</td><td>曝光 1,060,381，赞率 0.03%</td></tr>
+      <tr><td>14.3%</td><td>过 2 万的根帖占比</td><td>502 条中位曝光 2,100.5，右尾拿走 86.2% 曝光</td></tr>
+    </tbody>
+  </table></div>
+  <p class="one">过 2 万只是进样本的门槛；本批里最接近带粉的，是收藏率过 0.50% 的那 14% 的帖。</p>
+</section>
+
+<section id="split">
+  <h2><span class="no">第二章</span>高曝光不等于高转化</h2>
+  <p class="lead">横轴是收藏率，纵轴是赞率，点的大小是曝光。右上是高转化，左下大点是空爆。为了颜色只跟三系列，散点把圈内事件和 Hyperliquid 合成一色；Lazarus 导读是这一色里唯一标出的高转化。</p>
+  <figure>
+    <svg viewBox="0 0 720 560" role="img" aria-label="72 条根帖散点图：横轴收藏率 0 到 2%，纵轴赞率 0 到 1.6%，点的大小表示曝光。右上为高转化，左下大点为空爆。三色分别为方法论、人物志、圈内与 HL。">
+<rect x="72" y="40" width="558" height="440" class="f-paper"/>
+<line x1="72" y1="480.00" x2="630" y2="480.00" class="l-line" stroke-width="1" fill="none"/>
+<text x="64" y="484.00" font-size="11" text-anchor="end" class="s-ink3">0.0%</text>
+<line x1="72" y1="370.00" x2="630" y2="370.00" class="l-line" stroke-width="1" fill="none"/>
+<text x="64" y="374.00" font-size="11" text-anchor="end" class="s-ink3">0.4%</text>
+<line x1="72" y1="260.00" x2="630" y2="260.00" class="l-line" stroke-width="1" fill="none"/>
+<text x="64" y="264.00" font-size="11" text-anchor="end" class="s-ink3">0.8%</text>
+<line x1="72" y1="150.00" x2="630" y2="150.00" class="l-line" stroke-width="1" fill="none"/>
+<text x="64" y="154.00" font-size="11" text-anchor="end" class="s-ink3">1.2%</text>
+<line x1="72" y1="40.00" x2="630" y2="40.00" class="l-line" stroke-width="1" fill="none"/>
+<text x="64" y="44.00" font-size="11" text-anchor="end" class="s-ink3">1.6%</text>
+<line x1="72.00" y1="40" x2="72.00" y2="480" class="l-line" stroke-width="1" fill="none"/>
+<text x="72.00" y="496" font-size="11" text-anchor="middle" class="s-ink3">0.0%</text>
+<line x1="211.50" y1="40" x2="211.50" y2="480" class="l-line" stroke-width="1" fill="none"/>
+<text x="211.50" y="496" font-size="11" text-anchor="middle" class="s-ink3">0.5%</text>
+<line x1="351.00" y1="40" x2="351.00" y2="480" class="l-line" stroke-width="1" fill="none"/>
+<text x="351.00" y="496" font-size="11" text-anchor="middle" class="s-ink3">1.0%</text>
+<line x1="490.50" y1="40" x2="490.50" y2="480" class="l-line" stroke-width="1" fill="none"/>
+<text x="490.50" y="496" font-size="11" text-anchor="middle" class="s-ink3">1.5%</text>
+<line x1="630.00" y1="40" x2="630.00" y2="480" class="l-line" stroke-width="1" fill="none"/>
+<text x="630.00" y="496" font-size="11" text-anchor="middle" class="s-ink3">2.0%</text>
+<text x="72" y="22" font-size="13" text-anchor="start" class="s-ink2">赞率</text>
+<text x="351.0" y="550" font-size="13" text-anchor="middle" class="s-ink2">收藏率</text>
+<circle cx="124" cy="20" r="5" class="s-acc" fill-opacity="0.85"/>
+<text x="134" y="24" font-size="12" class="s-ink2">方法论</text>
+<circle cx="232" cy="20" r="5" class="s-blue" fill-opacity="0.85"/>
+<text x="242" y="24" font-size="12" class="s-ink2">人物志</text>
+<circle cx="340" cy="20" r="5" class="s-green" fill-opacity="0.85"/>
+<text x="350" y="24" font-size="12" class="s-ink2">圈内与 HL</text>
+<circle cx="88.66" cy="433.08" r="19.70" class="s-blue" fill-opacity="0.55"><title>伊凡娜励志编年 · 人物志 · 曝光 1,198,431 · 赞率 0.17% · 收藏率 0.06%</title></circle>
+<circle cx="88.66" cy="433.08" r="19.70" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="75.01" cy="472.41" r="18.57" class="s-blue" fill-opacity="0.55"><title>伊万卡颜值图集 · 人物志 · 曝光 1,060,381 · 赞率 0.03% · 收藏率 0.01%</title></circle>
+<circle cx="75.01" cy="472.41" r="18.57" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="135.56" cy="344.43" r="14.48" class="s-blue" fill-opacity="0.55"><title>土豆姐颜值变迁 · 人物志 · 曝光 629,559 · 赞率 0.49% · 收藏率 0.23%</title></circle>
+<circle cx="135.56" cy="344.43" r="14.48" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="78.25" cy="434.24" r="12.93" class="s-green" fill-opacity="0.55"><title>Jeff 羞涩与保镖现场视频 · Hyperliquid · 曝光 495,136 · 赞率 0.17% · 收藏率 0.02%</title></circle>
+<circle cx="78.25" cy="434.24" r="12.93" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="515.00" cy="237.86" r="10.72" class="s-acc" fill-opacity="0.55"><title>土豆姐 Grok Bot 方法论 · 方法论 · 曝光 331,975 · 赞率 0.88% · 收藏率 1.59%</title></circle>
+<circle cx="515.00" cy="237.86" r="10.72" fill="none" class="l-acc" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="86.15" cy="449.09" r="10.53" class="s-blue" fill-opacity="0.55"><title>黄胜斌人物志 · 人物志 · 曝光 319,332 · 赞率 0.11% · 收藏率 0.05%</title></circle>
+<circle cx="86.15" cy="449.09" r="10.53" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="87.96" cy="427.37" r="10.32" class="s-green" fill-opacity="0.55"><title>币安被盗·7年前对照 · 圈内事件 · 曝光 306,146 · 赞率 0.19% · 收藏率 0.06%</title></circle>
+<circle cx="87.96" cy="427.37" r="10.32" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="75.10" cy="474.50" r="10.06" class="s-green" fill-opacity="0.55"><title>币安改口·复杂攻击 · 圈内事件 · 曝光 289,456 · 赞率 0.02% · 收藏率 0.01%</title></circle>
+<circle cx="75.10" cy="474.50" r="10.06" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="384.98" cy="89.45" r="9.64" class="s-green" fill-opacity="0.55"><title>Lazarus 纪录片导读 · 圈内事件 · 曝光 264,049 · 赞率 1.42% · 收藏率 1.12%</title></circle>
+<circle cx="384.98" cy="89.45" r="9.64" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="110.47" cy="268.83" r="9.53" class="s-blue" fill-opacity="0.55"><title>Jon Ossoff 人物 · 人物志 · 曝光 257,456 · 赞率 0.77% · 收藏率 0.14%</title></circle>
+<circle cx="110.47" cy="268.83" r="9.53" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="81.29" cy="455.11" r="9.44" class="s-blue" fill-opacity="0.55"><title>黄敏珊人物志 · 人物志 · 曝光 251,996 · 赞率 0.09% · 收藏率 0.03%</title></circle>
+<circle cx="81.29" cy="455.11" r="9.44" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="87.93" cy="444.28" r="9.40" class="s-blue" fill-opacity="0.55"><title>洛丽人物志 · 人物志 · 曝光 250,225 · 赞率 0.13% · 收藏率 0.06%</title></circle>
+<circle cx="87.93" cy="444.28" r="9.40" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="190.32" cy="262.48" r="8.91" class="s-blue" fill-opacity="0.55"><title>孙宇晨快问快答完整版 · 人物志 · 曝光 222,366 · 赞率 0.79% · 收藏率 0.42%</title></circle>
+<circle cx="190.32" cy="262.48" r="8.91" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="80.37" cy="456.07" r="7.15" class="s-blue" fill-opacity="0.55"><title>孙宇晨 80 秒快问快答 · 人物志 · 曝光 136,785 · 赞率 0.09% · 收藏率 0.03%</title></circle>
+<circle cx="80.37" cy="456.07" r="7.15" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="105.59" cy="440.87" r="6.71" class="s-blue" fill-opacity="0.55"><title>宝二爷育儿观 · 人物志 · 曝光 118,779 · 赞率 0.14% · 收藏率 0.12%</title></circle>
+<circle cx="105.59" cy="440.87" r="6.71" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="325.44" cy="311.70" r="6.46" class="s-acc" fill-opacity="0.55"><title>土豆姐自动化长图 · 方法论 · 曝光 108,981 · 赞率 0.61% · 收藏率 0.91%</title></circle>
+<circle cx="325.44" cy="311.70" r="6.46" fill="none" class="l-acc" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="107.13" cy="418.56" r="6.18" class="s-green" fill-opacity="0.55"><title>Wang 与 Jeff 的 HRT 同期实习 · Hyperliquid · 曝光 98,482 · 赞率 0.22% · 收藏率 0.13%</title></circle>
+<circle cx="107.13" cy="418.56" r="6.18" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="80.51" cy="467.27" r="6.08" class="s-green" fill-opacity="0.55"><title>黑客为何钟爱 THORChain · 圈内事件 · 曝光 94,961 · 赞率 0.05% · 收藏率 0.03%</title></circle>
+<circle cx="80.51" cy="467.27" r="6.08" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="77.91" cy="465.12" r="6.06" class="s-blue" fill-opacity="0.55"><title>土豆姐名字读音 · 人物志 · 曝光 94,348 · 赞率 0.05% · 收藏率 0.02%</title></circle>
+<circle cx="77.91" cy="465.12" r="6.06" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="126.27" cy="306.92" r="5.85" class="s-blue" fill-opacity="0.55"><title>黄仁勋原生家庭 · 人物志 · 曝光 86,907 · 赞率 0.63% · 收藏率 0.19%</title></circle>
+<circle cx="126.27" cy="306.92" r="5.85" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="99.34" cy="402.67" r="5.84" class="s-blue" fill-opacity="0.55"><title>Jadoodoo 出圈 · 人物志 · 曝光 86,756 · 赞率 0.28% · 收藏率 0.10%</title></circle>
+<circle cx="99.34" cy="402.67" r="5.84" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="92.31" cy="432.31" r="5.83" class="s-blue" fill-opacity="0.55"><title>Saxon 是马斯克儿子 · 人物志 · 曝光 86,487 · 赞率 0.17% · 收藏率 0.07%</title></circle>
+<circle cx="92.31" cy="432.31" r="5.83" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="74.93" cy="464.65" r="5.82" class="s-green" fill-opacity="0.55"><title>Wang、Jeff、Scott 爬山合影 · Hyperliquid · 曝光 86,021 · 赞率 0.06% · 收藏率 0.01%</title></circle>
+<circle cx="74.93" cy="464.65" r="5.82" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="82.13" cy="460.69" r="5.80" class="s-green" fill-opacity="0.55"><title>Gracy 认定朝鲜黑客 · 圈内事件 · 曝光 85,486 · 赞率 0.07% · 收藏率 0.04%</title></circle>
+<circle cx="82.13" cy="460.69" r="5.80" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="160.44" cy="256.21" r="5.78" class="s-blue" fill-opacity="0.55"><title>黄仁勋掌舵 33 年图集 · 人物志 · 曝光 84,545 · 赞率 0.81% · 收藏率 0.32%</title></circle>
+<circle cx="160.44" cy="256.21" r="5.78" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="137.51" cy="411.52" r="5.77" class="s-acc" fill-opacity="0.55"><title>神鱼三层仓位法 · 方法论 · 曝光 84,344 · 赞率 0.25% · 收藏率 0.23%</title></circle>
+<circle cx="137.51" cy="411.52" r="5.77" fill="none" class="l-acc" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="108.21" cy="389.80" r="5.74" class="s-green" fill-opacity="0.55"><title>Jeff 为何只招奥赛奖牌得主 · Hyperliquid · 曝光 83,227 · 赞率 0.33% · 收藏率 0.13%</title></circle>
+<circle cx="108.21" cy="389.80" r="5.74" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="109.78" cy="410.51" r="5.56" class="s-blue" fill-opacity="0.55"><title>狗狗币教主旧访谈 · 人物志 · 曝光 77,560 · 赞率 0.25% · 收藏率 0.14%</title></circle>
+<circle cx="109.78" cy="410.51" r="5.56" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="435.65" cy="176.26" r="5.50" class="s-acc" fill-opacity="0.55"><title>李笑来戒烟方法论 · 方法论 · 曝光 75,416 · 赞率 1.10% · 收藏率 1.30%</title></circle>
+<circle cx="435.65" cy="176.26" r="5.50" fill="none" class="l-acc" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="75.71" cy="447.88" r="5.49" class="s-green" fill-opacity="0.55"><title>许家印与 Gracy 评论区对照 · 圈内事件 · 曝光 75,313 · 赞率 0.12% · 收藏率 0.01%</title></circle>
+<circle cx="75.71" cy="447.88" r="5.49" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="92.34" cy="396.65" r="5.32" class="s-blue" fill-opacity="0.55"><title>伊万卡外婆玛丽续篇 · 人物志 · 曝光 69,955 · 赞率 0.30% · 收藏率 0.07%</title></circle>
+<circle cx="92.34" cy="396.65" r="5.32" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="124.87" cy="405.28" r="5.26" class="s-green" fill-opacity="0.55"><title>HRT 实习竞赛细节续篇 · Hyperliquid · 曝光 68,088 · 赞率 0.27% · 收藏率 0.19%</title></circle>
+<circle cx="124.87" cy="405.28" r="5.26" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="187.51" cy="316.60" r="5.17" class="s-blue" fill-opacity="0.55"><title>湾区亚女与夏淳访谈 · 人物志 · 曝光 65,463 · 赞率 0.59% · 收藏率 0.41%</title></circle>
+<circle cx="187.51" cy="316.60" r="5.17" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="571.08" cy="83.70" r="5.11" class="s-acc" fill-opacity="0.55"><title>Dan Koe「8 小时建造别人的梦想」 · 方法论 · 曝光 63,561 · 赞率 1.44% · 收藏率 1.79%</title></circle>
+<circle cx="571.08" cy="83.70" r="5.11" fill="none" class="l-acc" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="72.89" cy="473.81" r="5.06" class="s-blue" fill-opacity="0.55"><title>追问黄乐的老公是谁 · 人物志 · 曝光 62,126 · 赞率 0.02% · 收藏率 0.00%</title></circle>
+<circle cx="72.89" cy="473.81" r="5.06" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="99.31" cy="422.91" r="4.96" class="s-blue" fill-opacity="0.55"><title>Ossoff 政见续篇 · 人物志 · 曝光 59,236 · 赞率 0.21% · 收藏率 0.10%</title></circle>
+<circle cx="99.31" cy="422.91" r="4.96" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="82.30" cy="441.50" r="4.78" class="s-green" fill-opacity="0.55"><title>Jeff 解释 HYPE 为何不上 CEX · Hyperliquid · 曝光 54,268 · 赞率 0.14% · 收藏率 0.04%</title></circle>
+<circle cx="82.30" cy="441.50" r="4.78" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="92.79" cy="337.69" r="4.70" class="s-blue" fill-opacity="0.55"><title>马斯克之子小 X · 人物志 · 曝光 52,372 · 赞率 0.52% · 收藏率 0.07%</title></circle>
+<circle cx="92.79" cy="337.69" r="4.70" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="107.54" cy="283.07" r="4.68" class="s-blue" fill-opacity="0.55"><title>Lex 逆风声援黄仁勋 · 人物志 · 曝光 51,811 · 赞率 0.72% · 收藏率 0.13%</title></circle>
+<circle cx="107.54" cy="283.07" r="4.68" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="396.45" cy="218.75" r="4.57" class="s-acc" fill-opacity="0.55"><title>长文变视频的自用方法 · 方法论 · 曝光 48,843 · 赞率 0.95% · 收藏率 1.16%</title></circle>
+<circle cx="396.45" cy="218.75" r="4.57" fill="none" class="l-acc" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="74.87" cy="471.48" r="4.55" class="s-green" fill-opacity="0.55"><title>黑客「AI 变现期」 · 圈内事件 · 曝光 48,436 · 赞率 0.03% · 收藏率 0.01%</title></circle>
+<circle cx="74.87" cy="471.48" r="4.55" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="233.51" cy="280.43" r="4.55" class="s-blue" fill-opacity="0.55"><title>土豆姐财务转工程反差 · 人物志 · 曝光 48,364 · 赞率 0.73% · 收藏率 0.58%</title></circle>
+<circle cx="233.51" cy="280.43" r="4.55" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="78.95" cy="384.22" r="4.55" class="s-green" fill-opacity="0.55"><title>Gate 与美少女拉锯 · 圈内事件 · 曝光 48,237 · 赞率 0.35% · 收藏率 0.02%</title></circle>
+<circle cx="78.95" cy="384.22" r="4.55" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="98.03" cy="435.50" r="4.54" class="s-blue" fill-opacity="0.55"><title>2021 年的宝二爷 · 人物志 · 曝光 48,209 · 赞率 0.16% · 收藏率 0.09%</title></circle>
+<circle cx="98.03" cy="435.50" r="4.54" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="134.83" cy="357.32" r="4.52" class="s-blue" fill-opacity="0.55"><title>Elon 衣着彩蛋图集 · 人物志 · 曝光 47,519 · 赞率 0.45% · 收藏率 0.23%</title></circle>
+<circle cx="134.83" cy="357.32" r="4.52" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="197.83" cy="280.82" r="4.42" class="s-green" fill-opacity="0.55"><title>朝鲜黑客是怎么被造出来的 · 圈内事件 · 曝光 45,009 · 赞率 0.72% · 收藏率 0.45%</title></circle>
+<circle cx="197.83" cy="280.82" r="4.42" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="75.21" cy="468.04" r="4.36" class="s-blue" fill-opacity="0.55"><title>Elon 为黄仁勋站台应援衫 · 人物志 · 曝光 43,668 · 赞率 0.04% · 收藏率 0.01%</title></circle>
+<circle cx="75.21" cy="468.04" r="4.36" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="122.11" cy="397.69" r="4.14" class="s-blue" fill-opacity="0.55"><title>Kimchi 一天 Vlog · 人物志 · 曝光 38,421 · 赞率 0.30% · 收藏率 0.18%</title></circle>
+<circle cx="122.11" cy="397.69" r="4.14" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="101.55" cy="453.05" r="4.11" class="s-blue" fill-opacity="0.55"><title>宝二爷代孕子女 · 人物志 · 曝光 37,764 · 赞率 0.10% · 收藏率 0.11%</title></circle>
+<circle cx="101.55" cy="453.05" r="4.11" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="146.58" cy="364.17" r="4.07" class="s-blue" fill-opacity="0.55"><title>金明摁住孙宇晨回应「某甜」 · 人物志 · 曝光 37,036 · 赞率 0.42% · 收藏率 0.27%</title></circle>
+<circle cx="146.58" cy="364.17" r="4.07" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="78.05" cy="458.41" r="4.07" class="s-blue" fill-opacity="0.55"><title>特朗普与希拉里晚宴对照 · 人物志 · 曝光 36,932 · 赞率 0.08% · 收藏率 0.02%</title></circle>
+<circle cx="78.05" cy="458.41" r="4.07" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="95.55" cy="388.64" r="4.06" class="s-green" fill-opacity="0.55"><title>Gracy：攻守天生不对称 · 圈内事件 · 曝光 36,725 · 赞率 0.33% · 收藏率 0.08%</title></circle>
+<circle cx="95.55" cy="388.64" r="4.06" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="152.77" cy="330.07" r="4.01" class="s-blue" fill-opacity="0.55"><title>神鱼看 BTC：数字黄金 · 人物志 · 曝光 35,583 · 赞率 0.55% · 收藏率 0.29%</title></circle>
+<circle cx="152.77" cy="330.07" r="4.01" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="82.66" cy="459.02" r="3.94" class="s-blue" fill-opacity="0.55"><title>孙宇晨「人生打法」三神合体 · 人物志 · 曝光 34,073 · 赞率 0.08% · 收藏率 0.04%</title></circle>
+<circle cx="82.66" cy="459.02" r="3.94" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="98.64" cy="433.39" r="3.86" class="s-green" fill-opacity="0.55"><title>Papertrade 创始人 Jez 抓周 · Hyperliquid · 曝光 32,450 · 赞率 0.17% · 收藏率 0.10%</title></circle>
+<circle cx="98.64" cy="433.39" r="3.86" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="147.50" cy="374.07" r="3.81" class="s-green" fill-opacity="0.55"><title>李录「加密货币是骗局」 · 圈内事件 · 曝光 31,409 · 赞率 0.39% · 收藏率 0.27%</title></circle>
+<circle cx="147.50" cy="374.07" r="3.81" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="86.23" cy="413.42" r="3.81" class="s-green" fill-opacity="0.55"><title>Jeff KBW「当名人很陌生」 · Hyperliquid · 曝光 31,392 · 赞率 0.24% · 收藏率 0.05%</title></circle>
+<circle cx="86.23" cy="413.42" r="3.81" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="121.63" cy="392.50" r="3.70" class="s-green" fill-opacity="0.55"><title>Jez 在 Rollbit 的 1000 倍杠杆 · Hyperliquid · 曝光 29,224 · 赞率 0.32% · 收藏率 0.18%</title></circle>
+<circle cx="121.63" cy="392.50" r="3.70" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="239.71" cy="352.70" r="3.69" class="s-acc" fill-opacity="0.55"><title>Dan Koe 2027 AI 生意新作 · 方法论 · 曝光 28,949 · 赞率 0.46% · 收藏率 0.60%</title></circle>
+<circle cx="239.71" cy="352.70" r="3.69" fill="none" class="l-acc" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="127.38" cy="389.03" r="3.68" class="s-blue" fill-opacity="0.55"><title>谢家印逆袭采访 · 人物志 · 曝光 28,722 · 赞率 0.33% · 收藏率 0.20%</title></circle>
+<circle cx="127.38" cy="389.03" r="3.68" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="94.24" cy="450.11" r="3.62" class="s-blue" fill-opacity="0.55"><title>Kimchi 被问 $TRUMP 四千万 · 人物志 · 曝光 27,590 · 赞率 0.11% · 收藏率 0.08%</title></circle>
+<circle cx="94.24" cy="450.11" r="3.62" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="138.46" cy="337.52" r="3.56" class="s-blue" fill-opacity="0.55"><title>川普《60 Minutes》对抗采访 · 人物志 · 曝光 26,444 · 赞率 0.52% · 收藏率 0.24%</title></circle>
+<circle cx="138.46" cy="337.52" r="3.56" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="240.49" cy="375.94" r="3.54" class="s-acc" fill-opacity="0.55"><title>Grok Bot 创作者指南译文 · 方法论 · 曝光 26,162 · 赞率 0.38% · 收藏率 0.60%</title></circle>
+<circle cx="240.49" cy="375.94" r="3.54" fill="none" class="l-acc" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="430.10" cy="138.73" r="3.53" class="s-blue" fill-opacity="0.55"><title>土豆姐非技术背景反差 · 人物志 · 曝光 25,867 · 赞率 1.24% · 收藏率 1.28%</title></circle>
+<circle cx="430.10" cy="138.73" r="3.53" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="141.55" cy="372.86" r="3.52" class="s-green" fill-opacity="0.55"><title>4 分钟讲清 Papertrade · Hyperliquid · 曝光 25,668 · 赞率 0.39% · 收藏率 0.25%</title></circle>
+<circle cx="141.55" cy="372.86" r="3.52" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="102.97" cy="429.87" r="3.49" class="s-green" fill-opacity="0.55"><title>Kevin 连问 CZ：HL 是否被打压 · Hyperliquid · 曝光 25,236 · 赞率 0.18% · 收藏率 0.11%</title></circle>
+<circle cx="102.97" cy="429.87" r="3.49" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="165.21" cy="318.08" r="3.42" class="s-blue" fill-opacity="0.55"><title>宝二爷批教育体系 · 人物志 · 曝光 23,946 · 赞率 0.59% · 收藏率 0.33%</title></circle>
+<circle cx="165.21" cy="318.08" r="3.42" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="72.00" cy="469.08" r="3.35" class="s-green" fill-opacity="0.55"><title>「币安 DONE，下一位」指向 HL · Hyperliquid · 曝光 22,653 · 赞率 0.04% · 收藏率 0.00%</title></circle>
+<circle cx="72.00" cy="469.08" r="3.35" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="81.15" cy="463.23" r="3.27" class="s-green" fill-opacity="0.55"><title>Kevin 问 CZ 的原问原答视频 · Hyperliquid · 曝光 21,316 · 赞率 0.06% · 收藏率 0.03%</title></circle>
+<circle cx="81.15" cy="463.23" r="3.27" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="85.14" cy="454.12" r="3.27" class="s-blue" fill-opacity="0.55"><title>黄仁勋第二段婚外情 · 人物志 · 曝光 21,247 · 赞率 0.09% · 收藏率 0.05%</title></circle>
+<circle cx="85.14" cy="454.12" r="3.27" fill="none" class="l-blue" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="81.29" cy="430.25" r="3.25" class="s-green" fill-opacity="0.55"><title>THORChain 双标回应 · 圈内事件 · 曝光 21,001 · 赞率 0.18% · 收藏率 0.03%</title></circle>
+<circle cx="81.29" cy="430.25" r="3.25" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<circle cx="134.30" cy="359.91" r="3.20" class="s-green" fill-opacity="0.55"><title>based16z 投 HL 被 Jeff 婉拒 · Hyperliquid · 曝光 20,152 · 赞率 0.44% · 收藏率 0.22%</title></circle>
+<circle cx="134.30" cy="359.91" r="3.20" fill="none" class="l-green" stroke-width="1" stroke-opacity="0.9"/>
+<line x1="88.66" y1="433.08" x2="168.00" y2="421.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="168.00" y="424.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">伊凡娜</text>
+<line x1="75.01" y1="472.41" x2="100.00" y2="505.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="100.00" y="508.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">伊万卡颜值</text>
+<line x1="135.56" y1="344.43" x2="186.00" y2="405.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="186.00" y="408.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">土豆颜值</text>
+<line x1="78.25" y1="434.24" x2="168.00" y2="393.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="168.00" y="396.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">Jeff保镖</text>
+<line x1="515.00" y1="237.86" x2="528.00" y2="265.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="528.00" y="268.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">土豆方法论</text>
+<line x1="86.15" y1="449.09" x2="168.00" y2="449.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="168.00" y="452.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">黄胜斌</text>
+<line x1="75.10" y1="474.50" x2="248.00" y2="505.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="248.00" y="508.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">币安改口</text>
+<line x1="384.98" y1="89.45" x2="400.00" y2="115.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="400.00" y="118.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">Lazarus</text>
+<line x1="110.47" y1="268.83" x2="148.00" y2="315.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="148.00" y="318.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">Ossoff</text>
+<line x1="126.27" y1="306.92" x2="168.00" y2="349.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="168.00" y="352.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">原生家庭</text>
+<line x1="435.65" y1="176.26" x2="454.00" y2="223.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="454.00" y="226.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">李笑来</text>
+<line x1="571.08" y1="83.70" x2="558.00" y2="109.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="558.00" y="112.00" font-size="11" text-anchor="end" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">Dan Koe 8小时</text>
+<line x1="72.89" y1="473.81" x2="330.00" y2="505.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="330.00" y="508.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">黄乐老公</text>
+<line x1="430.10" y1="138.73" x2="448.00" y2="165.00" class="l-ink3" stroke-width="1" fill="none" stroke-opacity="0.75"/>
+<text x="448.00" y="168.00" font-size="11" text-anchor="start" class="s-ink" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">土豆反差</text>
+</svg>
+    <figcaption>72 条根帖的赞率与收藏率。点的大小表示曝光；三色为方法论、人物志、圈内与 HL。原页标出的点已在图上标名。</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="0 0 720 268" role="img" aria-label="各主题收藏率中位：方法论 1.04%，人物志 0.10%，Hyperliquid 0.10%，圈内事件 0.03%">
+<text x="8" y="51.25" font-size="13" class="s-ink">方法论</text>
+<rect x="128" y="36.25" width="346.67" height="22" rx="5" class="s-acc" fill-opacity="0.88"/>
+<text x="484.67" y="51.25" font-size="13" class="s-ink">1.04%</text>
+<text x="540.67" y="51.25" font-size="12" class="s-ink3">8 条</text>
+<text x="8" y="109.75" font-size="13" class="s-ink">人物志</text>
+<rect x="128" y="94.75" width="33.33" height="22" rx="5" class="s-acc" fill-opacity="0.88"/>
+<text x="171.33" y="109.75" font-size="13" class="s-ink">0.10%</text>
+<text x="227.33" y="109.75" font-size="12" class="s-ink3">38 条</text>
+<text x="8" y="168.25" font-size="13" class="s-ink">Hyperliquid</text>
+<rect x="128" y="153.25" width="33.33" height="22" rx="5" class="s-acc" fill-opacity="0.88"/>
+<text x="171.33" y="168.25" font-size="13" class="s-ink">0.10%</text>
+<text x="227.33" y="168.25" font-size="12" class="s-ink3">14 条</text>
+<text x="8" y="226.75" font-size="13" class="s-ink">圈内事件</text>
+<rect x="128" y="211.75" width="10.00" height="22" rx="5" class="s-acc" fill-opacity="0.88"/>
+<text x="148.00" y="226.75" font-size="13" class="s-ink">0.03%</text>
+<text x="204.00" y="226.75" font-size="12" class="s-ink3">12 条</text>
+</svg>
+    <figcaption>各主题收藏率中位。方法论 8 条中位 1.04%，人物志 38 条与 Hyperliquid 14 条均为 0.10%，圈内事件 12 条为 0.03%。</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="0 0 720 268" role="img" aria-label="各主题占 72 条全部收藏的份额：方法论 46.3%，人物志 32.6%，圈内事件 17.5%，Hyperliquid 3.6%">
+<text x="8" y="51.25" font-size="13" class="s-ink">方法论</text>
+<rect x="128" y="36.25" width="370.40" height="22" rx="5" class="s-acc" fill-opacity="0.88"/>
+<text x="508.40" y="51.25" font-size="13" class="s-ink">46.3%</text>
+<text x="564.40" y="51.25" font-size="12" class="s-ink3">占曝光 8.4%</text>
+<text x="8" y="109.75" font-size="13" class="s-ink">人物志</text>
+<rect x="128" y="94.75" width="260.80" height="22" rx="5" class="s-acc" fill-opacity="0.88"/>
+<text x="398.80" y="109.75" font-size="13" class="s-ink">32.6%</text>
+<text x="454.80" y="109.75" font-size="12" class="s-ink3">占曝光 64.7%</text>
+<text x="8" y="168.25" font-size="13" class="s-ink">圈内事件</text>
+<rect x="128" y="153.25" width="140.00" height="22" rx="5" class="s-acc" fill-opacity="0.88"/>
+<text x="278.00" y="168.25" font-size="13" class="s-ink">17.5%</text>
+<text x="334.00" y="168.25" font-size="12" class="s-ink3">加权被 Lazarus 拉高</text>
+<text x="8" y="226.75" font-size="13" class="s-ink">Hyperliquid</text>
+<rect x="128" y="211.75" width="28.80" height="22" rx="5" class="s-acc" fill-opacity="0.88"/>
+<text x="166.80" y="226.75" font-size="13" class="s-ink">3.6%</text>
+<text x="222.80" y="226.75" font-size="12" class="s-ink3">高转化 0 条</text>
+</svg>
+    <figcaption>各主题占 72 条全部收藏的份额。方法论拿走 46.3%（只占曝光 8.4%），人物志 32.6%，圈内事件 17.5%（加权被 Lazarus 拉高），Hyperliquid 3.6%（高转化 0 条）。</figcaption>
+  </figure>
+  <p>第一张图是各主题收藏率中位，第二张是该组占 72 条全部收藏的份额。土豆姐 Grok Bot 方法论一条就有 5,271 次收藏，占 25.8%。曝光最高的三条（伊凡娜、伊万卡、土豆姐颜值）合计约 289 万曝光，收藏只占 11.1%。</p>
+  <div class="tw"><table>
+    <thead>
+      <tr><th><nobr>主题</nobr></th><th><nobr>条数</nobr></th><th><nobr>曝光合计</nobr></th><th><nobr>占曝光</nobr></th><th><nobr>收藏合计</nobr></th><th><nobr>占收藏</nobr></th><th><nobr>赞率中位</nobr></th><th><nobr>收藏率中位</nobr></th><th><nobr>加权收藏率</nobr></th><th><nobr>高转化</nobr></th></tr>
+    </thead>
+    <tbody>
+      <tr><td><nobr>方法论</nobr></td><td>8</td><td><nobr>768,231</nobr></td><td>8.4%</td><td><nobr>9,479</nobr></td><td>46.3%</td><td>0.75%</td><td>1.04%</td><td>1.23%</td><td>7</td></tr>
+      <tr><td><nobr>人物志</nobr></td><td>38</td><td><nobr>5,884,261</nobr></td><td>64.7%</td><td><nobr>6,664</nobr></td><td>32.6%</td><td>0.27%</td><td>0.10%</td><td>0.11%</td><td>2</td></tr>
+      <tr><td><nobr>圈内事件</nobr></td><td>12</td><td><nobr>1,346,228</nobr></td><td>14.8%</td><td><nobr>3,582</nobr></td><td>17.5%</td><td>0.19%</td><td>0.03%</td><td>0.27%</td><td>1</td></tr>
+      <tr><td>Hyperliquid</td><td>14</td><td><nobr>1,093,313</nobr></td><td>12.0%</td><td>744</td><td>3.6%</td><td>0.20%</td><td>0.10%</td><td>0.07%</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+  <p>样本是右尾：72 条曝光中位 56,752，约是全窗 502 条中位 2,100.5 的 27 倍。过 2 万之后赞率中位反而更低（72 条 0.26%，未过线 430 条 0.62%）——这是观察，大曝光会进入更冷的人群。所以要在同一快照里比收藏率的相对位置，不要拿百万帖的赞率和几千曝光帖直接比。形式是载体：视频 39 条收藏率中位 0.14%，图集 16 条 0.06%，单图 12 条 0.03%；同一类图集里既有伊万卡空爆，也有黄仁勋 33 年中转化。</p>
+  <p class="one">同一快照里要比收藏率的相对位置；曝光最高的三条拿走了体量，却没有拿走收藏。</p>
+</section>
+
+<section id="table">
+  <h2><span class="no">第三章</span>可核对分层</h2>
+  <p class="lead">默认按收藏率排序，可改成赞率或曝光。未打开「显示全部」时，只看头 10 条和尾 8 条。时间为 Asia/Shanghai。</p>
+  <p class="small">站上版本给出全部 72 条，按收藏率从高到低排列，并把原互动页里的「转化指标」与「形式与时间」两套列合成一张完整表。原页可按赞率或曝光改排序，也可按主题筛选；此处不再做筛选开关。表较宽时可横向滑动查看。</p>
+  <div class="tw"><table>
+<thead><tr><th><nobr>帖子</nobr></th><th><nobr>主题</nobr></th><th><nobr>分层</nobr></th><th><nobr>形式</nobr></th><th><nobr>时间（Asia/Shanghai）</nobr></th><th><nobr>曝光</nobr></th><th><nobr>赞率</nobr></th><th><nobr>收藏率</nobr></th><th><nobr>原帖</nobr></th></tr></thead>
+<tbody>
+<tr><td><nobr>Dan Koe「8 小时建造别人的梦想」</nobr></td><td><nobr>方法论</nobr></td><td><nobr>高转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-11-05 19:53</nobr></td><td><nobr>63,561</nobr></td><td><nobr>1.44%</nobr></td><td><nobr>1.79%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2118310632084922863">原帖</a></nobr></td></tr>
+<tr><td><nobr>土豆姐 Grok Bot 方法论</nobr></td><td><nobr>方法论</nobr></td><td><nobr>高转化</nobr></td><td><nobr>X文章</nobr></td><td><nobr>2026-11-03 12:18</nobr></td><td><nobr>331,975</nobr></td><td><nobr>0.88%</nobr></td><td><nobr>1.59%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2117471459803328912">原帖</a></nobr></td></tr>
+<tr><td><nobr>李笑来戒烟方法论</nobr></td><td><nobr>方法论</nobr></td><td><nobr>高转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-10-08 20:37</nobr></td><td><nobr>75,416</nobr></td><td><nobr>1.10%</nobr></td><td><nobr>1.30%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2108175031322980482">原帖</a></nobr></td></tr>
+<tr><td><nobr>土豆姐非技术背景反差</nobr></td><td><nobr>人物志</nobr></td><td><nobr>高转化</nobr></td><td><nobr>纯文字·长文</nobr></td><td><nobr>2026-11-19 12:15</nobr></td><td><nobr>25,867</nobr></td><td><nobr>1.24%</nobr></td><td><nobr>1.28%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2123268843745493485">原帖</a></nobr></td></tr>
+<tr><td><nobr>长文变视频的自用方法</nobr></td><td><nobr>方法论</nobr></td><td><nobr>高转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-11-02 20:55</nobr></td><td><nobr>48,843</nobr></td><td><nobr>0.95%</nobr></td><td><nobr>1.16%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2117239223095001214">原帖</a></nobr></td></tr>
+<tr><td><nobr>Lazarus 纪录片导读</nobr></td><td><nobr>圈内事件</nobr></td><td><nobr>高转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-11-01 16:41</nobr></td><td><nobr>264,049</nobr></td><td><nobr>1.42%</nobr></td><td><nobr>1.12%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2116812866003361940">原帖</a></nobr></td></tr>
+<tr><td><nobr>土豆姐自动化长图</nobr></td><td><nobr>方法论</nobr></td><td><nobr>高转化</nobr></td><td><nobr>图集·长文·引用</nobr></td><td><nobr>2026-11-19 15:01</nobr></td><td><nobr>108,981</nobr></td><td><nobr>0.61%</nobr></td><td><nobr>0.91%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2123310601187541089">原帖</a></nobr></td></tr>
+<tr><td><nobr>Grok Bot 创作者指南译文</nobr></td><td><nobr>方法论</nobr></td><td><nobr>高转化</nobr></td><td><nobr>X文章</nobr></td><td><nobr>2026-11-07 09:31</nobr></td><td><nobr>26,162</nobr></td><td><nobr>0.38%</nobr></td><td><nobr>0.60%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2118878868497211709">原帖</a></nobr></td></tr>
+<tr><td><nobr>Dan Koe 2027 AI 生意新作</nobr></td><td><nobr>方法论</nobr></td><td><nobr>高转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-11-04 10:19</nobr></td><td><nobr>28,949</nobr></td><td><nobr>0.46%</nobr></td><td><nobr>0.60%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2117803785242431490">原帖</a></nobr></td></tr>
+<tr><td><nobr>土豆姐财务转工程反差</nobr></td><td><nobr>人物志</nobr></td><td><nobr>高转化</nobr></td><td><nobr>视频·长文·引用</nobr></td><td><nobr>2026-11-18 20:49</nobr></td><td><nobr>48,364</nobr></td><td><nobr>0.73%</nobr></td><td><nobr>0.58%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2123035902511603825">原帖</a></nobr></td></tr>
+<tr><td><nobr>朝鲜黑客是怎么被造出来的</nobr></td><td><nobr>圈内事件</nobr></td><td><nobr>中转化</nobr></td><td><nobr>单图·引用</nobr></td><td><nobr>2026-11-02 09:08</nobr></td><td><nobr>45,009</nobr></td><td><nobr>0.72%</nobr></td><td><nobr>0.45%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2117061369220796526">原帖</a></nobr></td></tr>
+<tr><td><nobr>孙宇晨快问快答完整版</nobr></td><td><nobr>人物志</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-10-18 11:24</nobr></td><td><nobr>222,366</nobr></td><td><nobr>0.79%</nobr></td><td><nobr>0.42%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2111659759799881770">原帖</a></nobr></td></tr>
+<tr><td><nobr>湾区亚女与夏淳访谈</nobr></td><td><nobr>人物志</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频·长文·引用</nobr></td><td><nobr>2026-10-28 22:12</nobr></td><td><nobr>65,463</nobr></td><td><nobr>0.59%</nobr></td><td><nobr>0.41%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2115446665377431646">原帖</a></nobr></td></tr>
+<tr><td><nobr>宝二爷批教育体系</nobr></td><td><nobr>人物志</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-10-26 22:28</nobr></td><td><nobr>23,946</nobr></td><td><nobr>0.59%</nobr></td><td><nobr>0.33%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2114725817838444654">原帖</a></nobr></td></tr>
+<tr><td><nobr>黄仁勋掌舵 33 年图集</nobr></td><td><nobr>人物志</nobr></td><td><nobr>中转化</nobr></td><td><nobr>图集</nobr></td><td><nobr>2026-11-13 19:08</nobr></td><td><nobr>84,545</nobr></td><td><nobr>0.81%</nobr></td><td><nobr>0.32%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2121198543520330089">原帖</a></nobr></td></tr>
+<tr><td><nobr>神鱼看 BTC：数字黄金</nobr></td><td><nobr>人物志</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-10-20 15:50</nobr></td><td><nobr>35,583</nobr></td><td><nobr>0.55%</nobr></td><td><nobr>0.29%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2112451419026669607">原帖</a></nobr></td></tr>
+<tr><td><nobr>李录「加密货币是骗局」</nobr></td><td><nobr>圈内事件</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-11-06 14:32</nobr></td><td><nobr>31,409</nobr></td><td><nobr>0.39%</nobr></td><td><nobr>0.27%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2118592308161732856">原帖</a></nobr></td></tr>
+<tr><td><nobr>金明摁住孙宇晨回应「某甜」</nobr></td><td><nobr>人物志</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-10-23 19:08</nobr></td><td><nobr>37,036</nobr></td><td><nobr>0.42%</nobr></td><td><nobr>0.27%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2113588446627586332">原帖</a></nobr></td></tr>
+<tr><td><nobr>4 分钟讲清 Papertrade</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-10-11 11:18</nobr></td><td><nobr>25,668</nobr></td><td><nobr>0.39%</nobr></td><td><nobr>0.25%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2109121358034825615">原帖</a></nobr></td></tr>
+<tr><td><nobr>川普《60 Minutes》对抗采访</nobr></td><td><nobr>人物志</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-11-09 22:03</nobr></td><td><nobr>26,444</nobr></td><td><nobr>0.52%</nobr></td><td><nobr>0.24%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2119792941883633960">原帖</a></nobr></td></tr>
+<tr><td><nobr>神鱼三层仓位法</nobr></td><td><nobr>方法论</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-10-19 15:40</nobr></td><td><nobr>84,344</nobr></td><td><nobr>0.25%</nobr></td><td><nobr>0.23%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2112086350828843259">原帖</a></nobr></td></tr>
+<tr><td><nobr>土豆姐颜值变迁</nobr></td><td><nobr>人物志</nobr></td><td><nobr>中转化</nobr></td><td><nobr>图集</nobr></td><td><nobr>2026-11-15 20:35</nobr></td><td><nobr>629,559</nobr></td><td><nobr>0.49%</nobr></td><td><nobr>0.23%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2121945182082040132">原帖</a></nobr></td></tr>
+<tr><td><nobr>Elon 衣着彩蛋图集</nobr></td><td><nobr>人物志</nobr></td><td><nobr>中转化</nobr></td><td><nobr>图集·长文·引用</nobr></td><td><nobr>2026-11-25 19:04</nobr></td><td><nobr>47,519</nobr></td><td><nobr>0.45%</nobr></td><td><nobr>0.23%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2125546177622122735">原帖</a></nobr></td></tr>
+<tr><td><nobr>based16z 投 HL 被 Jeff 婉拒</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-10-16 19:35</nobr></td><td><nobr>20,152</nobr></td><td><nobr>0.44%</nobr></td><td><nobr>0.22%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2111058399840620971">原帖</a></nobr></td></tr>
+<tr><td><nobr>谢家印逆袭采访</nobr></td><td><nobr>人物志</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频·长文</nobr></td><td><nobr>2026-10-20 11:48</nobr></td><td><nobr>28,722</nobr></td><td><nobr>0.33%</nobr></td><td><nobr>0.20%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2112390598363856977">原帖</a></nobr></td></tr>
+<tr><td><nobr>黄仁勋原生家庭</nobr></td><td><nobr>人物志</nobr></td><td><nobr>中转化</nobr></td><td><nobr>图集·长文·引用</nobr></td><td><nobr>2026-11-29 19:23</nobr></td><td><nobr>86,907</nobr></td><td><nobr>0.63%</nobr></td><td><nobr>0.19%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2127000410846286172">原帖</a></nobr></td></tr>
+<tr><td><nobr>HRT 实习竞赛细节续篇</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>中转化</nobr></td><td><nobr>单图·引用</nobr></td><td><nobr>2026-10-14 19:13</nobr></td><td><nobr>68,088</nobr></td><td><nobr>0.27%</nobr></td><td><nobr>0.19%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2110328118787588442">原帖</a></nobr></td></tr>
+<tr><td><nobr>Kimchi 一天 Vlog</nobr></td><td><nobr>人物志</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频·长文·引用</nobr></td><td><nobr>2026-10-21 10:35</nobr></td><td><nobr>38,421</nobr></td><td><nobr>0.30%</nobr></td><td><nobr>0.18%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2112734549910417571">原帖</a></nobr></td></tr>
+<tr><td><nobr>Jez 在 Rollbit 的 1000 倍杠杆</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>中转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-10-11 20:16</nobr></td><td><nobr>29,224</nobr></td><td><nobr>0.32%</nobr></td><td><nobr>0.18%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2109256758896279691">原帖</a></nobr></td></tr>
+<tr><td><nobr>Jon Ossoff 人物</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-11-06 16:59</nobr></td><td><nobr>257,456</nobr></td><td><nobr>0.77%</nobr></td><td><nobr>0.14%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2118629269043831184">原帖</a></nobr></td></tr>
+<tr><td><nobr>狗狗币教主旧访谈</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-10-07 14:42</nobr></td><td><nobr>77,560</nobr></td><td><nobr>0.25%</nobr></td><td><nobr>0.14%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2107723130693390840">原帖</a></nobr></td></tr>
+<tr><td><nobr>Jeff 为何只招奥赛奖牌得主</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>低转化</nobr></td><td><nobr>单图·长文·引用</nobr></td><td><nobr>2026-10-19 12:38</nobr></td><td><nobr>83,227</nobr></td><td><nobr>0.33%</nobr></td><td><nobr>0.13%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2112040628129599921">原帖</a></nobr></td></tr>
+<tr><td><nobr>Lex 逆风声援黄仁勋</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>单图·长文·引用</nobr></td><td><nobr>2026-11-13 11:11</nobr></td><td><nobr>51,811</nobr></td><td><nobr>0.72%</nobr></td><td><nobr>0.13%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2121078376773624274">原帖</a></nobr></td></tr>
+<tr><td><nobr>Wang 与 Jeff 的 HRT 同期实习</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-10-13 20:39</nobr></td><td><nobr>98,482</nobr></td><td><nobr>0.22%</nobr></td><td><nobr>0.13%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2109987408376938667">原帖</a></nobr></td></tr>
+<tr><td><nobr>宝二爷育儿观</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-10-04 19:40</nobr></td><td><nobr>118,779</nobr></td><td><nobr>0.14%</nobr></td><td><nobr>0.12%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2106711049357709615">原帖</a></nobr></td></tr>
+<tr><td><nobr>Kevin 连问 CZ：HL 是否被打压</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-09-26 19:30</nobr></td><td><nobr>25,236</nobr></td><td><nobr>0.18%</nobr></td><td><nobr>0.11%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2103809394878418944">原帖</a></nobr></td></tr>
+<tr><td><nobr>宝二爷代孕子女</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-10-05 18:06</nobr></td><td><nobr>37,764</nobr></td><td><nobr>0.10%</nobr></td><td><nobr>0.11%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2107049735966384244">原帖</a></nobr></td></tr>
+<tr><td><nobr>Jadoodoo 出圈</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-10-01 17:42</nobr></td><td><nobr>86,756</nobr></td><td><nobr>0.28%</nobr></td><td><nobr>0.10%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2105594166629789698">原帖</a></nobr></td></tr>
+<tr><td><nobr>Ossoff 政见续篇</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-11-07 11:50</nobr></td><td><nobr>59,236</nobr></td><td><nobr>0.21%</nobr></td><td><nobr>0.10%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2118913995038216445">原帖</a></nobr></td></tr>
+<tr><td><nobr>Papertrade 创始人 Jez 抓周</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-10-11 15:16</nobr></td><td><nobr>32,450</nobr></td><td><nobr>0.17%</nobr></td><td><nobr>0.10%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2109181430349877630">原帖</a></nobr></td></tr>
+<tr><td><nobr>2021 年的宝二爷</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-10-24 23:08</nobr></td><td><nobr>48,209</nobr></td><td><nobr>0.16%</nobr></td><td><nobr>0.09%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2114011028555985066">原帖</a></nobr></td></tr>
+<tr><td><nobr>Gracy：攻守天生不对称</nobr></td><td><nobr>圈内事件</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-11-07 18:08</nobr></td><td><nobr>36,725</nobr></td><td><nobr>0.33%</nobr></td><td><nobr>0.08%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2119009041582326243">原帖</a></nobr></td></tr>
+<tr><td><nobr>Kimchi 被问 $TRUMP 四千万</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-10-21 23:11</nobr></td><td><nobr>27,590</nobr></td><td><nobr>0.11%</nobr></td><td><nobr>0.08%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2112924788146794637">原帖</a></nobr></td></tr>
+<tr><td><nobr>马斯克之子小 X</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-11-20 21:43</nobr></td><td><nobr>52,372</nobr></td><td><nobr>0.52%</nobr></td><td><nobr>0.07%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2123774175550779397">原帖</a></nobr></td></tr>
+<tr><td><nobr>伊万卡外婆玛丽续篇</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>图集·引用</nobr></td><td><nobr>2026-11-23 18:20</nobr></td><td><nobr>69,955</nobr></td><td><nobr>0.30%</nobr></td><td><nobr>0.07%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2124810423111504108">原帖</a></nobr></td></tr>
+<tr><td><nobr>Saxon 是马斯克儿子</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>图集</nobr></td><td><nobr>2026-11-10 17:24</nobr></td><td><nobr>86,487</nobr></td><td><nobr>0.17%</nobr></td><td><nobr>0.07%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2120085136322797962">原帖</a></nobr></td></tr>
+<tr><td><nobr>伊凡娜励志编年</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>图集·长文·引用</nobr></td><td><nobr>2026-11-22 16:52</nobr></td><td><nobr>1,198,431</nobr></td><td><nobr>0.17%</nobr></td><td><nobr>0.06%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2124425800426648063">原帖</a></nobr></td></tr>
+<tr><td><nobr>币安被盗·7年前对照</nobr></td><td><nobr>圈内事件</nobr></td><td><nobr>低转化</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-10-30 23:28</nobr></td><td><nobr>306,146</nobr></td><td><nobr>0.19%</nobr></td><td><nobr>0.06%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2116190496590901646">原帖</a></nobr></td></tr>
+<tr><td><nobr>洛丽人物志</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>图集·长文·引用</nobr></td><td><nobr>2026-11-28 20:48</nobr></td><td><nobr>250,225</nobr></td><td><nobr>0.13%</nobr></td><td><nobr>0.06%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2126659467874128259">原帖</a></nobr></td></tr>
+<tr><td><nobr>Jeff KBW「当名人很陌生」</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>低转化</nobr></td><td><nobr>图集·引用</nobr></td><td><nobr>2026-09-28 21:30</nobr></td><td><nobr>31,392</nobr></td><td><nobr>0.24%</nobr></td><td><nobr>0.05%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2104564307946271013">原帖</a></nobr></td></tr>
+<tr><td><nobr>黄胜斌人物志</nobr></td><td><nobr>人物志</nobr></td><td><nobr>低转化</nobr></td><td><nobr>图集·长文·引用</nobr></td><td><nobr>2026-11-27 18:17</nobr></td><td><nobr>319,332</nobr></td><td><nobr>0.11%</nobr></td><td><nobr>0.05%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2126259115769098587">原帖</a></nobr></td></tr>
+<tr><td><nobr>黄仁勋第二段婚外情</nobr></td><td><nobr>人物志</nobr></td><td><nobr>空爆</nobr></td><td><nobr>图集·引用</nobr></td><td><nobr>2026-11-12 08:00</nobr></td><td><nobr>21,247</nobr></td><td><nobr>0.09%</nobr></td><td><nobr>0.05%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2120668129122754606">原帖</a></nobr></td></tr>
+<tr><td><nobr>孙宇晨「人生打法」三神合体</nobr></td><td><nobr>人物志</nobr></td><td><nobr>空爆</nobr></td><td><nobr>视频·引用</nobr></td><td><nobr>2026-10-23 15:54</nobr></td><td><nobr>34,073</nobr></td><td><nobr>0.08%</nobr></td><td><nobr>0.04%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2113539432204865588">原帖</a></nobr></td></tr>
+<tr><td><nobr>Jeff 解释 HYPE 为何不上 CEX</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>空爆</nobr></td><td><nobr>单图·引用</nobr></td><td><nobr>2026-09-24 16:47</nobr></td><td><nobr>54,268</nobr></td><td><nobr>0.14%</nobr></td><td><nobr>0.04%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2103043603996311602">原帖</a></nobr></td></tr>
+<tr><td><nobr>Gracy 认定朝鲜黑客</nobr></td><td><nobr>圈内事件</nobr></td><td><nobr>空爆</nobr></td><td><nobr>视频·长文·引用</nobr></td><td><nobr>2026-09-30 09:43</nobr></td><td><nobr>85,486</nobr></td><td><nobr>0.07%</nobr></td><td><nobr>0.04%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2105111238166675498">原帖</a></nobr></td></tr>
+<tr><td><nobr>THORChain 双标回应</nobr></td><td><nobr>圈内事件</nobr></td><td><nobr>空爆</nobr></td><td><nobr>单图·引用</nobr></td><td><nobr>2026-09-27 11:31</nobr></td><td><nobr>21,001</nobr></td><td><nobr>0.18%</nobr></td><td><nobr>0.03%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2104051398111633521">原帖</a></nobr></td></tr>
+<tr><td><nobr>黄敏珊人物志</nobr></td><td><nobr>人物志</nobr></td><td><nobr>空爆</nobr></td><td><nobr>图集·长文</nobr></td><td><nobr>2026-11-26 22:53</nobr></td><td><nobr>251,996</nobr></td><td><nobr>0.09%</nobr></td><td><nobr>0.03%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2125966235200581795">原帖</a></nobr></td></tr>
+<tr><td><nobr>Kevin 问 CZ 的原问原答视频</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>空爆</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-09-26 19:04</nobr></td><td><nobr>21,316</nobr></td><td><nobr>0.06%</nobr></td><td><nobr>0.03%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2103802817479942180">原帖</a></nobr></td></tr>
+<tr><td><nobr>黑客为何钟爱 THORChain</nobr></td><td><nobr>圈内事件</nobr></td><td><nobr>空爆</nobr></td><td><nobr>单图·长文·引用</nobr></td><td><nobr>2026-09-27 16:33</nobr></td><td><nobr>94,961</nobr></td><td><nobr>0.05%</nobr></td><td><nobr>0.03%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2104127183103074662">原帖</a></nobr></td></tr>
+<tr><td><nobr>孙宇晨 80 秒快问快答</nobr></td><td><nobr>人物志</nobr></td><td><nobr>空爆</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-10-17 18:29</nobr></td><td><nobr>136,785</nobr></td><td><nobr>0.09%</nobr></td><td><nobr>0.03%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2111404104870433191">原帖</a></nobr></td></tr>
+<tr><td><nobr>Gate 与美少女拉锯</nobr></td><td><nobr>圈内事件</nobr></td><td><nobr>低转化</nobr></td><td><nobr>单图·引用</nobr></td><td><nobr>2026-09-29 15:42</nobr></td><td><nobr>48,237</nobr></td><td><nobr>0.35%</nobr></td><td><nobr>0.02%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2104839192232829170">原帖</a></nobr></td></tr>
+<tr><td><nobr>Jeff 羞涩与保镖现场视频</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>空爆</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-10-05 19:47</nobr></td><td><nobr>495,136</nobr></td><td><nobr>0.17%</nobr></td><td><nobr>0.02%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2107075290216509532">原帖</a></nobr></td></tr>
+<tr><td><nobr>特朗普与希拉里晚宴对照</nobr></td><td><nobr>人物志</nobr></td><td><nobr>空爆</nobr></td><td><nobr>视频+图</nobr></td><td><nobr>2026-11-08 15:26</nobr></td><td><nobr>36,932</nobr></td><td><nobr>0.08%</nobr></td><td><nobr>0.02%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2119330593897070618">原帖</a></nobr></td></tr>
+<tr><td><nobr>土豆姐名字读音</nobr></td><td><nobr>人物志</nobr></td><td><nobr>空爆</nobr></td><td><nobr>视频</nobr></td><td><nobr>2026-11-18 10:05</nobr></td><td><nobr>94,348</nobr></td><td><nobr>0.05%</nobr></td><td><nobr>0.02%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2122873903802683647">原帖</a></nobr></td></tr>
+<tr><td><nobr>许家印与 Gracy 评论区对照</nobr></td><td><nobr>圈内事件</nobr></td><td><nobr>空爆</nobr></td><td><nobr>图集</nobr></td><td><nobr>2026-09-25 17:26</nobr></td><td><nobr>75,313</nobr></td><td><nobr>0.12%</nobr></td><td><nobr>0.01%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2103415933469630651">原帖</a></nobr></td></tr>
+<tr><td><nobr>Elon 为黄仁勋站台应援衫</nobr></td><td><nobr>人物志</nobr></td><td><nobr>空爆</nobr></td><td><nobr>单图·引用</nobr></td><td><nobr>2026-11-25 16:01</nobr></td><td><nobr>43,668</nobr></td><td><nobr>0.04%</nobr></td><td><nobr>0.01%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2125500229961372040">原帖</a></nobr></td></tr>
+<tr><td><nobr>币安改口·复杂攻击</nobr></td><td><nobr>圈内事件</nobr></td><td><nobr>空爆</nobr></td><td><nobr>图集·引用</nobr></td><td><nobr>2026-10-30 17:24</nobr></td><td><nobr>289,456</nobr></td><td><nobr>0.02%</nobr></td><td><nobr>0.01%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2116098905180155946">原帖</a></nobr></td></tr>
+<tr><td><nobr>伊万卡颜值图集</nobr></td><td><nobr>人物志</nobr></td><td><nobr>空爆</nobr></td><td><nobr>图集</nobr></td><td><nobr>2026-11-21 19:42</nobr></td><td><nobr>1,060,381</nobr></td><td><nobr>0.03%</nobr></td><td><nobr>0.01%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2124106156448866698">原帖</a></nobr></td></tr>
+<tr><td><nobr>Wang、Jeff、Scott 爬山合影</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>空爆</nobr></td><td><nobr>单图·引用</nobr></td><td><nobr>2026-10-19 11:09</nobr></td><td><nobr>86,021</nobr></td><td><nobr>0.06%</nobr></td><td><nobr>0.01%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2112018214440108534">原帖</a></nobr></td></tr>
+<tr><td><nobr>黑客「AI 变现期」</nobr></td><td><nobr>圈内事件</nobr></td><td><nobr>空爆</nobr></td><td><nobr>单图·引用</nobr></td><td><nobr>2026-10-30 11:43</nobr></td><td><nobr>48,436</nobr></td><td><nobr>0.03%</nobr></td><td><nobr>0.01%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2116012989870723342">原帖</a></nobr></td></tr>
+<tr><td><nobr>追问黄乐的老公是谁</nobr></td><td><nobr>人物志</nobr></td><td><nobr>空爆</nobr></td><td><nobr>纯文字</nobr></td><td><nobr>2026-11-09 16:38</nobr></td><td><nobr>62,126</nobr></td><td><nobr>0.02%</nobr></td><td><nobr>0.00%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2119711335772795330">原帖</a></nobr></td></tr>
+<tr><td><nobr>「币安 DONE，下一位」指向 HL</nobr></td><td><nobr>Hyperliquid</nobr></td><td><nobr>空爆</nobr></td><td><nobr>单图</nobr></td><td><nobr>2026-09-24 15:35</nobr></td><td><nobr>22,653</nobr></td><td><nobr>0.04%</nobr></td><td><nobr>0.00%</nobr></td><td><nobr><a href="https://x.com/kylewmi/status/2103025523744256318">原帖</a></nobr></td></tr>
+</tbody></table></div>
+
+  <p>赞率要和收藏率一起看。Jon Ossoff 赞率 0.77%、收藏率只有 0.14%，更像破圈围观。黄仁勋掌舵 33 年、孙宇晨完整问答卡片赞率高，但收藏率分别是 0.32% 和 0.42%，做中转化。方法论 8 条里只有神鱼三层仓位法落到中转化（0.23%）。窗内还有未过 2 万但收藏率过 0.50% 的根帖，最干净的是 11/26 11:48 的 Dan Koe × Naval（曝光 15,434，赞率 0.97%，收藏率 1.00%）<a href="https://x.com/kylewmi/status/2125798890792485370">https://x.com/kylewmi/status/2125798890792485370</a> 真成功不必先跨过 2 万。</p>
+  <p class="one">赞率和收藏率要一起看；真成功不必先跨过 2 万。</p>
+</section>
+
+<section id="patterns">
+  <h2><span class="no">第四章</span>共性从数据里长出来</h2>
+  <ul>
+    <li>钩子几乎预先写好了评论区。高转化的前两行是方法承诺、履历冲突、导读邀请；空爆常常是口号、合影惊叹、八卦提问或改口通报。「看来没这么简单」能把曝光推到 28.9 万，收藏率只有 0.01%。</li>
+    <li>可收藏的是方法、要点和能转述的故事，不是脸和现场气氛。两条土豆姐反差不是教程，但履历路径可对照自己，收藏率也过 0.50%。伊凡娜有出身故事，转化好于伊万卡纯颜值（0.17%/0.06% 对 0.03%/0.01%），仍远低于方法论。</li>
+    <li>父母和原生家庭高于子女履历。评论区已有这一判断，本快照对得上：原生家庭赞率 0.63%、收藏率 0.19%；洛丽 0.13%/0.06%；黄胜斌 0.11%/0.05%，黄敏珊 0.09%/0.03%。子女帖在 11/28 周报时赞率更高，到 11/30 晚被长尾分发稀释，但同一快照里与父母的差距仍在。</li>
+    <li>续篇要有新硬事实或新形态，同家族第三条会掉档。伊万卡 → 伊凡娜 → 外婆，第三条曝光 69,955，约为第二条的 5.8%。反例：HRT 细节续篇收藏率从 0.13% 升到 0.19%；孙宇晨 80 秒短片是空爆，次日完整卡片变成中转化 0.79%/0.42%。同组 4.5 天后的爬山合影是空爆，1.5 小时后的「为何只招奥赛」回到有判断的低转化。</li>
+    <li>时政和身份 trivia 可以爆曝光，转化薄。Ossoff 续篇曝光约为首条的 23%；读音、谁的老公、应援衫都是空爆。Elon 衣着彩蛋中转化 0.45%/0.23%，好于纯颜值，仍远低于方法论，继续当待验证分支。</li>
+    <li>发布时间是弱条件。72 条里 56 条落在 11:00–20:59；全部 502 条里 19:00 档曝光中位 7,400，高于总中位 2,100.5。<span class="pill">实测</span>这是相关，<span class="pill">推测</span>好题也常放在晚上。反证：土豆姐方法论 12:18，Lazarus 16:41。相邻不足 2 小时仍是纪律，不重新写成曝光规律。</li>
+  </ul>
+  <p class="one">可收藏的是方法、要点和能转述的故事；钩子要预先写好评论区会接的那句话。</p>
+</section>
+
+<section id="why">
+  <h2><span class="no">第五章</span>为什么曝光会这么高</h2>
+  <p class="lead">观察：过 2 万是右尾不是常态。能推过线的常见材料是名人脸和家族编年图集、现场或访谈视频、突发大所安全事件首日连发、已被讨论点燃的人物。同一事件里，反转钩子和历史对照更容易拿到体量，但体量不等于转化。靠近但未列入的有反 VC 体质 19,514、Odd Lots 采访 Jeff 17,991。</p>
+  <ul>
+    <li><span class="pill">官方</span>2026-11-21 至 11-25 的 home-mixer 变更（269340c / e005f95 / 52d4598）多为默认关闭的新开关或滥用侧特征，打分表默认值未改。不能把百万曝光归因于这几笔算法更新。</li>
+    <li><span class="pill">实测</span>收藏绝对数高的帖常常也在曝光前列，但伊凡娜 715 次收藏是体量托起来的（收藏率 0.06%），Dan Koe 8 小时 1,137 次对应 1.79%。要以收藏率为主。</li>
+    <li><span class="pill">推测</span>纯颜值、保镖现场、改口截图吃的是推荐池里的泛兴趣浏览；方法论和履历反差吃的是「以后用得上」的保存动机。本快照没有推荐来源拆解，不能量化。</li>
+  </ul>
+  <p class="one">过 2 万是右尾，体量不等于转化；不能把百万曝光归因于那几笔算法更新。</p>
+</section>
+
+<section id="do-dont">
+  <h2><span class="no">第六章</span>发扬什么，别学什么</h2>
+  <div class="box do">
+    <div class="lab">要发扬</div>
+    <ul>
+      <li>选题先问读者会不会保存。正：土豆姐方法论、李笑来、Dan Koe、Lazarus 导读、土豆姐财务转工程。反：伊万卡颜值、应援衫、读音、黄乐的老公。</li>
+      <li>前两行必须自己站得住，并尽量写出评论区会接的那句话。正：「我不允许你没看过…」「本科学的是财务」。反：「这算谁的利好？」「挺羞涩一男的」。</li>
+      <li>人物志要写转型、出身、可感知细节；同一人物优先父母和原生家庭。正：伊凡娜、原生家庭、黄仁勋 33 年、Elon 彩蛋（待验证）。反：纯颜值；黄氏子女能爆曝光，收藏仍薄。</li>
+      <li>续篇必须有新数字、新路径、新形态或新判断。正：HRT 细节、孙宇晨完整卡片。反：外婆第三条、Ossoff 政见续篇。</li>
+      <li>HL 走人物渊源、拒绝投资、可讲清的产品，不要口号和合影。正：based16z 被拒 0.22%、Papertrade 4 分钟 0.25%。反：「币安 DONE」、爬山、保镖视频。HL 14 条仍无一条进入高转化。</li>
+    </ul>
+  </div>
+  <div class="box warn">
+    <div class="lab">不要从高曝光里学</div>
+    <ul>
+      <li>不把伊万卡式纯颜值编年当正餐。</li>
+      <li>不要发同家族连续第三条，除非有明确的新硬事实；没有就停，或改到楼中。</li>
+      <li>不要复刻已被占住、或自己刚发完的同一套编年。</li>
+      <li>不要把机制流水账、解锁和公式解释写成「过 2 万的方法」——这类帖几乎进不了这 72 条，C 类连续弱周。</li>
+      <li>不要把保镖现场、爬山合影、应援衫、发音、谁的老公当成可复制引擎；不要用曝光倒推「这条值得再做十条」。</li>
+    </ul>
+  </div>
+  <p class="one">选题先问会不会被保存；不要从高曝光的颜值、合影和 trivia 里学增长。</p>
+</section>
+
+<section id="checklist">
+  <h2><span class="no">第七章</span>以后发帖的成功率清单</h2>
+  <ol class="steps">
+    <li><strong>选题。</strong>先过收藏关：有没有一套别人能拿走的方法、要点或可转述的反差故事。过关再问会不会爆。人物志优先出身、转型、父母和原生家庭；方法论优先新一手来源或新角度，加上自己的判断。HL 只在有人物故事、拒绝/反差或真正讲清产品时开根帖。</li>
+    <li><strong>钩子。</strong>前两行单独看也有增量。尽量让钩子已经点出评论区会说的那句话：反转、履历冲突、出身、方法承诺、历史坐标。没有这句就先改第一行，不要先配图。</li>
+    <li><strong>形式。</strong>为内容选载体：方法可用 X 文章、长图或讲清楚的视频；人物故事可用图集，但图要服务于故事。形式救不了弱题。</li>
+    <li><strong>间隔和条数。</strong>日更根帖不超过 5 条，相邻尽量 ≥ 2 小时，这是纪律不是曝光公式。同题、同家族第二条要有新增量；第三条默认停。热点首日可以多角度，但每条必须换新证据。</li>
+    <li><strong>怎样算这条成功。</strong>先看收藏率，再看赞率，最后才看曝光。当天和 24 小时后各看一次：收藏率 ≥ 0.50% 视为高转化（仍是代理，不是已证实涨粉）；0.15%–0.50% 记中转化；低于 0.05% 且赞率低于 0.20%，即使过了 100 万也记空爆，不复制。未过 2 万但收藏率已 ≥ 0.50% 的，同样算真成功信号。</li>
+  </ol>
+  <p>发帖前再问一次：读者会收藏吗？评论区第一句是不是已经写在钩子里了？这是不是同家族的第三条？今天是不是已经第 5 条以后了？若有一条答错，先改再发。</p>
+  <p class="one">发之前再问收藏、钩子、是不是第三条、是不是已经第 5 条以后。</p>
+</section>
+
+<section id="caveats">
+  <h2><span class="no">第八章</span>口径与边界</h2>
+  <p class="lead">主题互斥四类：Hyperliquid 14、人物志 38、圈内事件 12、方法论 8。方法论只收「读者能拿走一套做法或一份整理」的根帖；夏淳/湾区亚女访谈归入人物志（收藏率 0.41%，边界接近方法论）。Lazarus 导读归入圈内事件，转化按方法论计。两条土豆姐反差归入人物志，转化按高转化计。形式依据原始附件：视频 39、图集 16、单图 12、X 文章 2、纯文字 2、视频+图 1；16 条带长文。本批 72 条都判定到了形式。</p>
+  <div class="box warn">
+    <div class="lab">限制</div>
+    <p>快照之后数字还会变；没有逐帖涨粉；10 月 22 日之后不能完全排除搜索接口漏检；Jeff KBW 一条缺转发数；公开曝光与 Analytics 可能有小幅差异。回复和楼中连帖不计入这 72 条。</p>
+  </div>
+  <p class="one">主题和形式都已划界；快照之后数字还会变，也没有逐帖涨粉。</p>
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>

@@ -10,6 +10,7 @@
     "财富",
     "Dan Koe",
     "Addy Osmani",
+    "凯尔",
     "写作",
     "专注",
     "事业",
@@ -19,6 +20,20 @@
     "学习"
   ],
   "items": [
+    {
+      "slug": "gao-baoguang-bu-shi-zengzhang",
+      "file": "gao-baoguang-bu-shi-zengzhang.html",
+      "title": "高曝光不是增长：72 条过 2 万根帖复盘",
+      "kicker": "凯尔的图书馆 · X 复盘",
+      "excerpt": "过 2 万曝光只是进样本的门槛，不是增长成功。",
+      "date": "2026-12-04",
+      "dateLabel": "12月4日 · 整理",
+      "coverAlt": "封面：高曝光不是增长：72 条过 2 万根帖复盘",
+      "tags": [
+        "凯尔",
+        "方法论"
+      ]
+    },
     {
       "slug": "dan-koe-deep-work-routine",
       "file": "dan-koe-deep-work-routine.html",

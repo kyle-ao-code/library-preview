@@ -20,6 +20,7 @@ const PERSON_LABEL: Record<string, string> = {
   'Naval Ravikant': '纳瓦尔',
   '纳瓦尔': '纳瓦尔',
   '土豆姐 (poteto)': '土豆姐 (poteto)',
+  '凯尔': '凯尔',
 };
 
 type Essay = { index: number; date: string; title: string; find: string; slug: string; person: string };
