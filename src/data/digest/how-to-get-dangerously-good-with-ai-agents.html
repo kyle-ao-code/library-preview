@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把 AI 智能体用到危险地好 / How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc) · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 先选智能体住哪儿</a></li>
+    <li><a href="#c2">二 · 像带新人一样写简报</a></li>
+    <li><a href="#c3">三 · 给它记忆</a></li>
+    <li><a href="#c4">四 · 写自己的技能</a></li>
+    <li><a href="#c5">五 · 用评测检验</a></li>
+    <li><a href="#c6">六 · 打磨品味与能动性</a></li>
+    <li><a href="#c7">七 · 同时跑多个智能体</a></li>
+    <li><a href="#c8">八 · 接上工具并排进日程</a></li>
+    <li><a href="#c9">九 · 捷径与临走前</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="把 AI 智能体用到危险地好：模型周围的简报、记忆、技能、评测与品味" width="3000" height="1200">
+  <div class="kicker">Greg Isenberg · @gregisenberg</div>
+  <h1>把 AI 智能体用到危险地好 / How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)</h1>
+  <p class="sub">一份从零搭起「模型周围系统」的实操指南：简报、记忆、技能、评测、品味，再接到多智能体与日程。文中提示词可直接复制。</p>
+  <div class="meta">整理：2026-12-07 · 原文发布：2026-12-04 01:48（Asia/Shanghai，UTC+8）· 作者：Greg Isenberg（@gregisenberg）· 原文：<a href="https://x.com/gregisenberg/status/2128546860163879229">https://x.com/gregisenberg/status/2128546860163879229</a></div>
+</header>
+
+<section id="intro">
+<p class="lead">这是一份关于如何使用 AI 智能体（AI agents）、并把它们用出更多价值的「默认指南」。作者认为，如果你在创业、想被录用，或想拿到加薪，这大概是眼下最该学的技能之一。读到文末，你对 AI 的用法，很可能已经超过绝大多数人。</p>
+<p>多数人每天都在用 AI，却只拿到它能做的一小部分：打开聊天框，打一句问题，拿到还行的答案，然后走人。真正拉开差距的人，用的往往是<strong>同一批模型</strong>；不同之处在于模型周围的搭法——怎么给它写简报（brief）、一份它能读的记忆、为重复工作写好的说明书，以及检验这一切是否管用的办法。</p>
+<p>作者觉得奇怪的是：这些事很少被讲清楚。你会听到「建记忆系统」「写自己的技能」「跑评测（evals）」，然后没人演示怎么做。于是他写下了这份「从零开始时自己想看到的指南」：共七个部分，每部分都带可复制的提示词与文件结构。</p>
+
+
+<figure>
+  <svg viewBox="0 0 720 320" role="img" aria-label="优势在模型周围的搭法：简报、记忆、技能、评测、品味托起同一个模型">
+    <text x="360" y="28" text-anchor="middle" class="s-ink" font-size="16" font-weight="700">优势在模型周围的搭法</text>
+    <rect x="40" y="48" width="640" height="250" rx="14" fill="none" class="l-line" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <rect x="56" y="40" width="88" height="26" rx="8" class="f-acc"/>
+    <text x="100" y="58" text-anchor="middle" class="s-acc" font-size="12" font-weight="700">你的搭法</text>
+    <rect x="200" y="78" width="320" height="70" rx="12" class="f-paper"/>
+    <rect x="200" y="78" width="320" height="70" rx="12" fill="none" class="l-ink" stroke-width="2.2"/>
+    <text x="360" y="108" text-anchor="middle" class="s-ink" font-size="16" font-weight="700">模型</text>
+    <text x="360" y="130" text-anchor="middle" class="s-ink2" font-size="13">大家都有的那一个</text>
+    <g font-size="13">
+      <rect x="56" y="210" width="112" height="64" rx="10" class="f-paper"/><rect x="56" y="210" width="112" height="64" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+      <text x="112" y="236" text-anchor="middle" class="s-ink" font-weight="700">简报</text>
+      <text x="112" y="256" text-anchor="middle" class="s-ink2" font-size="12">你要什么</text>
+      <line x1="112" y1="210" x2="280" y2="148" class="l-ink3" stroke-width="1.4"/>
+      <rect x="180" y="210" width="112" height="64" rx="10" class="f-paper"/><rect x="180" y="210" width="112" height="64" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+      <text x="236" y="236" text-anchor="middle" class="s-ink" font-weight="700">记忆</text>
+      <text x="236" y="256" text-anchor="middle" class="s-ink2" font-size="12">你知道什么</text>
+      <line x1="236" y1="210" x2="320" y2="148" class="l-ink3" stroke-width="1.4"/>
+      <rect x="304" y="210" width="112" height="64" rx="10" class="f-paper"/><rect x="304" y="210" width="112" height="64" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+      <text x="360" y="236" text-anchor="middle" class="s-ink" font-weight="700">技能</text>
+      <text x="360" y="256" text-anchor="middle" class="s-ink2" font-size="12">你怎么做</text>
+      <line x1="360" y1="210" x2="360" y2="148" class="l-ink3" stroke-width="1.4"/>
+      <rect x="428" y="210" width="112" height="64" rx="10" class="f-paper"/><rect x="428" y="210" width="112" height="64" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+      <text x="484" y="236" text-anchor="middle" class="s-ink" font-weight="700">评测</text>
+      <text x="484" y="256" text-anchor="middle" class="s-ink2" font-size="12">你怎么验</text>
+      <line x1="484" y1="210" x2="400" y2="148" class="l-ink3" stroke-width="1.4"/>
+      <rect x="552" y="210" width="112" height="64" rx="10" class="f-paper"/><rect x="552" y="210" width="112" height="64" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+      <text x="608" y="236" text-anchor="middle" class="s-ink" font-weight="700">品味</text>
+      <text x="608" y="256" text-anchor="middle" class="s-ink2" font-size="12">什么叫好</text>
+      <line x1="608" y1="210" x2="440" y2="148" class="l-ink3" stroke-width="1.4"/>
+    </g>
+  </svg>
+  <figcaption>人人都从同一个模型出发；下面五块对应本指南前五部分，后两部分讲如何把更多事跑起来。原图标题：The edge is the setup around the model。</figcaption>
+</figure>
+<p class="small">配图按原文示意图重绘为页内 SVG，未嵌入原推特图片。</p>
+
+<div class="box idea">
+  <div class="lab">这篇长文怎么读</div>
+  <ul>
+    <li>先定智能体跑在本机文件夹，还是云端 bot；指南对两种都适用。</li>
+    <li>第一到五章搭「模型周围」：简报、记忆、技能、评测、品味。</li>
+    <li>第六、七章放大吞吐：多智能体、接工具与日程。</li>
+    <li>文中灰底框是可复制提示词；中英成对时，英文为原文逐字。</li>
+  </ul>
+</div>
+</section>
+
+<section id="c1">
+<h2><span class="no">第一章</span>先选智能体住哪儿</h2>
+<p class="lead">智能体工具大致分两类；本指南两种都能用。不必在选型上耗太久——选你每天会打开的那一个；若不太技术，云端 bot 往往更好起步。</p>
+
+<h3>1.1 两类工具</h3>
+<p>第一类跑在你自己的电脑上，落在一个文件夹里。Claude Code、Codex 是这样，自托管的开源选项如 Hermes Agent、OpenClaw 也是。你看得见每个文件，可以放进 git，也可以把不同模型指向同一文件夹。本指南多数例子按这类来写。</p>
+<p>第二类跑在云端，笔记本合上它也还在。作者写到：眼下大家聊得最多的是 Grok Bot（也是他个人最爱）。你给每个 bot 一个角色，它自己留记忆；bot 在云端电脑上干活，还可以几个 bot 进同一群聊，互相交接。</p>
+
+<h3>1.2 若走 Grok Bot 路线</h3>
+<p>指南里的零件可以干净地映射过去：写在 <code>AGENTS.md</code> 里的规则，放进 bot 的描述；记忆文件夹变成 bot 的记忆——值得记住的是，每个 bot 各自有记忆，而技能（skills）在你所有 bot 之间共享。因此，关于你和业务的事实，要么给每个需要它的 bot 一份，要么放进它们都会读的共享文件。日程叫作例行（routine）。第六章的并行搭法，则变成群聊：一个 bot 分派工作，另一个专职检查。</p>
+<p>无论选哪条路，作者仍建议把记忆、技能和评测另存一份纯文本文件，这样以后有更好的工具时还能搬走。</p>
+<p class="one">选型别拖：选每天会开的那个；零件用纯文本备份，方便迁移。</p>
+</section>
+
+
+<section id="c2">
+<h2><span class="no">第二章</span>像带新人一样写简报</h2>
+<p class="lead">好的提示，多半就是一份好简报。有人打一行字、拿到平庸答案，就怪模型——其实模型手里只有那一行。</p>
+
+<h3>2.1 同一套字段</h3>
+<p>想想你会怎么把项目交给第一天上班的聪明人：想要什么、为什么重要、做完长什么样、别碰什么。智能体也需要这些，而且最好每次用同一种写法记下来。</p>
+<div class="prompt pair"><span class="tag">提示词 · 简报模板</span><div class="seg"><button>复制</button><span class="lang">中文</span>目标：[我要什么，以及为什么重要]
+背景：[给谁用、已有什么、先读哪些文件]
+完成长这样：[确切产出、格式、篇幅]
+避免：[我以前见过的错、我不想要的东西]
+自检：[展示给我之前怎么测]
+
+开始前，就任何不清楚的地方最多问我五个问题。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Goal: [what I want, and why it matters]
+Context: [who this is for, what already exists, files to read first]
+Done looks like: [the exact output, the format, the length]
+Avoid: [mistakes I've seen before, things I don't want]
+Check your work: [how to test it before you show me]
+
+Before you start, ask me up to five questions about anything unclear.</div></div>
+<p>模板最后一行往往比前面更有用：智能体开干前先提问，会在「还便宜能改」的时候，把你思路里的漏洞找出来。</p>
+
+<h3>2.2 填好的例子</h3>
+<p>下面是同一模板填进真实任务后的样子：</p>
+<div class="prompt pair"><span class="tag">提示词 · 十一月投资人更新</span><div class="seg"><button>复制</button><span class="lang">中文</span>目标：写十一月的投资人更新。有两位投资人这个月要决定桥接轮，所以必须清楚、准确。
+背景：先读 brain/projects/fundraise.md，以及 updates/ 里最近三篇更新。数字在 metrics/november.csv。
+完成长这样：一封邮件，不超过 300 词。先数字，再两个进展、一个问题、一个请求。
+避免：关于增长的形容词。任何不在 CSV 里的数字。上次被我否掉的「激动人心的一个月」开头。
+自检：每个数字都对得上 CSV。然后以怀疑的投资人身份读一遍，告诉我他们会顶回来的点。
+
+开始前，就任何不清楚的地方最多问我五个问题。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Goal: Write the November investor update. Two investors are deciding on the bridge round this month, so it needs to be clear and accurate.
+Context: Read brain/projects/fundraise.md and the last three updates in updates/. The numbers are in metrics/november.csv.
+Done looks like: One email under 300 words. Numbers first, then two wins, one problem and one ask.
+Avoid: Adjectives about growth. Any number that isn't in the CSV. The "exciting month" opening I rejected last time.
+Check your work: Every number matches the CSV. Then read it once as a skeptical investor and tell me what they'd push back on.
+
+Before you start, ask me up to five questions about anything unclear.</div></div>
+<p>大事上，作者还会先要一份计划、自己批准后再开工。在乎文风时，给它一个你爱的例子和一个你受不了的例子——例子比形容词教得快。</p>
+<p>若不确定简报够不够清楚，想象把它交给一个聪明、却没有任何别的上下文的实习生：若单凭这一页就能干活，智能体也能。</p>
+
+<h3>2.3 模板用顺之后再加的习惯</h3>
+<ul>
+  <li><strong>口述简报，而不是打字。</strong>多数人打字只写一行，开口却能讲两分钟；那两分钟里往往有模型缺的上下文。简报可以乱七八糟——你可以让智能体按模板整理，再展示给你。</li>
+  <li><strong>「避免」里写你已经试过却没用的东西。</strong>免得它下周又把你否掉的主意递回来。</li>
+  <li><strong>故意要它不同意你。</strong>智能体默认会附和。看完计划后，问：若这项目是它自己的，会怎么做不同；你漏了什么。答案常常比计划本身更好。</li>
+  <li><strong>结果不对时，先改简报再重跑</strong>，而不是手改输出就走人。多花几分钟，改进后的简报下次还在。</li>
+  <li><strong>把每份简报存进文件夹。</strong>反复复用的那些，会告诉你该写哪些技能——第三章会讲。</li>
+</ul>
+<p class="one">把智能体当成第一天上班的聪明人来交代；最后一行「先提问」往往最值钱。</p>
+</section>
+
+<section id="c3">
+<h2><span class="no">第三章</span>给它记忆</h2>
+<p class="lead">没有记忆，每次会话都从零开始，你会花掉一天里惊人的一部分时间反复自我介绍。记忆系统听起来复杂，其实就是一摞纯文本文件——智能体动手前先读它们。</p>
+
+<h3>3.1 先从这几份文件开始</h3>
+<div class="tw"><table>
+  <tr><th style="width:28%">文件 / 目录</th><th>装什么</th></tr>
+  <tr><td><code>brain/AGENTS.md</code></td><td>规则：先读哪些文件、永不覆盖、总是加上日期</td></tr>
+  <tr><td><code>me.md</code></td><td>我是谁、怎么做决定、在乎什么</td></tr>
+  <tr><td><code>voice.md</code></td><td>我怎么写；附上我爱的与讨厌的例子</td></tr>
+  <tr><td><code>facts.md</code></td><td>关于我和公司、智能体可以说出口的真事</td></tr>
+  <tr><td><code>decisions.md</code></td><td>我决定了什么、何时、为何</td></tr>
+  <tr><td><code>people/</code></td><td>每位合作者一页</td></tr>
+  <tr><td><code>projects/</code></td><td>每个项目一页（目标、状态、试过什么）</td></tr>
+</table></div>
+<p>最重要的是 <code>AGENTS.md</code>：它告诉智能体怎么用其余文件。多数工具会在每次会话开头找这类文件。Claude Code 叫它 <code>CLAUDE.md</code>，许多别的工具用 <code>AGENTS.md</code>——先确认你的工具认哪个名字。</p>
+<div class="prompt pair"><span class="tag">提示词 · AGENTS.md 核心规则</span><div class="seg"><button>复制</button><span class="lang">中文</span>任何任务开始前，先读 me.md、voice.md 和 facts.md。
+若任务点到某个人或某个项目，也读他们那一页。
+永远不要删除这个文件夹里的任何东西。新事实加上今天的日期。
+若两份文件互相矛盾，告诉我并问哪一份对。
+若不确定某事是否为真，先问我，不要猜。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Before any task, read me.md, voice.md and facts.md.
+If the task names a person or a project, read their page too.
+Never delete anything in this folder. Add new facts with today's date.
+If two files disagree, tell me and ask which one is right.
+If you're unsure whether something is true, ask me instead of guessing.</div></div>
+<p>作者会把文件夹放进 git，好让每次改动有历史；也可以在 Obsidian 里当笔记打开。</p>
+
+<h3>3.2 用说话把文件夹填满</h3>
+<p>最快的办法是开口讲：花二十分钟大声回答关于自己和业务的问题，让智能体把所说的分进对应文件。若不知从哪开始，就让智能体主持对话。</p>
+<div class="prompt pair"><span class="tag">提示词 · 访谈填记忆</span><div class="seg"><button>复制</button><span class="lang">中文</span>采访我，好填好 me.md、voice.md 和 facts.md。
+一次只问一个问题，等我答完再问下一个。
+先从业务做什么、服务谁问起，再问我怎么做决定，再问我绝不希望别人怎么说我们。
+最多 25 个问题后停下，然后写出这些文件。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Interview me so you can fill in me.md, voice.md and facts.md.
+Ask one question at a time and wait for my answer.
+Start with what the business does and who it's for, then how I make decisions, then what I never want said about us.
+Stop after 25 questions and write the files.</div></div>
+<p>你身边往往还有多年现成材料：作者会让智能体读已发送邮件来写 <code>voice.md</code>，并引用真实句子当例子。通话记录、旧提案、过往帖子也一样。</p>
+<p>之后文件夹必须持续长大，否则会发霉。作者建议每个任务收尾用同一句请求：</p>
+<div class="prompt pair"><span class="tag">提示词 · 任务结束更新记忆</span><div class="seg"><button>复制</button><span class="lang">中文</span>结束前，先更新 brain。你学到了什么关于我、这个项目或这个人的、下次会想知道的事？加进对应文件，并写上今天的日期。若里面有已经不对的内容，改掉并说明改了什么。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Before you finish, update the brain. What did you learn about me, this project or this person that you'd want to know next time? Add it to the right file with today's date. If something in there is now wrong, fix it and say what changed.</div></div>
+<p>当你不再需要反复自我介绍，就说明它在起作用。若你不得不把同一件事告诉智能体两遍，那就是文件夹缺了东西的信号。</p>
+
+<h3>3.3 两件长期习惯，以及会话内记忆</h3>
+<p>第一，每个文件大概控制在一页。智能体每次任务都会读它们；文件越长，漏读某句的概率越高。超过一页就拆成两份。</p>
+<p>第二，每周清理一次：事实会过期，文件会互相打架。</p>
+<div class="prompt pair"><span class="tag">提示词 · 每周记忆清理</span><div class="seg"><button>复制</button><span class="lang">中文</span>读完 brain/ 里每一个文件。列出看起来过期的、两份文件互相矛盾的、以及写了两遍的内容。
+改之前，每一项都先问我。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Read every file in brain/. List anything that looks out of date, anything two files disagree about, and anything that's written down twice.
+Ask me about each one before you change it.</div></div>
+<p>也可以加一个 <code>inbox.md</code>：白天想到什么就说进去，日终由智能体把新行分进正确文件。</p>
+<p>单次会话里也有记忆问题。会话越长，旧指令、死胡同和工具输出堆得越多，答案越差——有人叫它上下文腐烂（context rot）。办法是：远比直觉更频繁地开新会话；而新会话只有接得上旧进度才管用。</p>
+<div class="prompt pair"><span class="tag">提示词 · 会话交接</span><div class="seg"><button>复制</button><span class="lang">中文</span>我们要在新会话里继续。请写 handoff.md，包含：
+- 我们决定了什么，以及为什么
+- 什么做完了，还剩什么
+- 重要的文件
+- 试过却没用的办法
+控制在一页以内。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>We're going to continue this in a new session. Write handoff.md with:
+- what we decided, and why
+- what's finished and what's left
+- the files that matter
+- what we tried that didn't work
+Keep it under one page.</div></div>
+<p>作者习惯一个任务一个会话；智能体开始复读或忘掉你早先说过的事时，就新开一个。任务中途要做研究时，让它派子智能体去读，只带回短报告——读过的原文不进主会话，只有摘要回来。</p>
+<p class="one">记忆是纯文本文件夹；当你不再重复自我介绍，它才算在工作。</p>
+</section>
+
+
+<section id="c4">
+<h2><span class="no">第四章</span>写自己的技能</h2>
+<p class="lead">技能（skill）是针对一项工作的一页说明书，用白话写成。你能跟同事讲清一件事，就能写技能。作者不会从空白页起步：更好的办法是先跟智能体把这活干一遍、改到对，再让它记下学到了什么。</p>
+
+<h3>4.1 从一次做对的任务里提炼</h3>
+<div class="prompt pair"><span class="tag">提示词 · 把刚做的事写成技能</span><div class="seg"><button>复制</button><span class="lang">中文</span>把我们刚才做的事写成一项技能。写进：
+- 何时使用
+- 按顺序的步骤
+- 宣称完成前要跑的检查
+- 今天我纠正过你的每一个错误
+控制在一页，保存为 skills/[name]/SKILL.md。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Turn what we just did into a skill. Include:
+- when to use it
+- the steps, in order
+- the checks to run before calling it finished
+- every mistake I corrected you on today
+Keep it to one page and save it as skills/[name]/SKILL.md.</div></div>
+<p>以每周团队更新为例，回来的内容大致是：</p>
+<div class="prompt"><span class="tag">示例 · weekly-update 技能草稿</span><button>复制</button>---
+name: weekly-update
+description: Write the weekly team update. Use when I ask for "the weekly update" or "Friday's update".
+---
+1. Read projects/ for anything that changed this week.
+2. Pull the numbers from metrics/this-week.csv. Never estimate a number, because people forward this email.
+3. Write it in this order: numbers, wins, problems, what I need.
+4. Keep it under 250 words and follow voice.md.
+
+Before you finish:
+- Every number matches the CSV.
+- No sentence starts with "Excited to share".
+
+Mistakes to avoid:
+- Nov 14: listed a deal as closed when it was only verbal. Count signed deals only.
+- Nov 21: used last week's CSV. Check the date on the file first.</div>
+<p class="small">上方示例保留英文结构与措辞，与原文展示一致；description 那一行最需要用心——智能体往往只靠这一行决定要不要启用该技能，所以用你口头点名这活时会说的短语来写。</p>
+
+<h3>4.2 怎样让技能变好</h3>
+<p>第一版会做错，没关系。每次错了就纠正，纠正变成文件里新的一行；跑过五六次，它就会按你的方式做。</p>
+<p>很好的第一个技能，是你最讨厌的那件周更任务——你会立刻感到差别。然后补上每天都做的事，以及「只有你知道怎么做」的事。</p>
+<ul>
+  <li>每个技能只干一件事：又写周更又开发票的技能，往往两件都干砸。</li>
+  <li>每个技能写清「完成长这样」，智能体才知道何时停。</li>
+  <li>技能也可以是一个文件夹：三份你爱的产出示例，往往比再写一段规则更管用；模板或短脚本也可以放进去。</li>
+  <li>把理由写进步骤。「永远不要估数字」是规则；「永远不要估数字，因为有人会转发这封邮件」能让它在你没想到的场合做出好判断。</li>
+</ul>
+<p>要检验技能是否完成：开一个没有先前对话的全新会话，只凭技能点名这活。若结果对，它就准备好了；若你还在聊天里补上下文，那些上下文该进文件。</p>
+<p>也值得读别人公开的技能。作者不会照抄他们写什么——工作不同——但可以从排版方式里学到很多。</p>
+<p class="one">先做对一次，再让它写成一页技能；description 里写下你口头点名时会说的话。</p>
+</section>
+
+<section id="c5">
+<h2><span class="no">第五章</span>用评测检验</h2>
+<p class="lead">这是最要紧的部分，也是人们最常跳过的部分——因为「评测」听起来很技术。评测（eval）是给你的智能体做的测试：给它一项你已知道「优秀答案长什么样」的任务，给回来的结果打分；然后只改搭法里的一件事，再跑一遍，分数升了才留下改动。</p>
+<p>多数人凭感觉判断智能体：跑一句提示，答案好像还行，就走人。直到你改了什么，却分不清是变好还是变坏。</p>
+
+<h3>5.1 先读会话，再写测试</h3>
+<p>第一个评测可以一个下午搭起来，作者会围绕<strong>单一技能</strong>来建。写任何测试之前，先打开该技能最近三十次运行的完整会话（含中间步骤），每一次写通过或失败，并写一行出了什么问题。</p>
+<p>这是最不体面的一步；最擅长评测的人会告诉你，它也是最重要的一步。三十次之后，你会看到同样四五个失败反复出现——那些失败告诉你测试必须抓住什么。</p>
+<p>接着收集大约二十个真实案例：你答过的邮件、修过的 bug、表现好的帖子。每个案例保存输入，以及「优秀结果」长什么样。案例可以是小文件夹：</p>
+<div class="tw"><table>
+  <tr><th style="width:36%">路径</th><th>内容</th></tr>
+  <tr><td><code>evals/weekly-update/cases/2026-10-17/input.md</code></td><td>我当时要什么，以及它需要的文件</td></tr>
+  <tr><td><code>great.md</code></td><td>我最终发出去的版本</td></tr>
+  <tr><td><code>notes.md</code></td><td>为什么这一份算好</td></tr>
+</table></div>
+<p>至少三分之一要是难例，包括智能体过去做错的。若每例都很容易，一切都过、你什么也学不到。</p>
+
+<h3>5.2 打分：通过 / 失败，而不是 1 到 5</h3>
+<p>有些检查简单到可以写脚本：篇幅、必含事实、代码是否过测。其余可以用第二个模型当裁判。</p>
+<div class="prompt pair"><span class="tag">提示词 · 裁判评分</span><div class="seg"><button>复制</button><span class="lang">中文</span>你在为【这类工作】打分。
+这里是输入、输出，以及一份优秀答案的例子。
+
+对每个问题只回答 PASS 或 FAIL，并写一句理由：
+1. 每个事实和数字都正确吗？
+2. 是否遵循 voice.md？
+3. 是否避开了【我最常见的那种失败】？
+4. 我会不经修改就发出去吗？
+
+严格一点。不确定就算 FAIL。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>You are grading [type of work].
+Here is the input, the output, and an example of a great answer.
+
+Answer each question with PASS or FAIL and one sentence of reasoning:
+1. Is every fact and number correct?
+2. Does it follow voice.md?
+3. Does it avoid [the failure I see most often]?
+4. Would I send this without editing it?
+
+Be strict. If you're unsure, it's a FAIL.</div></div>
+<p>作者用通过 / 失败，跳过 1–5 分。三分之五既不告诉你改什么，两个裁判也很难对「三分」达成一致。三到六个是否题效果好，每一题应来自你读会话时见过的失败。一次运行的分数，是通过检查的百分比。</p>
+<p>裁判模型与干活的模型最好不同——模型对自己的输出往往更松。信任裁判之前，先亲手给十个结果打分，对照裁判；分歧处改写量表，直到大体一致。</p>
+<p>还有第二种打分方式，适合写作与设计：把旧输出和新输出交给裁判、不说哪个是哪个，问哪份更好、为什么。二选一比给单一结果打分更容易——对模型和人都是。</p>
+
+<h3>5.3 一条提示跑完整套</h3>
+<div class="prompt pair"><span class="tag">提示词 · 跑评测</span><div class="seg"><button>复制</button><span class="lang">中文</span>用 evals/[name]/cases 里的每一个案例跑 [name] 技能。
+用不同的模型，按 evals/[name]/grader.md 给每个结果打分。
+把分数表写到 evals/[name]/results/[today].md。
+列出三个最差的案例，并解释各自为何失败。
+然后建议对技能做一处能修掉最多失败的改动。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Run the [name] skill on every case in evals/[name]/cases.
+Grade each result with evals/[name]/grader.md, using a different model.
+Write a table of scores to evals/[name]/results/[today].md.
+List the three worst cases and explain why each one failed.
+Then suggest one change to the skill that would fix the most failures.</div></div>
+<p>之后的节奏很简单：技能里只改一件事，再跑，分数升了才留下。真实工作里做错了，就把那例加进案例集。跑顺之后，可以排到每晚自动跑。</p>
+<ul>
+  <li>智能体不会两次给出完全一样的答案：每个案例跑三次，看离散度。一次过、一次挂，平均值会把问题藏起来。</li>
+  <li>在每个分数旁边记下成本与耗时。分数微升、账单翻倍的改动，未必值得留。</li>
+  <li>留出五个你调参时从不看的案例；隔几周跑一次，确认技能是真的更会干活，而不只是更会过你那二十个例子。</li>
+  <li>同一套测试也适合告诉你该删什么：多出来的二审、几个月前加的长规则文件——开关各跑一次，很快知道它值不值得占位。</li>
+  <li>新模型出来时，重跑测试，亲自看它对你的工作是否更好。</li>
+</ul>
+
+<h3>5.4 把改进环交给智能体</h3>
+<p>一旦信任测试，可以把整环交给智能体。作者提到，这种模式在 Andrej Karpathy 用它让智能体改进模型训练代码之后流行起来；用在技能文件上同样管用。设定故意很窄：只许改一个文件（技能）；只有一个要抬高的数（通过率）；一次只改一处，跑评测，升了就留、没升就撤。</p>
+<figure>
+  <svg viewBox="0 0 720 220" role="img" aria-label="评测环：跑评测、读失败、改一处、再跑；通过率升了才留下">
+    <text x="360" y="28" text-anchor="middle" class="s-ink" font-size="15" font-weight="700">只有通过率上升，才留下改动</text>
+    <rect x="30" y="60" width="140" height="70" rx="10" class="f-paper"/><rect x="30" y="60" width="140" height="70" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+    <text x="100" y="90" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">跑评测</text>
+    <text x="100" y="112" text-anchor="middle" class="s-ink2" font-size="12">记下通过率</text>
+    <line x1="170" y1="95" x2="198" y2="95" class="l-ink3" stroke-width="1.6"/>
+    <rect x="200" y="60" width="140" height="70" rx="10" class="f-paper"/><rect x="200" y="60" width="140" height="70" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+    <text x="270" y="90" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">读失败</text>
+    <text x="270" y="112" text-anchor="middle" class="s-ink2" font-size="12">挑最常见的</text>
+    <line x1="340" y1="95" x2="368" y2="95" class="l-ink3" stroke-width="1.6"/>
+    <rect x="370" y="60" width="140" height="70" rx="10" class="f-paper"/><rect x="370" y="60" width="140" height="70" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+    <text x="440" y="90" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">改一处</text>
+    <text x="440" y="112" text-anchor="middle" class="s-ink2" font-size="12">只动技能文件</text>
+    <line x1="510" y1="95" x2="538" y2="95" class="l-ink3" stroke-width="1.6"/>
+    <rect x="540" y="60" width="150" height="70" rx="10" class="f-acc"/><rect x="540" y="60" width="150" height="70" rx="10" fill="none" class="l-acc" stroke-width="1.6"/>
+    <text x="615" y="90" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">再跑</text>
+    <text x="615" y="112" text-anchor="middle" class="s-ink2" font-size="12">升：留 · 降：撤</text>
+    <path d="M615 130 L615 170 L100 170 L100 130" fill="none" class="l-ink3" stroke-width="1.5"/>
+    <text x="360" y="192" text-anchor="middle" class="s-ink3" font-size="12">最多重复 20 次</text>
+  </svg>
+  <figcaption>智能体绕着这个环转，唯一允许改的是技能文件。原图标题：The agent keeps a change only when the pass rate goes up。</figcaption>
+</figure>
+<div class="prompt pair"><span class="tag">提示词 · 夜间改进技能</span><div class="seg"><button>复制</button><span class="lang">中文</span>你的工作是改进 skills/weekly-update/SKILL.md。
+那是你唯一可以编辑的文件。永远不要动案例或裁判。
+
+最多重复 20 次：
+1. 跑评测并记录通过率。
+2. 读失败，挑最常见的一种。
+3. 对技能做一处应能修好它的小改动。
+4. 再跑评测。通过率升了就提交改动；没升就撤销。
+5. 在 evals/weekly-update/log.md 加一行，写你试了什么、结果如何。
+
+若通过率达到 95% 可提前停。然后跑一次五个留存案例，汇报结果。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Your job is to improve skills/weekly-update/SKILL.md.
+That is the only file you may edit. Never touch the cases or the grader.
+
+Repeat this up to 20 times:
+1. Run the eval and record the pass rate.
+2. Read the failures and pick the most common one.
+3. Make one small change to the skill that should fix it.
+4. Run the eval again. If the pass rate went up, commit the change. If it didn't, undo it.
+5. Add a line to evals/weekly-update/log.md saying what you tried and what happened.
+
+Stop early if the pass rate reaches 95 percent. Then run the five held-back cases once and report the result.</div></div>
+<p>作者会在下班前启动，第二天早上看日志。提示词里有两条让它诚实的规则：若智能体能改案例或裁判，它可能把测试变简单，而不是把技能变好——所以那些保持锁定；文末的留存案例则告诉你，技能是真的进步了，还是只学会了你的例子。</p>
+<p class="one">评测把「好像还行」变成可比较的分数；只有分数升了，改动才留下。</p>
+</section>
+
+
+<section id="c6">
+<h2><span class="no">第六章</span>打磨品味与能动性</h2>
+<p class="lead">当人人都能用上同一批模型，很多产出开始长得像。仍然把人分开的，是能否分辨出色与平庸，以及决定去追哪些问题。</p>
+
+<h3>6.1 把品味写下来</h3>
+<p>品味更好练，因为你可以写进文件。</p>
+<div class="prompt pair"><span class="tag">提示词 · taste.md 结构</span><div class="seg"><button>复制</button><span class="lang">中文</span>taste.md
+  我爱的作品：五个例子，各用一行说明为什么
+  我讨厌的作品：五个例子，各用一行说明为什么
+  永远要有：[我希望每件作品都有的]
+  永远不要：[我每次都会砍掉的]
+  门槛：我愿意署名，并寄给一个我尊敬的人</div><div class="seg en"><button>复制</button><span class="lang">原文</span>taste.md
+  Work I love: five examples, with one line each on why
+  Work I hate: five examples, with one line each on why
+  Always: [things I want in everything]
+  Never: [things I cut every time]
+  The bar: I'd put my name on this and send it to someone I respect</div></div>
+<p>文件是靠拒绝变好的。每次否掉什么，写一句为什么，加进文件。一个月后，它装着几十条你的真实判断，智能体开干前会全读一遍。</p>
+<p>从零描述品味很难，作者让比较来干这件事：要五个版本，挑你会发出去的那个，用一句话说清其余为何落败；那些句子进文件。也可以留一个文件夹，收你希望自己做过的别人的作品——一张截图加一行好在哪里就够，智能体开干前可读完整个文件夹。</p>
+<p>文件有了历史之后，可以问智能体它看见了什么：</p>
+<div class="prompt pair"><span class="tag">提示词 · 归纳我的品味规则</span><div class="seg"><button>复制</button><span class="lang">中文</span>读 taste.md，以及我最近批准或否决的 20 件事。
+告诉我你觉得我的规则是什么，包括我还没写下来的。
+每一条都出示证据。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Read taste.md and the last 20 things I approved or rejected.
+Tell me what my rules seem to be, including any I haven't written down.
+Show me the evidence for each one.</div></div>
+<p>通常会发现一两条你自己都不知道的规则。也可以把文件交给审稿智能体，别只靠你一个人守标准：</p>
+<div class="prompt pair"><span class="tag">提示词 · 编辑审稿</span><div class="seg"><button>复制</button><span class="lang">中文</span>你是我的编辑。先读 taste.md。
+对照它审这份作品，给我裁决：可发、需改，或推倒重来。
+每一处未达标的地方，引用原句，并点名它违反了哪条规则。
+不要改写任何内容。只告诉我哪里不对。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>You are my editor. Read taste.md first.
+Review this work against it and give me a verdict: ship, fix, or start over.
+For each thing that misses the bar, quote the line and name the rule it breaks.
+Do not rewrite anything. Just tell me what's wrong.</div></div>
+
+<h3>6.2 练习能动性</h3>
+<p>能动性更难写进文件，但可以练。作者会先养成习惯：维护一份「工作中一切惹恼我的事」的清单。只要慢、手工、或坏掉，就加一行。每周挑最耗时的一件，当天下午让智能体做一个修复。</p>
+<p>那份清单比听起来重要。很多人工具很好，却很快没东西可指给工具；手边写着四十条真实烦心事的人，没有这个问题。</p>
+<p>另一条习惯：拒绝第一次「不行」。智能体说做不到时，先要三种别的路径，再接受答案。</p>
+<p>还有一件有用的事：事先决定智能体哪些事可以不问就做。作者会在 <code>AGENTS.md</code> 里列一张短清单——容易撤销的可自行决定；花钱或发给客户的必须问你。没有清单的智能体往往事事请示，拖慢你的程度会超过模型本身。</p>
+<p class="one">品味靠拒绝写进文件；能动性靠一份烦心事清单，以及拒绝第一次「不行」。</p>
+</section>
+
+<section id="c7">
+<h2><span class="no">第七章</span>同时跑多个智能体</h2>
+<p class="lead">到这里，你的搭法已经懂你的业务、按你的方式做事，并能告诉你它是否在进步。自然的下一步，是一次跑多个智能体。</p>
+
+<h3>7.1 第一次并行</h3>
+<p>作者会为三项互不依赖的任务写三份简报。每个智能体有自己的工作空间：写代码就用单独的 git worktree，别的事用单独文件夹。一个跑在<strong>另一家实验室模型</strong>上的审稿者，对照你的品味文件与评测检查结果，再给你看。你的部分是读摘要，决定批准、打回或取消。</p>
+<figure>
+  <svg viewBox="0 0 720 260" role="img" aria-label="经理智能体分派，三个智能体并行，不同模型审稿，你只读一份摘要">
+    <text x="360" y="28" text-anchor="middle" class="s-ink" font-size="15" font-weight="700">三个干活，一个审，你只读一份摘要</text>
+    <rect x="20" y="100" width="120" height="70" rx="10" class="f-paper"/><rect x="20" y="100" width="120" height="70" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+    <text x="80" y="130" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">经理智能体</text>
+    <text x="80" y="152" text-anchor="middle" class="s-ink2" font-size="12">分发简报</text>
+    <line x1="140" y1="135" x2="190" y2="70" class="l-ink3" stroke-width="1.4"/>
+    <line x1="140" y1="135" x2="190" y2="135" class="l-ink3" stroke-width="1.4"/>
+    <line x1="140" y1="135" x2="190" y2="200" class="l-ink3" stroke-width="1.4"/>
+    <rect x="190" y="40" width="150" height="55" rx="8" class="f-paper"/><rect x="190" y="40" width="150" height="55" rx="8" fill="none" class="l-line" stroke-width="1.4"/>
+    <text x="265" y="62" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">智能体 1</text>
+    <text x="265" y="82" text-anchor="middle" class="s-ink2" font-size="11">自己的 worktree</text>
+    <rect x="190" y="108" width="150" height="55" rx="8" class="f-paper"/><rect x="190" y="108" width="150" height="55" rx="8" fill="none" class="l-line" stroke-width="1.4"/>
+    <text x="265" y="130" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">智能体 2</text>
+    <text x="265" y="150" text-anchor="middle" class="s-ink2" font-size="11">自己的 worktree</text>
+    <rect x="190" y="176" width="150" height="55" rx="8" class="f-paper"/><rect x="190" y="176" width="150" height="55" rx="8" fill="none" class="l-line" stroke-width="1.4"/>
+    <text x="265" y="198" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">智能体 3</text>
+    <text x="265" y="218" text-anchor="middle" class="s-ink2" font-size="11">自己的 worktree</text>
+    <line x1="340" y1="68" x2="400" y2="135" class="l-ink3" stroke-width="1.4"/>
+    <line x1="340" y1="135" x2="400" y2="135" class="l-ink3" stroke-width="1.4"/>
+    <line x1="340" y1="203" x2="400" y2="135" class="l-ink3" stroke-width="1.4"/>
+    <rect x="400" y="100" width="130" height="70" rx="10" class="f-paper"/><rect x="400" y="100" width="130" height="70" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+    <text x="465" y="130" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">审稿者</text>
+    <text x="465" y="152" text-anchor="middle" class="s-ink2" font-size="12">不同模型</text>
+    <line x1="530" y1="135" x2="570" y2="135" class="l-ink3" stroke-width="1.6"/>
+    <rect x="570" y="100" width="130" height="70" rx="10" class="f-acc"/><rect x="570" y="100" width="130" height="70" rx="10" fill="none" class="l-acc" stroke-width="1.6"/>
+    <text x="635" y="130" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">你</text>
+    <text x="635" y="152" text-anchor="middle" class="s-ink2" font-size="12">读一份摘要</text>
+  </svg>
+  <figcaption>经理分派，另一模型检查；到达你手里的只有一份摘要。原图标题：Three agents work, one reviews, and you read one summary。</figcaption>
+</figure>
+<p>若没用过 worktree：每一个都是项目在自己分支上的单独副本，三个智能体可同时改，而不碰彼此的文件。</p>
+<div class="prompt"><span class="tag">命令 · 三个 worktree</span><button>复制</button>git worktree add ../myapp-pricing-page -b pricing-page
+git worktree add ../myapp-onboarding -b onboarding
+git worktree add ../myapp-bug-412 -b bug-412</div>
+<p>最适合并行的，是终点清楚、背后有评测的任务。模糊、重度判断的任务，留给你坐着的那次会话。</p>
+<div class="prompt pair"><span class="tag">提示词 · 经理智能体</span><div class="seg"><button>复制</button><span class="lang">中文</span>读 brain/AGENTS.md，以及 briefs/today/ 里的三份简报。
+每个简报启动一个智能体，各自在自己的 worktree。
+某个智能体完成后，跑对应的评测与品味审阅。
+给我一份摘要：什么交付了、什么失败了、什么需要我拍板。
+在三个都完成或卡住之前，不要问我任何问题。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Read brain/AGENTS.md and the three briefs in briefs/today/.
+Start one agent per brief, each in its own worktree.
+When an agent finishes, run the matching eval and the taste review.
+Send me one summary: what shipped, what failed, and what needs my decision.
+Do not ask me anything until all three are finished or stuck.</div></div>
+
+<h3>7.2 吞吐的真实瓶颈</h3>
+<p>先从两三个智能体开始。一旦跑起来，先短缺的往往是你审它们产出的时间——一次只加一个，才找得到自己的上限。</p>
+<p>批量审阅很有帮助。每完成一个就去看，你永远没法思考；让每个智能体把进度写进日志，你一天看两次即可。</p>
+<p>也值得维护一个已写好简报的 backlog 文件夹。智能体结束时间不定，有 backlog，经理就能在不等你的情况下发下一单。很好的填充时机是日终口述，趁工作还在脑子里。</p>
+<p>不必每项任务都用最强模型：规划与审阅用最强的，中间大块用更快、更便宜的。</p>
+<p>迟早你会在午饭前撞上用量上限，犹豫要不要加钱。作者会问：智能体是在等上限，还是在等你？若在等你，再开一份订阅也改变不了什么，更好的简报才会。若真在等上限，先加第二家实验室的方案，让审稿者与建造者不是同一模型；然后再加干最多活的那一家的席位。顶级方案每月各两三百美元，叠一打是真账单——只有当你有那么多写清楚的工作可发时才划算。</p>
+<p>无论最后为哪家付钱，记忆、技能和评测仍放在你自己文件夹的纯文本里。最好的模型一直在变，纯文本让你能把当下最好的那一个，指到你已建好的一切上。</p>
+<p class="one">并行的极限往往是你的审阅时间；模型可以换，纯文本搭法留下。</p>
+</section>
+
+
+<section id="c8">
+<h2><span class="no">第八章</span>接上工具并排进日程</h2>
+<p class="lead">到这里为止，智能体只在你开口时工作，也只知道文件夹里有什么。最后一步：让它够到你的工作真正所在的地方，并自己开始。</p>
+
+<h3>8.1 一次接一个工具</h3>
+<p>作者会从只读的邮箱与日历开始。多数工具有插件或连接器列表，许多走叫 MCP 的标准，很少需要自己造。每接一个，给智能体一个小测试任务，检查结果后再加下一个。</p>
+<p>然后挑一件不该等你开口才发生的事。晨间简报是很好的第一件：</p>
+<div class="prompt pair"><span class="tag">提示词 · 晨间简报例行</span><div class="seg"><button>复制</button><span class="lang">中文</span>每个工作日 7:30，读我的收件箱和日历。
+给我一份简报，包含：
+- 需要我回复的三封邮件，各附一份草稿
+- 今天的会议，各附一行准备要点
+- 昨天仍未收口的事
+只起草。不要发送任何东西。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Every weekday at 7:30, read my inbox and my calendar.
+Send me a briefing with:
+- the three emails that need a reply from me, with a draft for each
+- today's meetings, with one line of prep for each
+- anything from yesterday that's still open
+Draft only. Do not send anything.</div></div>
+<p>管用的模式是：先手工做一次，存成技能，再把技能排进日程。Grok Bot 把这些叫例行（routines）。它也可以看你在浏览器里做一次任务，再从所见起草技能——若你不爱写说明书，这是条捷径。</p>
+
+<h3>8.2 夜间回顾：让搭法自己变好</h3>
+<p>作者会设的第二条例行是夜间回顾——它让整套搭法随时间改进。每天结束，智能体读当天会话，找你纠正过的、你问过两遍的、以及你手工做过、可以变成技能的活；然后提议改记忆与技能。</p>
+<div class="prompt pair"><span class="tag">提示词 · 夜间回顾</span><div class="seg"><button>复制</button><span class="lang">中文</span>每晚 11 点，读今天的会话。
+列出我做的每一处纠正、我不得不问两遍的事，以及我做过不止一次的活。
+对每一项，提议对某份记忆文件或某项技能的精确改动。
+把提议放进 brain/proposed/[date].md。不要改真正的文件。我早上看了再批准。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>Every night at 11, read today's sessions.
+List every correction I made, anything I had to ask for twice, and any job I did more than once.
+For each one, propose an exact change to a memory file or a skill.
+Put the proposals in brain/proposed/[date].md. Do not change the real files. I'll approve them in the morning.</div></div>
+<p>有人管这叫做梦。早上看提议只需几分钟，而你不必再自己记得去更新一切。</p>
+<figure>
+  <svg viewBox="0 0 720 300" role="img" aria-label="夜间学习环：工作、回顾、提议、早晨批准">
+    <text x="360" y="28" text-anchor="middle" class="s-ink" font-size="15" font-weight="700">每天晚上，搭法从白天的工作里学习</text>
+    <rect x="200" y="130" width="320" height="40" rx="8" class="f-acc"/>
+    <text x="360" y="156" text-anchor="middle" class="s-acc" font-size="13" font-weight="700">每天，记忆和技能都更好一点</text>
+    <rect x="60" y="60" width="220" height="60" rx="10" class="f-paper"/><rect x="60" y="60" width="220" height="60" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+    <text x="170" y="86" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">你与智能体一起工作</text>
+    <text x="170" y="106" text-anchor="middle" class="s-ink2" font-size="12">每次会话都保存</text>
+    <rect x="440" y="60" width="220" height="60" rx="10" class="f-paper"/><rect x="440" y="60" width="220" height="60" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+    <text x="550" y="86" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">夜间回顾运行</text>
+    <text x="550" y="106" text-anchor="middle" class="s-ink2" font-size="12">纠正与重复请求</text>
+    <rect x="440" y="200" width="220" height="60" rx="10" class="f-paper"/><rect x="440" y="200" width="220" height="60" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+    <text x="550" y="226" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">它提出改动</text>
+    <text x="550" y="246" text-anchor="middle" class="s-ink2" font-size="12">针对记忆与技能</text>
+    <rect x="60" y="200" width="220" height="60" rx="10" class="f-paper"/><rect x="60" y="200" width="220" height="60" rx="10" fill="none" class="l-line" stroke-width="1.5"/>
+    <text x="170" y="226" text-anchor="middle" class="s-ink" font-size="13" font-weight="700">你早晨批准</text>
+    <text x="170" y="246" text-anchor="middle" class="s-ink2" font-size="12">几分钟阅读</text>
+    <line x1="280" y1="90" x2="440" y2="90" class="l-ink3" stroke-width="1.5"/>
+    <line x1="550" y1="120" x2="550" y2="200" class="l-ink3" stroke-width="1.5"/>
+    <line x1="440" y1="230" x2="280" y2="230" class="l-ink3" stroke-width="1.5"/>
+    <line x1="170" y1="200" x2="170" y2="120" class="l-ink3" stroke-width="1.5"/>
+  </svg>
+  <figcaption>环一天转一圈；你的部分是几分钟批准或否决。原图标题：Each night the setup learns from the work of the day。</figcaption>
+</figure>
+
+<h3>8.3 自主行动时的两条规矩</h3>
+<div class="box warn">
+  <div class="lab">密码、卡片与不可撤销</div>
+  <p style="margin:0">密码和卡号放进工具的保险库或你的密码管理器，绝不进聊天。发送、付款、删除这类不可撤销的事，在智能体说明里写成「先问我」。</p>
+</div>
+<p>每条新例行，作者会先让它草稿运行一两周：智能体准备好，你按发送。连续十次同意它的草稿后，才放开那一条无人值守。</p>
+<p class="one">先接只读工具，再排「只起草」的例行；夜间回顾让搭法自己提出改动。</p>
+</section>
+
+<section id="c9">
+<h2><span class="no">第九章</span>捷径与临走前</h2>
+<p class="lead">你可以亲手搭完上面一切，那样理解会更深。但最快的起步，是让智能体一步步带你搭。把下面整段贴进你选中的工具。</p>
+
+<h3>9.1 一键搭起工作系统</h3>
+<div class="prompt pair"><span class="tag">提示词 · 从零搭系统</span><div class="seg"><button>复制</button><span class="lang">中文</span>我想为我的智能体搭一套能干活的系统。一步一步跟我一起做，等我答完再进入下一步。
+
+1. 创建文件夹 brain/，内含 AGENTS.md、me.md、voice.md、facts.md、decisions.md、taste.md 和 inbox.md，以及 people/、projects/、skills/、evals/ 和 briefs/ 这些子文件夹。
+2. 写 AGENTS.md，规则包括：任何任务前先读 me.md、voice.md 和 facts.md；永不删除任何东西；每条新事实加日期；做任何不可撤销的事前先问我。
+3. 采访我以填好 me.md、voice.md 和 facts.md。一次一问，最多 25 个。
+4. 问我最讨厌的周更任务是什么。跟我一起做一次，然后存成 skills/ 里的技能。
+5. 向我要十个该任务的过往例子。为它在 evals/ 建评测：每案一个文件夹，裁判由通过/失败问题组成。
+6. 跑一次评测，给我看通过率。
+7. 向我要五件我爱的和五件我受不了的事，据此写 taste.md。
+8. 若本工具能排程，设一个只起草的晨间简报，以及一个把提议写到 brain/proposed/ 的夜间回顾。
+
+每一步之后，告诉我你做了什么、放在哪里。若某步在本工具做不到，直说，并告诉我怎么手工做。</div><div class="seg en"><button>复制</button><span class="lang">原文</span>I want to set up a working system for my agents. Do it with me one step at a time, and wait for my answer before you move on.
+
+1. Create a folder called brain/ with AGENTS.md, me.md, voice.md, facts.md, decisions.md, taste.md and inbox.md, plus the folders people/, projects/, skills/, evals/ and briefs/.
+2. Write AGENTS.md with these rules: read me.md, voice.md and facts.md before any task. Never delete anything. Date every new fact. Ask me before doing anything that can't be undone.
+3. Interview me to fill in me.md, voice.md and facts.md. Ask one question at a time, 25 at most.
+4. Ask me which weekly task I like least. Do it with me once, then save it as a skill in skills/.
+5. Ask me for ten past examples of that task. Build an eval for it in evals/, with a folder per case and a grader made of pass or fail questions.
+6. Run the eval once and show me the pass rate.
+7. Ask me for five things I love and five I can't stand, and write taste.md from my answers.
+8. If this tool can schedule work, set up a morning briefing that only drafts, and a nightly review that writes its proposals to brain/proposed/.
+
+After each step, tell me what you made and where it is. If you can't do a step in this tool, say so and tell me how to do it by hand.</div></div>
+<p>贴这段之前，先把整篇指南贴进去也有帮助，这样智能体带着每一步背后的理由，你问「为什么」时它能讲清楚。</p>
+
+<h3>9.2 临走前</h3>
+<p>若你一口气读完，大概会觉得很多——作者说他理解。实践上，这只是一摞文本文件和几个习惯；不必按顺序，也不必一次全上。</p>
+<p>令他印象深的是：指南每一部分都是同一种动作——把从前只活在你脑子里的东西（你要什么、你知道什么、你怎么干一件活、什么叫好）写下来，放到智能体能读到的地方。</p>
+<p>而且会越来越轻松。第一个技能要一阵子，第十个就快了，因为那时记忆文件夹和品味文件已经替你解释了很多。</p>
+<p>文件也比工具活得久。几个月后会有更好的模型，大概还有更好的应用来跑它；你写下的一切，在那里同样管用。</p>
+<p>开篇说过：多数人每天用 AI，却只拿到它能做的一小部分。作者认为，这个差距多半是因为「从聊天窗走到一套能干活的搭法」一直被留给每个人自己摸索。有优势的人用的模型与大家一样——现在你知道他们在模型周围建了什么。</p>
+<div class="box do">
+  <div class="lab">若只做一件事</div>
+  <p style="margin:0">今天就建记忆文件夹。其他一切，有了它都会更容易。</p>
+</div>
+<p>作者写道：I'm rooting for you.——我站你这边。</p>
+<p class="small">文末署名：Greg Isenberg · Host @startupideaspod · Writer <a href="https://gregisenberg.com">gregisenberg.com</a> · Work：LateCheckout.Agency、Ideabrowser.com、BoringMarketing.com。</p>
+<p class="one">把脑子里的标准写成智能体能读的文件；工具会换，文件留下。</p>
+</section>
+
+</main>
+
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>
