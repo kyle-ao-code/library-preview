@@ -7,7 +7,7 @@
     {
       "type": "hero",
       "followLabel": "在 X 关注 @kylewmi ↗",
-      "updatedLabel": "X 精选推文更新于"
+      "updatedLabel": "X 精选更新于"
     },
     {
       "type": "duo",
@@ -43,8 +43,13 @@
     {
       "type": "grid",
       "id": "featured",
-      "nav": "X 精选推文",
-      "title": "X 精选推文",
+      "nav": "X 精选",
+      "title": "X 精选",
+      "reviewTitle": "X 复盘",
+      "reviewId": "review",
+      "reviewSlug": "gao-baoguang-bu-shi-zengzhang",
+      "tweetsTitle": "精选推文",
+      "tweetsId": "tweets",
       "pageSize": 12
     },
     {

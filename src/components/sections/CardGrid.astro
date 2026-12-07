@@ -1,9 +1,14 @@
 ---
-// 版块 3 · 卡片网格区：主题筛选（?topic=）+ 形式筛选（?format=）+ 排序（?sort=）+ 瀑布流卡片 + 「再看 N 条」
-// 没有 JS 时是普通两栏网格，按时间从新到旧；有 JS 时 .grid 加 .masonry，每张卡片放进当前最矮的一栏
+// 版块 3 · X 精选：上面「X 复盘」一张文章卡（链到知识库原文），下面「精选推文」是原来的网格。
+// 整块锚点仍是 #featured。复盘是 #review，推文区是 #tweets。主题筛选（?topic=）+ 形式筛选（?format=）+ 排序（?sort=）只作用于推文。
+// 没有 JS 时推文是普通两栏网格，按时间从新到旧；有 JS 时 .grid 加 .masonry，每张卡片放进当前最矮的一栏
 import TweetCard from '../TweetCard.astro';
+import digest from '../../data/digest.json';
 const { section, items, topics, slugOf } = Astro.props;
 const size = section.pageSize || 12;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const review = (digest.items as { slug: string; title: string; kicker: string; excerpt: string; dateLabel: string; coverAlt: string; tags?: string[] }[])
+  .find((item) => item.slug && item.slug === section.reviewSlug);
 const formats = [
   { slug: 'text', name: '纯文字' },
   { slug: 'image', name: '图片' },
@@ -20,8 +25,35 @@ const sorts = [
   <div class="wrap">
     <div class="sec-hd">
       <h2>{section.title}</h2>
-      <span class="sub">共 <span id="count">{items.length}</span> 条</span>
     </div>
+    {review && (
+      <div class="subsec" id={section.reviewId || 'review'}>
+        <div class="sec-hd subsec-hd">
+          <h3>{section.reviewTitle || 'X 复盘'}</h3>
+        </div>
+        <a class="review-card" href={`${base}digest/${review.slug}/`}>
+          <img class="cover" src={`${base}digest/${review.slug}/cover.png`} alt={review.coverAlt} width="3000" height="1200" loading="lazy" />
+          <div class="bd">
+            <div class="kick">{review.kicker}</div>
+            <p class="ttl">{review.title}</p>
+            <p class="ex">{review.excerpt}</p>
+            <div class="meta-row">
+              <div class="mt2">{review.dateLabel}</div>
+              {review.tags && review.tags.length > 0 && (
+                <div class="tags">
+                  {review.tags.map((t) => <span class="tag">{t}</span>)}
+                </div>
+              )}
+            </div>
+          </div>
+        </a>
+      </div>
+    )}
+    <div class="subsec" id={section.tweetsId || 'tweets'}>
+      <div class="sec-hd subsec-hd">
+        <h3>{section.tweetsTitle || '精选推文'}</h3>
+        <span class="sub">共 <span id="count">{items.length}</span> 条</span>
+      </div>
     {topics.length > 0 && (
       <div class="chips" data-filter="topic" aria-label="按主题筛选">
         <button class="chip on" type="button" data-topic="" aria-pressed="true">全部 <span class="n">{items.length}</span></button>
@@ -39,6 +71,7 @@ const sorts = [
     </div>
     <noscript><style>.grid > .card[data-hidden]{display:block}.loadmore{display:none}</style></noscript>
     {items.length > size && <div class="loadmore"><button class="btn ghost" id="more" type="button" data-size={size}>再看 {size} 条</button></div>}
+    </div>
   </div>
 </section>
 <script>
