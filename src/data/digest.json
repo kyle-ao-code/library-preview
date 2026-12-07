@@ -21,6 +21,21 @@
   ],
   "items": [
     {
+      "slug": "your-ambition-is-your-agents-bottleneck",
+      "file": "your-ambition-is-your-agents-bottleneck.html",
+      "title": "你的雄心，才是智能体的瓶颈 / Your Ambition is your Agent's Bottleneck.",
+      "kicker": "Addy Osmani · @addyosmani",
+      "excerpt": "今天的模型，也许已经能支撑比你以为合理得多的 10 倍、100 倍目标。",
+      "date": "2026-12-07",
+      "dateLabel": "12月7日 · 整理",
+      "coverAlt": "封面：你的雄心，才是智能体的瓶颈 / Your Ambition is your Agent's Bottleneck.",
+      "tags": [
+        "Addy Osmani",
+        "智能体",
+        "方法论"
+      ]
+    },
+    {
       "slug": "gao-baoguang-bu-shi-zengzhang",
       "file": "gao-baoguang-bu-shi-zengzhang.html",
       "title": "高曝光不是增长：72 条过 2 万根帖复盘",
