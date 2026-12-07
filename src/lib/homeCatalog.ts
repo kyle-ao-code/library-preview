@@ -1,17 +1,18 @@
 // 全站左边缘目录。只读现有数据，不新开页面。
-// 只留三组：知识库、X 精选推文、关于本馆。晨报和官方消息不进目录。
+// 只留三组：知识库、X 精选、关于本馆。晨报和官方消息不进目录。
 // 不看 PREVIEW：关于本馆在正式站首页也有，预览构建里只要数据在就放进目录。
 // 文摘按人名分组。标签 Naval Ravikant 和「纳瓦尔」合成一组，组名用「纳瓦尔」。
 // 人名按该名下最新一篇排；同一天则看 digest.json 里更靠前的那篇。组内新的在前，同一天保持文件顺序。
 // 中英对照标题写成「中文 / English」。目录里只显示中文；英文仍放进搜索串，打英文也能找到，但不会跟在中文后面显示。
-// X 精选推文只列到分类，顺序沿用 featured.json。点分类打开首页 #featured，并用现有 ?topic= 选中该分类。不列单条推文。
+// X 精选下先是「X 复盘」（一篇，链到知识库原文，知识库里仍保留），再是「精选推文」。
+// 精选推文只列到主题，顺序沿用 featured.json。点主题打开首页 #tweets，并用现有 ?topic= 选中该主题。不列单条推文。
 // 关于本馆链到首页 #about，这样从别的页面也能回去。没有 /about/。
 import digest from '../data/digest.json';
 import featured from '../data/featured.json';
 import home from '../data/home.json';
 
 export type CatalogLink = { title: string; href: string; find: string; external?: boolean };
-export type CatalogGroup = { label: string; links: CatalogLink[] };
+export type CatalogGroup = { label: string; links: CatalogLink[]; unit?: string };
 export type CatalogSection = { id: string; label: string; href?: string; groups: CatalogGroup[] };
 
 const PERSON_LABEL: Record<string, string> = {
@@ -91,12 +92,37 @@ export function homeCatalog(base: string): CatalogSection[] {
     });
   }
 
+  const featuredSec = (home.sections as {
+    type?: string;
+    id?: string;
+    nav?: string;
+    title?: string;
+    reviewTitle?: string;
+    reviewSlug?: string;
+    tweetsTitle?: string;
+    tweetsId?: string;
+  }[]).find((s) => s.type === 'grid' && s.id === 'featured');
   const topics = ((featured as { topics?: { name: string; slug: string }[] }).topics) || [];
   const usedTopics = new Set(((featured as { items?: { topic?: string }[] }).items || []).map((p) => p.topic));
+  const tweetsId = featuredSec?.tweetsId || 'tweets';
+  const featuredGroups: CatalogGroup[] = [];
+  const reviewItem = featuredSec?.reviewSlug
+    ? (digest.items as { slug: string; title: string }[]).find((item) => item.slug === featuredSec.reviewSlug)
+    : undefined;
+  if (reviewItem) {
+    const titled = catalogTitle(reviewItem.title || '');
+    if (titled.title) {
+      featuredGroups.push({
+        label: featuredSec?.reviewTitle || 'X 复盘',
+        links: [{ title: titled.title, find: titled.find, href: `${b}digest/${reviewItem.slug}/` }],
+      });
+    }
+  }
   const featuredLinks = topics
     .filter((t) => t.name && t.slug && usedTopics.has(t.name))
-    .map((t) => ({ title: t.name, find: t.name.toLowerCase(), href: `${b}?topic=${encodeURIComponent(t.slug)}#featured` }));
-  if (featuredLinks.length) sections.push({ id: 'featured', label: 'X 精选推文', groups: [{ label: '', links: featuredLinks }] });
+    .map((t) => ({ title: t.name, find: t.name.toLowerCase(), href: `${b}?topic=${encodeURIComponent(t.slug)}#${tweetsId}` }));
+  if (featuredLinks.length) featuredGroups.push({ label: featuredSec?.tweetsTitle || '精选推文', unit: '个主题', links: featuredLinks });
+  if (featuredGroups.length) sections.push({ id: 'featured', label: featuredSec?.nav || featuredSec?.title || 'X 精选', groups: featuredGroups });
 
   // 关于本馆在首页 #about。组名本身就是链接，不再套一行重复的字。
   const about = (home.sections as { type?: string; id?: string; enabled?: boolean; nav?: string; title?: string }[])

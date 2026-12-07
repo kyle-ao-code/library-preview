@@ -36,7 +36,7 @@ const isCurrent = (href: string) => !/[?#]/.test(href) && normPath(href) === her
               {g.label && (
                 <h4>
                   <span class="who">{g.label}</span>
-                  <span class="n">{g.links.length}<span class="sr"> 篇</span></span>
+                  <span class="n">{g.links.length}<span class="sr"> {g.unit || '篇'}</span></span>
                 </h4>
               )}
               {g.links.map((l) => (
@@ -220,7 +220,7 @@ const isCurrent = (href: string) => !/[?#]/.test(href) && normPath(href) === her
     border: 2px solid transparent;
     background-clip: padding-box;
   }
-  /* 层级：分组名是眉标；人名是章；文章标题是条目，缩进在人名下面。分类和关于本馆是板块入口，比篇名稍强、缩进更少。 */
+  /* 层级：分组名是眉标；人名、X 复盘、精选推文是章；文章标题和主题缩进在章下面。关于本馆是板块入口。 */
   .home-catalog-sec > h3 {
     position: sticky;
     top: 0;
@@ -294,13 +294,6 @@ const isCurrent = (href: string) => !/[?#]/.test(href) && normPath(href) === her
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  .home-catalog-sec[data-sec="featured"] a {
-    padding: 8px 20px 8px 28px;
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.45;
-    color: var(--c-text);
   }
   .home-catalog-scroll a:hover { background: rgba(10, 10, 10, .04); }
   .home-catalog-scroll a.is-current {
