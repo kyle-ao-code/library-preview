@@ -10,6 +10,7 @@
     "财富",
     "Dan Koe",
     "Addy Osmani",
+    "Greg Isenberg",
     "凯尔",
     "写作",
     "专注",
@@ -20,6 +21,21 @@
     "学习"
   ],
   "items": [
+    {
+      "slug": "how-to-get-dangerously-good-with-ai-agents",
+      "file": "how-to-get-dangerously-good-with-ai-agents.html",
+      "title": "把 AI 智能体用到危险地好 / How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)",
+      "kicker": "Greg Isenberg · @gregisenberg",
+      "excerpt": "一份从零搭起「模型周围系统」的实操指南：简报、记忆、技能、评测、品味，再接到多智能体与日程。",
+      "date": "2026-12-07",
+      "dateLabel": "12月7日 · 整理",
+      "coverAlt": "封面：把 AI 智能体用到危险地好 / How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)",
+      "tags": [
+        "Greg Isenberg",
+        "智能体",
+        "方法论"
+      ]
+    },
     {
       "slug": "your-ambition-is-your-agents-bottleneck",
       "file": "your-ambition-is-your-agents-bottleneck.html",

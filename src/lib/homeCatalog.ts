@@ -17,6 +17,7 @@ export type CatalogSection = { id: string; label: string; href?: string; groups:
 const PERSON_LABEL: Record<string, string> = {
   'Dan Koe': 'Dan Koe',
   'Addy Osmani': 'Addy Osmani',
+  'Greg Isenberg': 'Greg Isenberg',
   'Naval Ravikant': '纳瓦尔',
   '纳瓦尔': '纳瓦尔',
   '土豆姐 (poteto)': '土豆姐 (poteto)',
