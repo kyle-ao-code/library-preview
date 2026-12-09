@@ -1,5 +1,5 @@
 {
-  "_note": "文摘：Kyle 想留下的文章，和首页馆藏、晨报、官方消息无关。新增一篇：1) 把文章 html 放到 src/data/digest/（整页文件，正文不要改）；封面放到 public/digest/<slug>/cover.png，文章里用 <img class=\"hero-cover\" src=\"cover.png\">，相对这篇文章的地址。2) 在 items 末尾加一条，slug 用小写连字符，tags 用下面 tags 里已有的名字。顺序就是列表顺序。dateLabel 是卡片上的日期行，照卡片文案写。源 html 若漏了包住目录和正文的 <div class=\"wrap\">，嵌进页面时会自动补上这层，不用改正文。",
+  "_note": "文摘：Kyle 想留下的文章，和首页馆藏、晨报、官方消息无关。新增一篇：1) 把文章 html 放到 src/data/digest/（整页文件，正文不要改）；封面放到 public/digest/<slug>/cover.png，文章里用 <img class=\"hero-cover\" src=\"cover.png\">，相对这篇文章的地址。2) 在 items 末尾加一条，slug 用小写连字符，tags 用下面 tags 里已有的名字。顺序就是列表顺序。dateLabel 是卡片上的日期行，照卡片文案写。源 html 若漏了包住目录和正文的 <div class=\"wrap\">，嵌进页面时会自动补上这层，不用改正文。某条若只挂在首页和目录的「X 复盘」、不进知识库，给该条加 \"listed\": false。知识库列表、条数、标签筛选和目录「知识库」分组会跳过它；文章页、封面和正文不动，reviewSlug 仍能从全部 items 里找到它。",
   "tags": [
     "Grok Bot",
     "方法论",
@@ -75,6 +75,7 @@
       "date": "2026-12-04",
       "dateLabel": "12月4日 · 整理",
       "coverAlt": "封面：高曝光不是增长：72 条过 2 万根帖复盘",
+      "listed": false,
       "tags": [
         "凯尔",
         "方法论"
