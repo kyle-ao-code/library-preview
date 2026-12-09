@@ -1,14 +1,16 @@
 ---
 // 文摘列表：/digest/。标签筛选，点进单篇。不是首页上的一块。
+// listed: false 的条目不进这页（条数和标签胶囊一起跳过）。文章页仍由 [slug].astro 按全部 items 生成。
 import Base from '../../layouts/Base.astro';
 import SiteNav from '../../components/sections/SiteNav.astro';
 import SiteFooter from '../../components/sections/SiteFooter.astro';
 import digest from '../../data/digest.json';
 import { navLinks } from '../../data';
+import { listedDigest } from '../../lib/digest';
 import site from '../../site.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const items = digest.items as { slug: string; title: string; kicker: string; excerpt: string; dateLabel: string; coverAlt: string; tags: string[] }[];
+const items = (digest.items as { slug: string; title: string; kicker: string; excerpt: string; dateLabel: string; coverAlt: string; tags: string[]; listed?: boolean }[]).filter(listedDigest);
 const tags = (digest.tags as string[]).filter((t) => items.some((item) => item.tags.includes(t)));
 ---
 <Base title={`知识库 · ${site.name}`}>

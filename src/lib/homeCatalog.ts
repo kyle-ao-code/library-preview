@@ -4,12 +4,14 @@
 // 文摘按人名分组。标签 Naval Ravikant 和「纳瓦尔」合成一组，组名用「纳瓦尔」。
 // 人名按该名下最新一篇排；同一天则看 digest.json 里更靠前的那篇。组内新的在前，同一天保持文件顺序。
 // 中英对照标题写成「中文 / English」。目录里只显示中文；英文仍放进搜索串，打英文也能找到，但不会跟在中文后面显示。
-// X 精选下先是「X 复盘」（一篇，链到知识库原文，知识库里仍保留），再是「精选推文」。
+// X 精选下先是「X 复盘」（一篇，用 home.json 的 reviewSlug 去全部 digest.items 里找，listed: false 也算），再是「精选推文」。
+// 知识库分组跳过 listed: false。复盘文可以只留在「X 复盘」，不进知识库。
 // 精选推文只列到主题，顺序沿用 featured.json。点主题打开首页 #tweets，并用现有 ?topic= 选中该主题。不列单条推文。
 // 关于本馆链到首页 #about，这样从别的页面也能回去。没有 /about/。
 import digest from '../data/digest.json';
 import featured from '../data/featured.json';
 import home from '../data/home.json';
+import { listedDigest } from './digest';
 
 export type CatalogLink = { title: string; href: string; find: string; external?: boolean };
 export type CatalogGroup = { label: string; links: CatalogLink[]; unit?: string };
@@ -69,7 +71,8 @@ export function homeCatalog(base: string): CatalogSection[] {
   const sections: CatalogSection[] = [];
 
   const essays: Essay[] = [];
-  (digest.items as { slug: string; title: string; date: string; tags?: string[] }[]).forEach((item, index) => {
+  (digest.items as { slug: string; title: string; date: string; tags?: string[]; listed?: boolean }[]).forEach((item, index) => {
+    if (!listedDigest(item)) return;
     const person = personOf(item.tags || []);
     const titled = catalogTitle(item.title || '');
     if (person && titled.title) essays.push({ index, date: item.date, title: titled.title, find: titled.find, slug: item.slug, person });

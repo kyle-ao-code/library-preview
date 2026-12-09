@@ -279,3 +279,9 @@ export function embedDigestArticle(html: string): { css: string; body: string; s
 export function visibleDigest(tags: string[], tag: string): boolean {
   return !tag || tags.includes(tag);
 }
+
+// 知识库列表、条数、标签筛选，以及目录里的「知识库」分组，只收 listed 不为 false 的条目。
+// listed: false 的文章页还在；首页和目录的「X 复盘」仍按 reviewSlug 从全部 items 里找，不受这一条影响。
+export function listedDigest(item: { listed?: boolean }): boolean {
+  return item.listed !== false;
+}
