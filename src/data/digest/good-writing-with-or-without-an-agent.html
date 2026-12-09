@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好写作，用不用智能体都一样 / Good writing, with or without an agent · 凯尔的图书馆</title>
+<style>
+:root {
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#24211C;
+  --ink2:#5C564C;
+  --ink3:#8F877A;
+  --line:#E7E0D4;
+  --accent:#C2702E;
+  --accent-soft:#F6E7D8;
+  --green:#3F7A5A;
+  --green-soft:#E3F0E8;
+  --blue:#3B6E8F;
+  --blue-soft:#E2EDF4;
+  --red:#B5473A;
+  --red-soft:#F6E2DE;
+  --code:#F3EEE6;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 6px 24px rgba(60,40,10,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#17150F;
+    --paper:#201D17;
+    --ink:#ECE6DA;
+    --ink2:#B8AFA0;
+    --ink3:#857C6E;
+    --line:#3A352C;
+    --accent:#E3A35E;
+    --accent-soft:#3A2B1C;
+    --green:#86C19F;
+    --green-soft:#1F3127;
+    --blue:#8DB9D6;
+    --blue-soft:#1C2A34;
+    --red:#E58A7C;
+    --red-soft:#3A221E;
+    --code:#2A261F;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#17150F;
+  --paper:#201D17;
+  --ink:#ECE6DA;
+  --ink2:#B8AFA0;
+  --ink3:#857C6E;
+  --line:#3A352C;
+  --accent:#E3A35E;
+  --accent-soft:#3A2B1C;
+  --green:#86C19F;
+  --green-soft:#1F3127;
+  --blue:#8DB9D6;
+  --blue-soft:#1C2A34;
+  --red:#E58A7C;
+  --red-soft:#3A221E;
+  --code:#2A261F;
+  --shadow:none;
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.85 "PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent
+}
+a:hover {
+  border-bottom-color:var(--accent)
+}
+.wrap {
+  display:grid;
+  grid-template-columns:260px minmax(0,780px);
+  gap:56px;
+  justify-content:center;
+  padding:0 24px
+}
+nav.toc {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100vh;
+  overflow:auto;
+  padding:40px 0 40px;
+  font-size:14px;
+  line-height:1.6
+}
+nav.toc .t {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  font-size:15px
+}
+nav.toc ol {
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:c
+}
+nav.toc li {
+  margin:2px 0
+}
+nav.toc a {
+  display:block;
+  padding:5px 10px;
+  border-radius:8px;
+  color:var(--ink2);
+  border:0
+}
+nav.toc a:hover {
+  background:var(--accent-soft);
+  color:var(--ink)
+}
+nav.toc a.on {
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600
+}
+main {
+  padding:56px 0 120px;
+  min-width:0
+}
+header.hero {
+  padding:24px 0 36px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px
+}
+.kicker {
+  font-size:14px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  font-weight:600
+}
+h1 {
+  font-size:44px;
+  line-height:1.25;
+  margin:12px 0 16px;
+  font-weight:700;
+  letter-spacing:.01em
+}
+.sub {
+  font-size:18px;
+  color:var(--ink2);
+  margin:0
+}
+.meta {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:16px
+}
+h2 {
+  font-size:30px;
+  line-height:1.35;
+  margin:72px 0 8px;
+  scroll-margin-top:24px
+}
+h2 .no {
+  display:block;
+  font-size:14px;
+  color:var(--accent);
+  letter-spacing:.14em;
+  font-weight:600;
+  margin-bottom:6px
+}
+h3 {
+  font-size:21px;
+  margin:40px 0 8px;
+  scroll-margin-top:24px
+}
+p {
+  margin:14px 0
+}
+.lead {
+  font-size:18.5px;
+  color:var(--ink2)
+}
+strong {
+  font-weight:650
+}
+ul,ol {
+  padding-left:1.4em
+}
+li {
+  margin:6px 0
+}
+.box {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px 22px;
+  margin:22px 0;
+  box-shadow:var(--shadow)
+}
+.box > .lab {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:6px
+}
+.quote {
+  border-left:4px solid var(--accent);
+  background:var(--paper)
+}
+.quote .lab {
+  color:var(--accent)
+}
+.quote .en {
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+  color:var(--ink2);
+  font-size:16px;
+  line-height:1.7
+}
+.quote .zh {
+  margin-top:6px
+}
+.quote .src {
+  font-size:13px;
+  color:var(--ink3);
+  margin-top:8px
+}
+.do {
+  border-left:4px solid var(--green);
+  background:var(--green-soft)
+}
+.do .lab {
+  color:var(--green)
+}
+.warn {
+  border-left:4px solid var(--red);
+  background:var(--red-soft)
+}
+.warn .lab {
+  color:var(--red)
+}
+.idea {
+  border-left:4px solid var(--blue);
+  background:var(--blue-soft)
+}
+.idea .lab {
+  color:var(--blue)
+}
+.one {
+  margin:36px 0 0;
+  padding:14px 18px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  font-weight:600
+}
+.one::before {
+  content:"本章一句话  ";
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.08em
+}
+.prompt {
+  position:relative;
+  background:var(--code);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px 14px 16px;
+  margin:14px 0;
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:pre-wrap
+}
+.prompt .tag {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  margin-bottom:4px;
+  letter-spacing:.06em
+}
+.prompt button {
+  position:absolute;
+  top:10px;
+  right:10px;
+  font:12px/1 inherit;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer
+}
+.prompt button:hover {
+  color:var(--accent);
+  border-color:var(--accent)
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:18px 0;
+  font-size:15.5px;
+  background:var(--paper);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow)
+}
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:10px 12px;
+  text-align:left;
+  vertical-align:top
+}
+th {
+  background:var(--accent-soft);
+  font-weight:650;
+  font-size:14.5px
+}
+tr:last-child td {
+  border-bottom:0
+}
+.tw {
+  overflow-x:auto
+}
+figure {
+  margin:28px 0;
+  padding:20px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+figure svg {
+  width:100%;
+  height:auto;
+  display:block
+}
+figcaption {
+  font-size:14px;
+  color:var(--ink3);
+  margin-top:10px;
+  text-align:center
+}
+svg text {
+  font-family:"PingFang SC","Noto Sans SC",sans-serif
+}
+.s-ink {
+  fill:var(--ink)
+}
+.s-ink2 {
+  fill:var(--ink2)
+}
+.s-ink3 {
+  fill:var(--ink3)
+}
+.s-acc {
+  fill:var(--accent)
+}
+.s-green {
+  fill:var(--green)
+}
+.s-blue {
+  fill:var(--blue)
+}
+.s-red {
+  fill:var(--red)
+}
+.f-paper {
+  fill:var(--paper)
+}
+.f-acc {
+  fill:var(--accent-soft)
+}
+.f-green {
+  fill:var(--green-soft)
+}
+.f-blue {
+  fill:var(--blue-soft)
+}
+.f-red {
+  fill:var(--red-soft)
+}
+.f-bg {
+  fill:var(--bg)
+}
+.l-line {
+  stroke:var(--line)
+}
+.l-acc {
+  stroke:var(--accent)
+}
+.l-ink3 {
+  stroke:var(--ink3)
+}
+.l-green {
+  stroke:var(--green)
+}
+.l-blue {
+  stroke:var(--blue)
+}
+.l-red {
+  stroke:var(--red)
+}
+.steps {
+  counter-reset:s;
+  list-style:none;
+  padding:0
+}
+.steps > li {
+  counter-increment:s;
+  position:relative;
+  padding-left:44px;
+  margin:16px 0
+}
+.steps > li::before {
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:2px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--paper);
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.prompt.pair {
+  padding:14px 16px
+}
+.prompt.pair .seg {
+  position:relative;
+  padding-right:70px
+}
+.prompt.pair .seg.en {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink2)
+}
+.prompt.pair .seg button {
+  top:0
+}
+.prompt.pair .seg.en button {
+  top:12px
+}
+.prompt .lang {
+  display:block;
+  font-size:12px;
+  color:var(--ink3);
+  font-family:"PingFang SC",sans-serif;
+  margin-bottom:2px
+}
+.pill {
+  display:inline-block;
+  font-size:13px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-weight:600;
+  margin-right:4px
+}
+.src-list {
+  font-size:14.5px;
+  color:var(--ink2)
+}
+.small {
+  font-size:14px;
+  color:var(--ink3)
+}
+code {
+  background:var(--code);
+  padding:1px 6px;
+  border-radius:6px;
+  font-size:.92em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace
+}
+.theme {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink2);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow)
+}
+@media (max-width: 1100px) {
+  .wrap {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 16px
+  }
+  nav.toc {
+    display:none
+  }
+  h1 {
+    font-size:34px
+  }
+  h2 {
+    font-size:26px
+  }
+}
+@media print {
+  nav.toc,.theme,.prompt button {
+    display:none
+  }
+  .wrap {
+    display:block
+  }
+}
+.hero-cover {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:16px;
+  margin:0 0 24px
+}
+header.hero.has-cover {
+  padding-top:0
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc" id="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#intro">导读</a></li>
+    <li><a href="#c1">一 · 有用</a></li>
+    <li><a href="#c2">二 · 清晰</a></li>
+    <li><a href="#c3">三 · 属于你</a></li>
+    <li><a href="#c4">四 · 把它写出来</a></li>
+    <li><a href="#c5">五 · 落到纸上</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero has-cover">
+  <img class="hero-cover" src="cover.png" alt="封面：好写作，用不用智能体都一样" width="3000" height="1200">
+  <div class="kicker">Addy Osmani · @addyosmani</div>
+  <h1>好写作，用不用智能体都一样 / Good writing, with or without an agent</h1>
+  <p class="sub">智能体能帮你构思、列提纲、挑毛病、审技术，也能把句子打磨得很顺。可一篇有说服力的文章，靠的是只有你拿得出的东西：你的视角、你的经历、你愿意公开辩护的看法。</p>
+  <div class="meta">整理：2026-12-09 · 原文：Addy Osmani，X Article《Good writing, with or without an agent》，<a href="https://x.com/addyosmani/status/2130198795678015606">2026-12-08 15:12（Asia/Shanghai）</a></div>
+</header>
+
+<section id="intro">
+<p class="lead"><strong>好的写作，只有你写得出来：你的视角、你的经历、你对某件事的热情。没有这些，智能体（agent）打磨得再多也救不了。</strong></p>
+<p>写作说到底是人的事。</p>
+<p>工具和 AI 智能体可以帮忙，要紧的部分却始终是你的。我刚开始用智能体写自己的东西时，主要靠它们构思、列提纲。后来我让它们当挑刺的编辑（adversarial editor），指出草稿哪里可以改，也让它们当技术审稿人。再后来模型变强了，我试过让它们整篇生成。还行。可除非你真有独特的东西要说，否则智能体帮不上忙：</p>
+<p>有个空闲的下午，你可以让 Claude 写一篇「什么才算好写作」。你会得到一篇干净、语法正确的回答。换个人问同样的问题，得到的也差不多。<strong>如果你贡献的只有一个提示词，你的内容就和别人的没什么两样。一篇有说服力的文章，只有你写得出来。</strong></p>
+<p>我觉得，整篇生成又能真正像人写的，还早。模型在进步，文笔也在进步（Opus 5.5 这一类你已经见过），可今天仍能看出 AI 的痕迹。这不是说它没有明显变好。它确实变好了。但人读的时候，仍能挑出某些词或句式，读着就是不太对。</p>
+<p>今年我也花了很多时间，想让智能体写得更好，模型、技能、上下文、提示词都试过。让我意外的是，写作里机械的那一部分其实最容易。</p>
+<p>我可以让模型「把草稿写得不那么正式」「改写成给更深的专家看」，或者「用 ASD-STE100（简化技术英语，Simplified Technical English）来写」，一分钟就能拿到一个像样的版本。难的是模型做不到的事：写出你亲身经历过什么、你测到的数字、你搞砸过的事、你愿意公开辩护的看法。没有这些，句子写得再好也没有意义。</p>
+<p>我仍然经常把 AI 当协作者。它帮我弄清自己的视角，收集并综合资料，把宽泛的题目收成一个我能论证的论点，也帮我开个头，免得对着空白页发呆。但到最后，<strong>这团泥还得由人来塑。</strong></p>
+<p>AI 没法告诉你，你在为谁写、你怎么想、别人为什么该读你的文章。归根结底，我觉得好的写作是有用的、清晰的、属于你的。这三项里，只有最后一项是模型够不着的。</p>
+
+<figure>
+  <svg viewBox="0 0 720 250" role="img" aria-label="好写作的三项：有用、清晰、属于你；只有「属于你」是模型够不着的">
+    <rect x="24" y="30" width="210" height="150" rx="12" class="f-paper l-line" stroke-width="1.5"/>
+    <text x="129" y="92" text-anchor="middle" class="s-ink" font-size="26" font-weight="700">有用</text>
+    <text x="129" y="124" text-anchor="middle" class="s-ink2" font-size="15">写给一个具体的读者</text>
+    <text x="129" y="148" text-anchor="middle" class="s-ink2" font-size="15">围绕一个能被反驳的主张</text>
+    <rect x="255" y="30" width="210" height="150" rx="12" class="f-paper l-line" stroke-width="1.5"/>
+    <text x="360" y="92" text-anchor="middle" class="s-ink" font-size="26" font-weight="700">清晰</text>
+    <text x="360" y="124" text-anchor="middle" class="s-ink2" font-size="15">具体，用平常的词</text>
+    <text x="360" y="148" text-anchor="middle" class="s-ink2" font-size="15">删掉多余，接上逻辑</text>
+    <rect x="486" y="30" width="210" height="150" rx="12" class="f-acc l-acc" stroke-width="2"/>
+    <text x="591" y="92" text-anchor="middle" class="s-acc" font-size="26" font-weight="700">属于你</text>
+    <text x="591" y="124" text-anchor="middle" class="s-ink2" font-size="15">亮出你的立场</text>
+    <text x="591" y="148" text-anchor="middle" class="s-ink2" font-size="15">像说话一样写</text>
+    <text x="360" y="222" text-anchor="middle" class="s-ink3" font-size="15">三项里，只有「属于你」是模型够不着的。</text>
+  </svg>
+  <figcaption>原文的判断：好的写作是有用的、清晰的、属于你的。（示意图按原文这句话整理）</figcaption>
+</figure>
+
+<div class="box idea">
+  <div class="lab">这篇长文怎么读</div>
+  <ul>
+    <li>开头讲他怎样一步步把智能体用进写作，以及为什么「只有你写得出来」的部分才是关键。</li>
+    <li>中间三章对应那三项：<strong>有用</strong>（写给谁、主张是什么）、<strong>清晰</strong>（具体、平实、接上逻辑）、<strong>属于你</strong>（亮出立场、像说话一样写）。</li>
+    <li>后面两章讲成文的过程：开头、推进、结尾、重写，以及他自己落到纸上的办法，包括语音口述和 Pangram。</li>
+  </ul>
+  <p class="small" style="margin-bottom:0">原文里的加粗句，这里同样加粗。几处引用津瑟、斯特伦克与怀特、奥威尔的话，译成中文写进正文，出处跟在句后。文末的 Pangram 检测图按原样重绘。</p>
+</div>
+</section>
+
+<section id="c1">
+<h2><span class="no">第一章</span>有用</h2>
+<p class="lead"><strong>为一个你能在脑子里看见的人写。</strong>一篇由你写、写给特定读者的文章：一群具体的人，处在人生某个具体阶段，担任某些具体角色。</p>
+<p>这个人可能是写了三年软件、现在怀疑自己有没有跟上 AI 的工程师。也可能是从前的你。那时你觉得，自己永远写不到能让别人认真对待的程度。</p>
+<p>这不是假设。你此刻就在写，所以你在做决定。怎样讲最清楚？用哪些词？从哪里起？这个玩笑站得住吗？写给所有人时，这些决定都会变得含糊。结果是，钟形曲线一端需要讲清楚的人得到了帮助，另一端早就知道这些、缺的是更细微之处的人，却被惹烦了。</p>
+<p>带着明确方向去写，能帮你、也帮读者，看清你真正要落在哪一块。</p>
+<p><strong>知道读者是谁之后，再弄清他们带着什么来读。</strong>读者坐下来时，脑子里已经有一些东西。有的对，有的过时了、该换掉，有的是误解，而你写，正是为了纠正它。</p>
+<p><strong>你始终在回答两个问题：读者已经有什么背景；更要紧的是，他们需要什么背景？</strong></p>
+<p>文章就活在这两者之间的空隙里。写技术材料的人，初稿最常栽在这里。他们从自己想回答的问题，直接跳到自己想给的答案，完全跳过读者其实已经知道的东西。</p>
+<p><strong>你的文章应当围绕一件事，用一句话讲出来，最好靠近开头。</strong></p>
+<p>（就算此刻你心里冒出一句「我该先讲大局，再落到具体」，也还是照做。）而且要用别人可以合理反驳的方式讲出来。这就是主题和主张的区别。主题允许你把知道的一切都讲一遍，然后慢慢跑偏。主张逼你去说服人。</p>
+<p>每一篇成功的非虚构作品，都该给读者留下一个他此前没有的、能引发思考的想法。不是两个，也不是五个，就一个。——威廉·津瑟（William Zinsser），《写作法宝》（On Writing Well）</p>
+<p>这个主张，应当只有你提得出来。我检查自己的段落，有一套标准。问自己：「这段能不能复制粘贴，放进别人写同一主题的文章？」如果能，无论写得多好，都是废话（fluff）。把它削到独特、原创、值得一读的部分：你的测量、你的轶事、你的反驳、你改变过的想法。</p>
+<p><strong>如果整篇草稿都是废话，那是内容出了问题，不是文笔出了问题。每一句都得挣到自己的位置。</strong></p>
+<p>多数时候，废话不是因为内容太少，而是作者认定文章必须比核心洞见更长，或者在模仿见过的某种套路：那些不像开头的开头段，那些不像结尾的结尾段。删掉废话。写一篇短而好的，远好过写一篇长而闷的。</p>
+<p class="one">写给一个具体的读者，围绕一个只有你提得出、别人也能反驳的主张；能复制进别人文章的段落，就是废话。</p>
+</section>
+
+<section id="c2">
+<h2><span class="no">第二章</span>清晰</h2>
+<p class="lead">要具体。<strong>你可以错，但不能让人无从核实。</strong></p>
+<p>宁要具体，不要笼统；宁要确定，不要含糊；宁要形象，不要抽象。——斯特伦克与怀特（Strunk &amp; White），《风格的要素》（The Elements of Style）</p>
+<p>也别动不动就说「研究表明」或「专家一致认为」。这样做，是让读者去信一个他们看不见的来源。要么写具体并给出出处，要么告诉读者，这是你个人的看法。提到情境里的人，也要具体。比如，「发布延期了」只交代发生了什么。「我把发布推迟了，因为我低估了迁移要花的时间」，才是一个有理由、也担得起责任的人。</p>
+<p>如果找不到能点名的人，就用「你」。这样能直接和读者对话。</p>
+<p><strong>用平常的词，把长句拆开。</strong></p>
+<p>短词，加上只装一个意思的句子，比长词和塞了好几个意思的句子好读。文风简洁，是想透了的结果。辞藻华丽，往往说明作者自己还没看清要说什么。</p>
+<p>能用短词的地方，绝不用长词。——乔治·奥威尔（George Orwell），《政治与英语》（Politics and the English Language）</p>
+<p>也别用花哨的比喻。「系统的结缔组织」「承重假设」，都是把本可以简单说清的事绕着说。「关键」「核心」「颠覆性」这类词几乎没用。它们只说「这东西重要」，却不说会发生什么。重不重要，让读者自己判断。</p>
+<p><strong>编辑时，把每一处你怀疑多余的文字标出来，再想想：删掉之后，文章还成不成立。</strong></p>
+<p>成立，就删。模糊限定可以用，但要少用。把每个「大概」「我觉得」都删光，文章读起来就像没有人写过。有的限定，说明作者对某个说法心里没底，那就删。如果作者是真的不确定，就留着。</p>
+<p>当心两句挨着放、中间却没接上逻辑。比如：「基准测试已经饱和。模型在生产环境里仍然失败。」</p>
+<p>快速扫一眼，它像在论证。可它在论证什么？什么导致什么？看不出来。试着在两句之间塞一个词：「因为」「尽管」「所以」。如果非得你自己编出这层关系才说得通，那本来就没有关系。这里用「尽管」就通。放进去，你就得到一个别人可以去检验的说法：基准测试已经跟不上实际交付的东西了。</p>
+<p>别的 AI 文字里也有同样的假推理。你大概已经习惯了「不是 X，而是 Y」、三连排比，以及过于空泛的论断。它们看起来像论证，其实并没有真的在论证。读一篇智能体写的、人连改都没改过的稿子，这往往是最先扎眼的地方之一。</p>
+<p class="one">具体、平实，删掉多余的；两句话之间的关系，要让读者看得出来。</p>
+</section>
+
+<section id="c3">
+<h2><span class="no">第三章</span>属于你</h2>
+<p class="lead"><strong>人们<em>想</em>读观点，尤其是有见识的观点。亮出你的立场。</strong></p>
+<p>你对这些话题到底怎么看？两边都讨好，读者会看穿，然后走开。所以告诉他们你站在哪边。你也可以说出自己的偏见，以及疑虑和没想清楚的问题。然后再去找最有力的反驳，或者承认对方有理。</p>
+<p><strong>像说话一样写。把写好的念出声。午饭时你不会对同事这么说的话，就别写。</strong></p>
+<p>所以，用缩写、句首用 but、用第一人称，都可以。写作是两个人之间的交流。把其中一个人藏起来，就丢掉了一半的可能。</p>
+<p>写作时，绝不要写下你在日常对话里说不出口的话。——威廉·津瑟，《写作法宝》</p>
+<p>也别表演。不要装博学、装谦虚、装粗犷，或者刻意雕琢。</p>
+<p class="one">读者想读的是有见识的观点；亮出立场，像说话一样写。</p>
+</section>
+
+<section id="c4">
+<h2><span class="no">第四章</span>把它写出来</h2>
+<p class="lead"><strong>用第一句引出第二句。</strong>有效的开头，常常是一个惊人的事实、一段交代场景的描写、一个数字、一个挑衅的主张，或一个引导性的问题。给主题下定义、解释你的意图，都不管用。</p>
+<p><strong>从这里往后，每一段都必须为下一段做铺垫。</strong>它应当回答上一个问题，或者为下一个问题做准备。检查办法：遮住已经写下的文字，看你能不能预测下一步。如果整篇结构都靠小标题撑着，你写的是清单，不是文章。</p>
+<p><strong>意思讲完就收。</strong>糟糕的结尾，常常是因为作者回头去总结一长串要避免、要提防、要注意的事。另一些时候，是因为作者想找一句巧妙、适合引用的收尾。好的结尾，常常是作者回到文中一个具体的点，指出它为什么仍然要紧，然后停笔。读起来可能显得突然、不完整，但总好过含糊又肉麻的乐观。</p>
+<p><strong>重写是重新组织，不是磨光。</strong>重写，是把第三段挪到第一段，删掉初稿里最让你得意的部分，找出藏在已写句子背后的那句真正的话。磨光，是把一个粗糙但真实的句子改成无聊的句子，把初稿里有趣的部分磨掉。那不是重写。不过也别只削。只削过的文字，虽然正确，却是冷的。削完之后，把可能被剪掉的生气、俏皮话或画面放回去。</p>
+<p>重写是写好文章的精髓，成败就在这里。——威廉·津瑟，《写作法宝》</p>
+<p>发布前，把文章大声读一遍。耳朵能抓住眼睛漏掉的东西：一段拖沓的文字、一个喘不过气的从句、连续三句同样的句式。<strong>读的时候如果磕绊，那句就有问题。</strong></p>
+<p class="one">开头引出下一段，每段为下一段铺垫，意思讲完就收；重写是重新组织，最后大声读一遍。</p>
+</section>
+
+<section id="c5">
+<h2><span class="no">第五章</span>落到纸上</h2>
+<p class="lead">从你心里的想法，到一份成稿，路不止一条。让智能体来写，只是其中一条。<strong>一旦你知道自己想说什么，往往最好自己动手写。</strong>比起先让模型出草稿、再把 AI 的痕迹一点点抠掉，这样更省时间。</p>
+<p>我也非常喜欢语音口述。把一篇文章大声讲出来，是保住自己声音和风格的好办法。我用这个办法写过不少文章。之后再清理一遍，有时会让智能体帮忙做这一步。</p>
+<p>如果你确实让智能体写完整草稿，或者从头到尾全包，我想你大概值得花点时间用一下 Pangram。</p>
+<p>我对 Pangram 有点又爱又恨。比起一开始就自己写，要拿到高分、甚至只是说得过去的分数，往往要花不少时间。跟踪它历次发布时，我已经领教过好几次。它并不完美。但它确实挺擅长判断，一篇文字整体读起来更像人写的，还是更像 AI 写的。</p>
+<p>我看到的是，它挺会奖励独特的视角和个人故事。所以它对我是个很好的检查，确保这些东西在我的写作里，尽管并不是所有内容都会因此受益。</p>
+<p><strong>把 Pangram 当指南，不要当终点。</strong>终点是写出真正有人味的东西：你的价值观、你的故事、你的经历。Pangram 在这点上帮到了我。一旦我忘了这些，或者做得不够，分数就会指出来。是的，偶尔也会误判。时间久了我遇到过一些，一般会写信告诉 Pangram 的团队。但总的来说，我觉得它挺能指出你可以做得更好的地方。我鼓励你也试试。</p>
+<p>我用 Pangram 检查过各种东西：我在 X 上的文章（所以你会在我很多文章末尾看到 Pangram 分数），还有我正在幕后写的至少一本书。那本书挺有意思。我有一个没用 Pangram 的版本，也有一个用了的版本。在 Pangram 上表现好的那个，恰好多了很多个人故事。这正是第一版缺的。</p>
+<p>人写的东西仍然很有价值，我们需要把它留下。你总不希望读者读了几段，发现这篇文章大量是 AI 生成的，然后想：「等等，这个人是在让我读糙活（slop）吗？他为什么要让我读糙活？」</p>
+<p>不过也有好的一面。对比我这本书的两个版本，第二版里最让我眼前一亮的，是那些第一版里还没有的故事。AI 模型造句会越来越强，你可以借它们来打磨这些句子。你写下的其余部分，仍会像我这本书一样变好：多放进一些你自己。毕竟，只有你在场。</p>
+<p><strong>好的写作，是有用的、清晰的，而且是你的。</strong></p>
+
+<figure>
+  <svg viewBox="0 0 856 306" role="img" aria-labelledby="fig-pangram-title fig-pangram-desc">
+    <title id="fig-pangram-title">Pangram 检测结果：Fully Human-Written</title>
+    <desc id="fig-pangram-desc">AI 0%，AI-assisted 0%，Human 100%。分析认为本文由人撰写。</desc>
+    <rect class="f-paper l-line" x="1" y="1" width="854" height="304" rx="14" stroke-width="1.5"/>
+    <text class="s-ink" x="28" y="62" font-size="30" font-weight="700">Fully Human-Written</text>
+    <rect class="s-green" x="28" y="92" width="800" height="22" rx="11"/>
+    <circle class="s-ink2" cx="38" cy="158" r="8"/>
+    <text class="s-ink2" x="56" y="164" font-size="18">AI <tspan font-weight="700">0%</tspan></text>
+    <circle class="s-ink3" cx="190" cy="158" r="8"/>
+    <text class="s-ink2" x="208" y="164" font-size="18">AI-assisted <tspan font-weight="700">0%</tspan></text>
+    <circle class="s-green" cx="400" cy="158" r="8"/>
+    <text class="s-ink2" x="418" y="164" font-size="18">Human <tspan font-weight="700">100%</tspan></text>
+    <text class="s-ink3" x="28" y="232" font-size="19">Analysis by <tspan text-decoration="underline">Pangram</tspan> suggests that this text was written by a</text>
+    <text class="s-ink3" x="28" y="264" font-size="19">human.</text>
+  </svg>
+  <figcaption>原文文末配图：Pangram 对本文的检测结果为完全由人撰写（Fully Human-Written），AI 0%、AI 辅助 0%、人工 100%。此图按原图重绘，颜色使用色板变量，深浅色会一起变。</figcaption>
+</figure>
+
+</section>
+
+</main>
+</div>
+
+<button class="theme" id="theme">切换深浅色</button>
+
+<script>
+document.querySelectorAll('.prompt button').forEach(b=>b.addEventListener('click',()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button,.tag,.lang,.seg').forEach(x=>x.remove());navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400)})}));
+const links=[...document.querySelectorAll('#toc a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>s&&io.observe(s));
+const root=document.documentElement;try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+</script>
+</body>
+</html>
