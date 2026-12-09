@@ -22,6 +22,21 @@
   ],
   "items": [
     {
+      "slug": "good-writing-with-or-without-an-agent",
+      "file": "good-writing-with-or-without-an-agent.html",
+      "title": "好写作，用不用智能体都一样 / Good writing, with or without an agent",
+      "kicker": "Addy Osmani · @addyosmani",
+      "excerpt": "智能体能帮你构思、列提纲、挑毛病、审技术，也能把句子打磨得很顺。",
+      "date": "2026-12-09",
+      "dateLabel": "12月9日 · 整理",
+      "coverAlt": "封面：好写作，用不用智能体都一样 / Good writing, with or without an agent",
+      "tags": [
+        "Addy Osmani",
+        "写作",
+        "智能体"
+      ]
+    },
+    {
       "slug": "how-to-get-dangerously-good-with-ai-agents",
       "file": "how-to-get-dangerously-good-with-ai-agents.html",
       "title": "把 AI 智能体用到危险地好 / How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)",
